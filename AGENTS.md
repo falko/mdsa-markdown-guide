@@ -27,8 +27,9 @@ Claude Code finds them through `.claude/skills`; other agents read them from
   pipeline needs: its description in the clause that covers it, a use of it in
   the Markdown, and, if it can break unnoticed, an item in the checklist of
   Annex A (`A_Annexes.md`).
-- Only `NN_*.md` and `A_*.md` files are part of the specification; README,
-  this file, `skills/` and `migration/` are not built.
+- README, this file, `CLAUDE.md`, `GEMINI.md` and the subdirectories
+  `skills/` and `migration/` are not built; every other top-level `.md` file
+  is converted.
 - Build: `make pandoc check`. Until the pipeline changes are merged, CI builds
   with the `clause-autoinclude` branch of https://github.com/falko/mdsa-omg-core;
   locally use a checkout of it with `make core=../mdsa-omg-core pandoc check`.

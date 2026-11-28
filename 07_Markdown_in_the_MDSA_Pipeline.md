@@ -21,10 +21,10 @@ also with ten or more clauses. A specification that needs a different order can
 list its clause files in a file `07+_Technical_Content.tex`, one
 `\subimport{}{...}` line per clause; that list then replaces the automatic one.
 
-Only Markdown files whose names start with a digit, or with an annex letter and
-an underscore (`A_Annexes.md`), are part of the specification. Other Markdown
-files in the repository, such as a README or instructions for agents, are not
-built.
+All Markdown files in the repository are converted, except the usual files
+of a repository: `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
+`CONTRIBUTING.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` and
+`LICENSE.md`. Files in subdirectories are never converted.
 
 ![Build pipeline for Markdown content](Images/build-pipeline.svg)
 

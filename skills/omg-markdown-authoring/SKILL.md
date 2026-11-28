@@ -38,7 +38,7 @@ before inventing a way.
 | What | How | Guide |
 |---|---|---|
 | Clause files | `NN_Title.md`, two digits; Clause 7 on included in name order; annexes in `A_Annexes.md` (`# Title` per annex); front matter `00_*.md` | 7, README |
-| Other Markdown files | Only names starting with a digit or `X_` are clauses; README, AGENTS.md, skills, docs are never built | 7 |
+| Other Markdown files | README, AGENTS, CLAUDE, GEMINI, CONTRIBUTING, CHANGELOG, CODE_OF_CONDUCT, SECURITY, LICENSE and files in subdirectories (`docs/`, `skills/`) are never built; any other top-level `.md` file is converted | 7 |
 | Headings | `#` clause, `##` subclause, ...; never type numbers. In `00_*` files headings are unnumbered automatically; elsewhere `{-}` only where the source really has an unnumbered heading, otherwise a numbered heading or a bold paragraph | 8 |
 | Figures | `![Caption](Images/name.svg)` as its own paragraph; SVG; no size | 9 |
 | Tables | A heading `###### Table: Caption` directly above the table; the PDF puts the caption below. Pipe tables for simple tables; HTML tables for merged cells, lists, code or paragraphs in cells | 10 |
