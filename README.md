@@ -68,7 +68,8 @@ existing one; the setup is a copy of the template plus a few edits:
    unnumbered headings.
 4. Write the technical clauses as `07_Title.md`, `08_Title.md`, ... (see below).
 5. Put specification-specific settings into `_Specification_AuthorSettings.tex`
-   (packages, colors, `\omgtablecaptionabove`), extra LaTeX packages into
+   (packages, colors, character mappings; no layout, which comes from the OMG
+   templates), extra LaTeX packages into
    `user-pkgs.txt`, a filter for the specification's own notation into
    `specification.lua`, and a structure that differs from the template's into a
    local `Specification_Template.tex`, which replaces the core's.
@@ -84,8 +85,8 @@ inline code, grammar anchors, XML as code blocks).
 Each clause of an MDSA specification is a file named with a two-digit clause number,
 such as `01_Scope.tex`. A Markdown file with the same name (`01_Scope.md`) replaces
 it. The build converts each Markdown
-file to LaTeX with [Pandoc](https://pandoc.org/), resolves cross-references with
-[pandoc-crossref](https://lierdakil.github.io/pandoc-crossref/), and builds the PDF
+file to LaTeX with [Pandoc](https://pandoc.org/) and the Lua filters of
+`mdsa-omg-core`, which resolve cross-references, and builds the PDF
 with the OMG LaTeX templates from
 [mdsa-omg-core](https://github.com/ObjectManagementGroup/mdsa-omg-core). Everything
 runs in a Docker container, so no local LaTeX or Pandoc installation is needed.
@@ -148,9 +149,6 @@ git clone -b markdown-pipeline-fixes https://github.com/falko/mdsa-omg-core ../m
 make core=../mdsa-omg-core pandoc check
 ```
 
-The `latest-ubuntu` Pandoc image may print "pandoc-crossref was compiled with pandoc
-… but is being run through …" for each Markdown file. This warning can be ignored;
-`make check` verifies the result.
 
 ## Continuous build
 

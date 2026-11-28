@@ -58,11 +58,10 @@ its caption.
 
 ## How cross-references work
 
-Headings get GitHub's anchors as identifiers (pandoc's `gfm_auto_identifiers`),
-and pandoc-crossref [@CROSSREF] prefixes them with `sec:`
-(`autoSectionLabels`). The filter `crossref-links.lua` of `mdsa-omg-core`
-names each figure after its image file (`fig:build-pipeline`), turns each
-`###### Table:` heading into the caption of the table below it
-(`tbl:table-abbreviations`), and turns each link to a heading, image or table
-caption into a reference. pandoc-crossref turns these references into a LaTeX
-`\ref`, and LaTeX fills in the numbers, so references between files work.
+Headings get GitHub's anchors as identifiers (pandoc's `gfm_auto_identifiers`).
+The filter `crossref-links.lua` of `mdsa-omg-core` labels each heading with its
+file and anchor (`sec:08_sections--overview`), names each figure after its
+image file (`fig:build-pipeline`), turns each `###### Table:` heading into the
+caption of the table below it (`tbl:...--table-abbreviations`), and turns each
+link to a heading, image or table caption into a LaTeX `\ref`. LaTeX fills in
+the numbers, so references between files work.

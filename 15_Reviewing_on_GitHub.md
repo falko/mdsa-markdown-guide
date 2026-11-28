@@ -65,9 +65,7 @@ Avoid the following, because GitHub and the PDF show them differently:
   [mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions),
   and the [GitHub Flavored Markdown specification](https://github.github.com/gfm/).
 - Pandoc's Markdown, which the build reads:
-  [Pandoc User's Guide](https://pandoc.org/MANUAL.html#pandocs-markdown), and
-  [pandoc-crossref](https://lierdakil.github.io/pandoc-crossref/) for references
-  to figures and tables written as `@fig:...` and `@tbl:...`.
+  [Pandoc User's Guide](https://pandoc.org/MANUAL.html#pandocs-markdown).
 - Math notation between `$` signs is LaTeX math:
   [LaTeX/Mathematics](https://en.wikibooks.org/wiki/LaTeX/Mathematics).
 - For specification-specific LaTeX settings: the

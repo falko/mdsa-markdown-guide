@@ -522,13 +522,9 @@ written as a table in a cell:
 </tbody>
 </table>
 
-Settings that apply to all tables of a specification go into
-`_Specification_AuthorSettings.tex`. For example, DMN puts table captions above
-the tables:
-
-```latex
-\omgtablecaptionabove
-```
+The layout of all tables, such as the position of captions below the tables,
+comes from the OMG templates; a specification's own style only adds what its
+notation defines.
 
 ## Long tables
 
