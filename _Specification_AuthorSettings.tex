@@ -55,7 +55,8 @@
 %%% Source code listings, with useful defaults
 %%% https://www.overleaf.com/learn/latex/Code_listing#Using_listings_to_highlight_code
 \usepackage{listings}
-\lstset{breaklines=true, tabsize=4, captionpos=b, basicstyle=\ttfamily, showstringspaces=false, keepspaces=true}
+\lstset{breaklines=true, tabsize=4, captionpos=b, basicstyle=\ttfamily, showstringspaces=false, keepspaces=true,
+  keywordstyle=\bfseries, keywordstyle=[2]\itshape}
 
 %%% Characters that pdfLaTeX's fonts have no glyph for, such as emoji, need a
 %%% mapping, or the build stops with "Unicode character ... not set up for use
@@ -141,10 +142,6 @@
 \newunicodechar{ε}{\ensuremath{\varepsilon}}
 \newunicodechar{−}{\ensuremath{-}}
 \newunicodechar{▪}{\rule{0.5ex}{0.5ex}}
-%%% U+201F, in the preface ("OMG‟s")
-\newunicodechar{‟}{\textquotedblleft}
-%%% U+1F40 as in the Word source of DMN 1.7, where U+1F40E was meant
-\newunicodechar{ὀ}{\`{o}}
 
 %%% FEEL for listings: keywords from the lezer-feel grammar of bpmn.io (MIT),
 %%% https://github.com/nikku/lezer-feel. Code blocks marked ```feel use it.
@@ -154,7 +151,6 @@
   morekeywords=[2]{date,time,duration,days,years,months,context,list,not},
   morecomment=[l]{//}, morecomment=[s]{/*}{*/},
   morestring=[b]", sensitive=true}
-\lstset{keywordstyle=\bfseries, keywordstyle=[2]\itshape}
 
 %%% Colors of DMN decision tables and boxed expressions (specification.lua):
 %%% suggested colors for the input, output and annotation clauses (DMN 8.2.1),
@@ -168,9 +164,6 @@
 \definecolor{dmnhighlight}{HTML}{D7E4BD}
 \definecolor{dmninvalid}{HTML}{FF0000}
 
-%%% Support for tables that span across multiple pages
-%%% https://www.overleaf.com/learn/latex/Tables#Multi-page_tables
-\usepackage{longtable}
 
 %%%---------------------------------
 %%% Copyright holders with their years, as in DMN (the template prints the

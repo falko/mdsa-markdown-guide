@@ -290,18 +290,6 @@ local function marks(tbl)
   return tbl
 end
 
--- Quotes in the notation are FEEL (string literals): straight, not the curly
--- quotes of pandoc's smart typography
-local function straight_quotes(tbl)
-  return tbl:walk({ Quoted = function(q)
-    local mark = q.quotetype == 'DoubleQuote' and '"' or "'"
-    local out = pandoc.Inlines({ pandoc.Str(mark) })
-    out:extend(q.content)
-    out:insert(pandoc.Str(mark))
-    return out
-  end })
-end
-
 local function notation(tbl)
   if tbl.classes:includes('dmn-decision-table') then return decision_table(tbl) end
   if tbl.classes:includes('dmn-boxed-expression') then return boxed_expression(tbl) end
@@ -342,7 +330,7 @@ end
 function Pandoc(doc)
   doc = doc:walk{ Table = function(t)
     if t.classes:includes('dmn-decision-table') or t.classes:includes('dmn-boxed-expression') then
-      return marks(notation(straight_quotes(t)))
+      return marks(notation(t))
     end
   end }
   return doc:walk(feel)

@@ -57,8 +57,6 @@ tag ?= latest
 
 # pandoc/latex image tag. Override to pin a version, e.g.
 # make pandoc_tag=3.11-ubuntu
-# Note: in some 'latest' images, pandoc-crossref was built for an older pandoc
-# version and prints a warning during conversion. The output is still correct.
 pandoc_tag ?= latest-ubuntu
 
 # The specification is written in Markdown, so the pandoc toolchain is the

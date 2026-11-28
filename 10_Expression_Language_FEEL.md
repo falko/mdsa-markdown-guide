@@ -804,7 +804,7 @@ There is no value for notANumber, positiveInfinity, or negativeInfinity. Use **n
 
 Grammar [string literal](#rule-string-literal) defines literal strings as a double-quoted sequence of Unicode characters (see <https://unicode.org/glossary/#character>), e.g., `"abc"`. The supported Unicode character range is \[\\u0-\\u10FFFF\]. The string literals are described by [string literal](#rule-string-literal). The corresponding Unicode code points are used to encode a string literal.
 
-The literal string `"abc"` is mapped to the semantic domain as a sequence of three Unicode characters **a**, **b**, and **c**, written **"abc"**. The literal `"\ U01F4 0E"` is mapped to a sequence of one Unicode character written **"ὀ"** corresponding to the code point U+1F40E. ![](Images/string-symbol.svg)
+The literal string `"abc"` is mapped to the semantic domain as a sequence of three Unicode characters **a**, **b**, and **c**, written **"abc"**. The literal `"\ U01F4 0E"` is mapped to a sequence of one Unicode character written **"🐎"** corresponding to the code point U+1F40E. ![](Images/string-symbol.svg)
 
 ##### boolean
 
