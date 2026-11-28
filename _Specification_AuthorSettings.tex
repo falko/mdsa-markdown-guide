@@ -264,10 +264,13 @@
 \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
 \counterwithout{table}{chapter}
 \renewcommand{\contentsname}{Table of Contents}
-%%% Table of contents as compact as in DMN
-\titlecontents{chapter}[0pt]{\addvspace{3pt}\bfseries}{\contentslabel{2.3em}}{}{\titlerule*[0.5pc]{.}\contentspage}
-\titlecontents{section}[0pt]{}{\contentslabel{2.3em}}{}{\titlerule*[0.5pc]{.}\contentspage}
-\titlecontents{subsection}[0pt]{}{\contentslabel{2.3em}}{}{\titlerule*[0.5pc]{.}\contentspage}
+%%% Table of contents as compact as in DMN: all titles in one column, after a
+%%% number box wide enough for the longest numbers (10.3.5, 8.2.12)
+\titlecontents{chapter}[3.6em]{\addvspace{3pt}\bfseries}{\contentslabel{3.6em}}{\hspace*{-3.6em}}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{section}[3.6em]{}{\contentslabel{3.6em}}{\hspace*{-3.6em}}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{subsection}[3.6em]{}{\contentslabel{3.6em}}{\hspace*{-3.6em}}{\titlerule*[0.5pc]{.}\contentspage}
+%%% Room for three-digit page numbers after the dots
+\makeatletter\renewcommand{\@pnumwidth}{2.2em}\makeatother
 
 %%%---------------------------------
 %%% Cover page and footers of DMN
