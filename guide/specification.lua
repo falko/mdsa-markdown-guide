@@ -29,7 +29,7 @@
 -- clauses and entries. The clauses are shaded per kind (colors dmninput,
 -- dmnoutput, dmnannotation in _Specification_AuthorSettings.tex; in crosstabs
 -- also the output entries, as in Figure 8-10); the hit policy, the allowed
--- values and the entries stay white. Sans-serif, not bold; entries centered,
+-- values and the entries stay white. Clause headers not bold; entries centered,
 -- annotations left-aligned.
 --
 -- Boxed expressions, <table class="dmn-boxed-expression"> (10.2.1): name
@@ -50,7 +50,7 @@ local COLOR = { input = 'dmninput', output = 'dmnoutput', annotation = 'dmnannot
 local KINDS = { 'input', 'output', 'annotation', 'hit-policy' }
 
 -- Natural column widths while the table fits the text width (about 95
--- characters of small sans-serif text); wider tables get the column widths
+-- characters); wider tables get the column widths
 -- that tables.lua computes, and wrap their cells, as in DMN Figure 8-19
 local FITS = 95
 
@@ -128,7 +128,7 @@ end
 local function name_box(tbl, n, inner)
   local first = tbl.head.rows[1]
   if first and #first.cells == 1 and first.cells[1].col_span == n then
-    table.insert(inner, 'cell{1}{1}={halign=l, font=\\sffamily\\small\\bfseries}')
+    table.insert(inner, 'cell{1}{1}={halign=l, font=\\bfseries}')
     return 2
   end
   return 1
@@ -218,7 +218,8 @@ end
 local function decision_table(tbl)
   local rows, cells = grid(tbl)
   local n, nhead = #tbl.colspecs, #tbl.head.rows
-  local inner = { 'cells={font=\\sffamily\\small}', ('row{1-%d}={font=\\sffamily\\small}'):format(math.max(nhead, 1)),
+  local inner = { -- the text font of tables; clause headers not bold, as in the notation
+    ('row{1-%d}={font=\\normalfont}'):format(math.max(nhead, 1)),
     -- vertical lines run through the gap of the double line below the clauses
     'vlines={abovepos=1, belowpos=1}' }
   local first = name_box(tbl, n, inner)
@@ -281,7 +282,8 @@ end
 local function boxed_expression(tbl)
   local rows, cells, owner = grid(tbl)
   local n, nhead = #tbl.colspecs, #tbl.head.rows
-  local inner = { 'cells={font=\\sffamily\\small}', ('row{1-%d}={font=\\sffamily\\small}'):format(math.max(nhead, 1)) }
+  local inner = { -- the text font of tables; clause headers not bold, as in the notation
+    ('row{1-%d}={font=\\normalfont}'):format(math.max(nhead, 1)) }
   name_box(tbl, n, inner)
   for _, p in ipairs(cells) do
     local kd = p.cell.classes:includes('name') and 'name' or kind(p.cell.classes)

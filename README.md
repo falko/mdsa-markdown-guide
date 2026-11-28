@@ -56,10 +56,13 @@ Everything the guide describes, and in addition:
   number, so the PDF prints the generated numbers.
 - **Characters** without a glyph in pdfLaTeX's fonts, such as the subscripts and
   mathematical symbols of DMN, are mapped in `_Specification_AuthorSettings.tex`.
-- **Structure**: `Specification_Template.tex` keeps DMN's structure (Clauses 1 to
-  14 without Terms and Symbols clauses, the page "ANNEXES"), DMN's numbering
-  (Figure 6-1, tables numbered continuously, six heading levels), the cover,
-  notices and preface, and captions above tables.
+- **Structure and layout**: `Specification_Template.tex` keeps DMN's structure
+  (Clauses 1 to 4 without Terms and Symbols clauses, the notices and preface as
+  Markdown, the page "ANNEXES"); `_Specification_AuthorSettings.tex` has the
+  copyright holders with their years and six numbered heading levels. The
+  layout (page, fonts, numbering of figures and tables, captions, table of
+  contents, cover, footers) is that of the OMG templates, not that of the Word
+  document.
 
 ## Converting the Word source
 
@@ -105,20 +108,6 @@ lose those edits):
   Word only sets in a smaller font (`tools/subscripts.py`), and lettered lists
   paragraphs starting with the letter.
 
-### Comparing with the Word PDF page by page
-
-The Markdown as converted from Word had the pages of the Word PDF
-(`DMN_1.7_SOURCE.pdf`): the build started pages where the Word PDF starts them,
-using the first words of each Word page (`tools/dmn-pages.txt`, written by
-`tools/pages.py`), and started each clause on its Word page. Both had 270 pages,
-the same blank pages, numbered headings and captions, and on 216 of the 267 pages
-with text the first words were on the same page.
-
-This made the conversion easy to check page by page, but it fits only that
-Markdown: after any edit, the pages no longer match. So it is off. To use it on
-the Markdown as converted, uncomment the lines at the end of `Makefile.mdsa` and
-add `\dmnwordpagestrue` to `_Specification_AuthorSettings.tex`.
-
 ## Known limitations
 
 - Figures that are diagrams (DRDs, class diagrams, the decision table examples
@@ -142,8 +131,8 @@ add `\dmnwordpagestrue` to `_Specification_AuthorSettings.tex`.
 | `specification.bib` | References of DMN (Clause 3) |
 | `Images/` | SVG figures (diagrams) |
 | `Specification_Template.tex` | DMN's version of the template of `mdsa-omg-core` |
-| `specification.lua` | DMN's own Pandoc filter: the notation of decision tables and boxed expressions, FEEL code, the table style, and (off) the pages of the Word PDF |
+| `specification.lua` | DMN's own Pandoc filter: the notation of decision tables and boxed expressions, FEEL code |
 | `_Specification_Setup.tex`, `_Specification_AuthorSettings.tex` | Specification metadata and author settings |
-| `tools/` | Conversion of the Word source (`convert.sh`, `docx2md.lua`, `images.py`, `subscripts.py`, `unnumbered.py`), and the pages of the Word PDF (`pages.py` writes `dmn-pages.txt`, for the page-by-page comparison) |
+| `tools/` | Conversion of the Word source (`convert.sh`, `docx2md.lua`, `images.py`, `subscripts.py`, `unnumbered.py`) |
 | `guide/` | The guide to writing OMG specifications in Markdown, with its own figure (not built) |
 | `Dockerfile`, `Makefile`, `Makefile.mdsa`, `user-pkgs.txt` | Containerized build, from `containerized-spec` with the changes listed above |
