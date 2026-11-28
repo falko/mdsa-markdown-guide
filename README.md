@@ -76,9 +76,11 @@ existing one; the setup is a copy of the template plus a few edits:
 6. Build with `make pandoc check` and in CI.
 
 Converting an existing specification is a separate step: DMN 1.7 was converted
-from its Word source with Pandoc and its own scripts, then cleaned up following
-this guide (decision tables and boxed expressions as notation tables, FEEL as
-inline code, grammar anchors, XML as code blocks).
+from its Word source with the converter in [`migration/word/`](migration/word/README.md),
+then cleaned up following this guide (decision tables and boxed expressions as
+notation tables, FEEL as inline code, grammar anchors, XML as code blocks). The
+skill [`omg-spec-migration`](skills/omg-spec-migration/SKILL.md) describes the
+whole migration.
 
 ## How it works
 
@@ -145,7 +147,7 @@ Until the Markdown pipeline fixes are merged into `mdsa-omg-core`, build with a
 checkout of the branch that contains them:
 
 ```bash
-git clone -b markdown-pipeline-fixes https://github.com/falko/mdsa-omg-core ../mdsa-omg-core
+git clone -b clause-autoinclude https://github.com/falko/mdsa-omg-core ../mdsa-omg-core
 make core=../mdsa-omg-core pandoc check
 ```
 
@@ -219,3 +221,6 @@ This repository needs changes to the MDSA pipeline that are proposed upstream:
 | `dmn-notation.css` | DMN decision table and boxed expression notation for web browsers |
 | `Images/` | SVG figures |
 | `Dockerfile`, `Makefile`, `Makefile.mdsa`, `user-pkgs.txt` | Containerized build, from `containerized-spec` with the changes listed above |
+| `AGENTS.md` (`CLAUDE.md`, `GEMINI.md` point to it) | Instructions for coding agents |
+| `skills/` | Agent skills: authoring Markdown specifications, migrating specifications from Word or PDF |
+| `migration/word/` | Converter from Word to Markdown, kept for the next migration |

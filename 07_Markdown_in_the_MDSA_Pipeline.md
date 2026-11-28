@@ -21,6 +21,11 @@ also with ten or more clauses. A specification that needs a different order can
 list its clause files in a file `07+_Technical_Content.tex`, one
 `\subimport{}{...}` line per clause; that list then replaces the automatic one.
 
+Only Markdown files whose names start with a digit, or with an annex letter and
+an underscore (`A_Annexes.md`), are part of the specification. Other Markdown
+files in the repository, such as a README or instructions for agents, are not
+built.
+
 ![Build pipeline for Markdown content](Images/build-pipeline.svg)
 
 Each Markdown file is converted separately, using the Pandoc settings in the
