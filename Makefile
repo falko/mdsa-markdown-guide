@@ -131,6 +131,13 @@ check: build
 	@echo Building and checking PDF
 	@docker run --rm ${_runargs} ${_image} check
 
+# Change bar version: make changebar from=REVISION [to=REVISION] builds
+# MDTEST_1.0-changebar.pdf with the changes from REVISION to TO (default: the
+# working tree), each attributed to the issue key of its commit message
+changebar: build
+	@echo Building change bar PDF from ${from} to $(or ${to},the working tree)
+	@docker run --rm ${_runargs} ${_image} changebar from=${from} to=${to}
+
 debug: build
 	@echo Debugging PDF run
 	docker run --rm ${_runargs} ${_image} debug
