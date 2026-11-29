@@ -49,9 +49,9 @@ The syntax for the S-FEEL expressions used in this section is specified in the E
 1. <a id="rule-s-feel-name-part"></a>name part = name part char , { name part char } ;
 1. <a id="rule-s-feel-name-start-char"></a>name start char = "?" | \[A-Z\] | "\_" | \[a-z\] | \[\\uC0-\\uD6\] | \[\\uD8-\\uF6\] | \[\\uF8-\\u2FF\] | \[\\u370-\\u37D\] | \[\\u37F\\u1FFF\] | \[\\u200C-\\u200D\] | \[\\u2070-\\u218F\] | \[\\u2C00-\\u2FEF\] | \[\\u3001-\\uD7FF\] | \[\\uF900-\\uFDCF\] | \[\\uFDF0-\\uFFFD\] | \[\\u1 0000-\\uEFFFF\] ;
 1. <a id="rule-s-feel-name-part-char"></a>name part char = name start char | digit | \\uB7 | \[\\u0300-\\u036F\] | \[\\u203F-\\u2040\] ;
-1. <a id="rule-s-feel-additional-name-symbols"></a>additional name symbols = "." | "/" | "-" | """'" | "+" | "\*" ;
+1. <a id="rule-s-feel-additional-name-symbols"></a>additional name symbols = "." | "/" | "-" | "'" | "+" | "\*" ;
 1. <a id="rule-s-feel-simple-literal"></a>simple literal = numeric literal | string literal | boolean literal | date time literal ;
-1. <a id="rule-s-feel-string-literal"></a>string literal = """, { character ""- (""" | vertical space) | string escape sequence}, """ ;
+1. <a id="rule-s-feel-string-literal"></a>string literal = \"\"\", { character - (\"\"\" | vertical space) | string escape sequence}, \"\"\" ;
 1. <a id="rule-s-feel-boolean-literal"></a>boolean literal = "true" | "false" ;
 1. <a id="rule-s-feel-numeric-literal"></a>numeric literal = \[ "-" \] , ( digits , \[ ".", digits \] | "." , digits ) ;
 1. <a id="rule-s-feel-digit"></a>digit = \[0-9\] ;

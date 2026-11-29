@@ -429,7 +429,7 @@ A multiple hit table may return output entries from multiple rules. The result w
 
 6.  **R**ule order: returns all hits in rule order. Note: the meaning may depend on the sequence of the rules.
 
-7.  **C**ollect: returns either all hits in arbitrary order, or the result of applying a simple function to them. An operator ('+', '\<', '\>', '#') can be added. If no operator is present, the result is the list of the output entries of all the rules matched.  
+7.  **C**ollect: returns either all hits in arbitrary order, or the result of applying a simple function to them. An operator (`'+'`, `'<'`, `'>'`, `'#'`) can be added. If no operator is present, the result is the list of the output entries of all the rules matched.  
       
     If an operator is present, the result is a singleton value resulting from applying the function denoted by the selected operator to the list of the output entries of all the rules matched. Collect operators are:
 

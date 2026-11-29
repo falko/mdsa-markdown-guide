@@ -13,6 +13,8 @@ noted ("fixed in the Markdown").
 
 - **S-FEEL rule 34 (9.2) merges two rules.** It reads "34 date time literal = (...) , "(" , string literal , ")" ;comparison = expression , ( "=" | "!=" | "<" | "<=" | ">" | ">=" ) , expression ;". The typed "34" is doubled, and the rule "comparison" (referenced by rule 3, "simple expression") is glued to rule 34 instead of being a rule of its own. The Markdown drops the stray "34" (rule numbers are generated) and keeps both rules in one item, as in 1.7. Fix: split into rules 34 "date time literal" and 35 "comparison", renumbering 35 to 37.
 
+- **Rule "string literal" (S-FEEL 9.2 and FEEL 10.3.1.2)** writes the double quote character as `"""`: `string literal = """, { character - (""" | vertical space) | string escape sequence}, """ ;`. In ISO EBNF, a double quote is written `'"'`. Fix: `string literal = '"', { character - ('"' | vertical space) | string escape sequence}, '"' ;`. The Markdown keeps the 1.7 text. (Converter artifacts in the grammars were fixed: extra quotes before the dash in this rule, around the apostrophe in "additional name symbols", and around `".."` and `"@"` in "iteration context" and "at literal".)
+
 ## Figures in Clause 8
 
 - **Figure 8-14** ("Crosstab with multiple output components"): the cell for rules 1.3/2.3 lacks the comma that the other three output cells have ("output entry 1.3 output entry 2.3").

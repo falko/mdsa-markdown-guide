@@ -116,7 +116,7 @@ The box labeled 'invoked business knowledge model' can be any boxed expression w
 </tbody>
 </table>
 
-The boxed syntax maps to the textual syntax defined by grammar [function invocation](#rule-function-invocation), [parameters](#rule-parameters), [named parameters](#rule-named-parameters), [parameter name](#rule-parameter-name). Boxed invocation uses named parameters. Positional invocation can be achieved using a boxed expression containing a textual positional invocation.
+The boxed syntax maps to the textual syntax defined by grammar rules [function invocation](#rule-function-invocation), [parameters](#rule-parameters), [named parameters](#rule-named-parameters), [parameter name](#rule-parameter-name). Boxed invocation uses named parameters. Positional invocation can be achieved using a boxed expression containing a textual positional invocation.
 
 The boxed syntax requires at least one parameter. A parameterless function must be invoked using the textual syntax, e.g., as shown in [Parameterless function](#table-parameterless-function).
 
@@ -607,10 +607,10 @@ The complete FEEL grammar is specified below. Grammar rules are numbered, and in
 1. <a id="rule-name-part"></a>name part = name part char , { name part char } ;
 1. <a id="rule-name-start-char"></a>name start char = "?" | \[A-Z\] | "\_" | \[a-z\] | \[\\uC0-\\uD6\] | \[\\uD8-\\uF6\] | \[\\uF8-\\u2FF\] | \[\\u370-\\u37D\] | \[\\u37F-\\u1FFF\] | \[\\u200C-\\u200D\] | \[\\u2070-\\u21 8F\] | \[\\u2C00-\\u2FEF\] | \[\\u3001 -\\uD7FF\] | \[\\uF900-\\uFDCF\] | \[\\uFDF0-\\uFFFD\] | \[\\u10000-\\uEFFFF\] ;
 1. <a id="rule-name-part-char"></a>name part char = name start char | digit | \\uB7 | \[\\u0300-\\u036F\] | \[\\u203F-\\u2040\] ;
-1. <a id="rule-additional-name-symbols"></a>additional name symbols = "." | "/" | "-" | """'" | "+" | "\*" ;
+1. <a id="rule-additional-name-symbols"></a>additional name symbols = "." | "/" | "-" | "'" | "+" | "\*" ;
 1. <a id="rule-literal"></a>literal = simple literal | "null" ;
 1. <a id="rule-simple-literal"></a>simple literal = numeric literal | string literal | boolean literal | date time literal ;
-1. <a id="rule-string-literal"></a>string literal = """, { character ""- (""" | vertical space) | string escape sequence}, """ ;
+1. <a id="rule-string-literal"></a>string literal = \"\"\", { character - (\"\"\" | vertical space) | string escape sequence}, \"\"\" ;
 1. <a id="rule-boolean-literal"></a>boolean literal = "true" | "false" ;
 1. <a id="rule-numeric-literal"></a>numeric literal = \[ "-" \] , ( digits , \[ ".", digits \] | "." , digits ), \[ ( "e" | "E" ) , \[ "+" | "-" \] , digits \] ;
 1. <a id="rule-digit"></a>digit = \[0-9\] ;
@@ -644,9 +644,9 @@ The complete FEEL grammar is specified below. Grammar rules are numbered, and in
 1. <a id="rule-date-time-literal"></a>date time literal = at literal | function invocation;
 1. <a id="rule-white-space"></a>white space = vertical space | \\u0009 | \\u0020 | \\u0085 | \\u00A0 | \\u1 680 | \\u1 80E | \[\\u2000-\\u200B\] | \\u2028 | \\u2029 | \\u202F | \\u205F | \\u3000 | \\uFEFF ;
 1. <a id="rule-vertical-space"></a>vertical space = \[\\u000A-\\u000D\]
-1. <a id="rule-iteration-context"></a>iteration context = expression, \[ """..""", expression \];
+1. <a id="rule-iteration-context"></a>iteration context = expression, \[ "..", expression \];
 1. <a id="rule-string-escape-sequence"></a>string escape sequence = "\\'" | "\\"" | "\\\\" | "\\n" | "\\r" | "\\t" | code point;
-1. <a id="rule-at-literal"></a>at literal = """@""", string literal
+1. <a id="rule-at-literal"></a>at literal = "@", string literal
 1. <a id="rule-range-literal"></a>range literal = a. ( open range start | closed range start ) , range endpoint , ".." , range endpoint ( open range end | closed range end ) | b. open range start , ".." , range endpoint ( open range end | closed range end ) | c. ( open range start | closed range start ) , range endpoint , ".." , open range end ;
 1. <a id="rule-range-endpoint"></a>range endpoint = numeric literal | string literal | date time literal ;
 1. <a id="rule-descendant-expression"></a>descendant expression = expression , "..." , name ;
@@ -3374,7 +3374,7 @@ If range string does not conform with grammar [range literal](#rule-range-litera
 </td></tr>
 </table>
 
-> 1\. *grouping separator* SHALL be one of space (' '), comma (','), period ('.'), or null.
+> 1\. *grouping separator* SHALL be one of space (`' '`), comma (`','`), period (`'.'`), or null.
 >
 > *Decimal separator* SHALL be one of period, comma, or null, but SHALL NOT be the same as the grouping separator unless both are null.
 >
