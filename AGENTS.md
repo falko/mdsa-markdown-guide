@@ -36,6 +36,13 @@ references are links whose text is the target's title or caption.
   quote, problem, fix), and fix it in the Markdown only if the editors agree,
   marking it "fixed in the Markdown".
 
+## Commits
+
+Start every commit message that changes the specification with the Jira key
+of its issue, e.g. `DMN18-23: Fix the result type of floor`; the change bar
+version (`make changebar from=REVISION`) attributes each change to the issue
+of its commit. Keep commits to one issue each.
+
 ## Building
 
 `make check`. It has passed only if the log ends with

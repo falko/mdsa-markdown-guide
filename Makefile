@@ -22,7 +22,7 @@
 # To use a pandoc based workflow, use 'make pandoc' instead of 'make'. i.e. `make pandoc build` or `make pandoc all`
 #
 
-.PHONY: all build run debug check clean help pandoc _core_checkout _core_update
+.PHONY: all build run debug check changebar clean help pandoc _core_checkout _core_update
 
 help:
 	    @echo "Makefile arguments:"
@@ -94,7 +94,7 @@ _buildargs = --build-arg BASEIMAGE=${_baseimage} --build-arg TEXLIVE_REPOSITORY=
 # first build and used instead of the core in the image. Use another checkout with
 # make core=../mdsa-omg-core, or the core of the image with make core=
 core_repository ?= https://github.com/falko/mdsa-omg-core.git
-core_ref ?= clause-autoinclude
+core_ref ?= changebar
 core ?= .ci/mdsa-omg-core
 # Checkout of the core, if it does not exist yet
 _core = $(if ${core},$(if $(wildcard ${core}),$(if $(filter .ci/%,${core}),_core_update),_core_checkout))
@@ -144,6 +144,13 @@ run: build ${_core}
 check: build ${_core}
 	@echo Building and checking PDF
 	@docker run --rm ${_runargs} ${_image} check
+
+# Change bar version since a revision (a tag, branch or commit):
+# make changebar from=dmn-1.7-beta1 builds DMN_1.7-changebar.pdf. Commit
+# messages start with the Jira key of their issue ("DMN18-23: ...").
+changebar: build ${_core}
+	@echo Building change bar PDF since ${from}
+	@docker run --rm ${_runargs} ${_image} changebar from=${from}
 
 debug: build ${_core}
 	@echo Debugging PDF run

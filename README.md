@@ -39,6 +39,22 @@ figures without a full build:
 tools/preview-tables.sh 08_Decision_Table.md
 ```
 
+## Changes and change bar versions
+
+Every commit that changes the specification starts its message with the Jira
+key of the issue it resolves, e.g. `DMN18-23: Fix the result type of floor`
+(several issues: `DMN18-23, DMN18-24: ...`). The change bar version shows
+every change since a revision, attributed to its issue:
+
+```bash
+make changebar from=REVISION
+```
+
+This builds `DMN_1.7-changebar.pdf`: added text blue, deleted text red and
+struck through, a bar in the margin and the issue key after each change, and
+at the front a table of changes with one row per issue, linked to Jira, and
+the pages of its changes. Commits without a key are listed as "no issue".
+
 ## How DMN is written
 
 Everything the guide describes, and in addition:
