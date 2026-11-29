@@ -100,5 +100,5 @@ Markdown keeps the content as it was, except where that file says otherwise.
 | `Dockerfile`, `Makefile`, `Makefile.mdsa`, `user-pkgs.txt` | Containerized build |
 | `.github/workflows/build.yml` | CI build |
 | `tools/preview-tables.sh` | Preview of the notation tables of one file |
-| `docs/` | Errata of DMN 1.7 Beta 1 |
+| `docs/` | Errata of DMN 1.7 Beta 1 and the editorial changes of the migration |
 | `AGENTS.md` (`CLAUDE.md`, `GEMINI.md` point to it) | Instructions for coding agents |
