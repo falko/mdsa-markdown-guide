@@ -127,7 +127,7 @@ A string literal such as `"DECLINED"` can be represented alternatively as the it
 </tbody>
 </table>
 
-To avoid having to discern whether (e.g.,) *HIGH, DECLINE* is `"HIGH"`, `"DECLINE"`, or `"HIGH, DECLINE"`, typographical string literals SHALL be free of commas ("," characters). FEEL typographical string literals SHALL conform to grammar [division](10_Expression_Language_FEEL.md#rule-division) (name).
+To avoid having to discern whether (e.g.,) *HIGH, DECLINE* is `"HIGH"`, `"DECLINE"`, or `"HIGH, DECLINE"`, typographical string literals SHALL be free of commas ("," characters). FEEL typographical string literals SHALL conform to grammar [name](10_Expression_Language_FEEL.md#rule-name) (name).
 
 #### Typographical date and time literals
 

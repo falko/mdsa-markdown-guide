@@ -28,21 +28,38 @@ separately in [errata-dmn-1.7-beta1.md](errata-dmn-1.7-beta1.md).
 
 ## How this was checked
 
-1. The build (`make check`) has no undefined references, citations or labels,
-   and every link text matches the title or caption of its target.
-2. A word-by-word comparison of the text of both PDFs, without layout
-   (`migration/qa/pdf-text-diff.py` in
-   https://github.com/falko/mdsa-markdown-guide), lists every difference. Of
-   about 1,660 differences, about 1,130 are moved text (captions below
-   tables), table cells read in another order, generated numbers, or only
-   punctuation and spacing. About 530 are changed words: most are the changes
-   above, or text of notation figures that is now table text. **To do:** each
-   remaining row is reviewed and either assigned to a change above, listed as
-   an erratum, or fixed in the Markdown.
-3. **To do:** an agent compares each page pair as images (figures, notation
-   tables), then the editors review the new PDF against the old one.
+1. **Build**: `make check` passes: no undefined references, citations or
+   labels, and every link text matches the title or caption of its target.
+2. **Text**: a word-by-word comparison of the text of both PDFs, without
+   layout (`migration/qa/pdf-text-diff.py` in
+   https://github.com/falko/mdsa-markdown-guide). Of about 1,680 differences,
+   about 1,300 are sorted automatically: moved text (captions below tables),
+   table cells read in another order, generated numbers, punctuation and
+   spacing, and the changes listed above. The remaining rows ("lost" and
+   "changed", about 270) were classified one by one by agents against both
+   PDFs and the Markdown: every one is present in the new PDF, one of the
+   changes above, or an erratum; the faults they found are fixed.
+3. **Normative keywords**: SHALL (159), SHALL NOT (14), MUST (36), MUST NOT
+   (1), SHOULD (21), MAY (28), REQUIRED (2): the same counts in both PDFs.
+4. **Grammars**: all 37 S-FEEL and 68 FEEL rules are identical, rule by rule
+   (`grammar-compare.py`).
+5. **Code**: 1,156 of the 1,165 code spans of the Markdown occur verbatim in
+   the 1.7 Beta 1 text (`code-compare.py`); the other 9 are table cells that
+   the PDF text reads in another order, the XML of Figure 12-36 (an image in
+   1.7, now a listing), and two notational changes (the commas in 7.2.2.1 are
+   outside the quotes of `"HIGH"`, `"DECLINE"`; `<DMN:Definitions>` in 13.1,
+   printed "<DMN Definitions>" in 1.7).
+6. **References**: each figure and table number of 1.7 maps to one number in
+   the Markdown, except where 1.7 itself refers to the wrong table (listed in
+   the errata).
+7. **Notation tables**: the 93 decision tables and boxed expressions that were
+   figures were compared with the figures as images, table by table.
+8. **To do**: the editors review the new PDF against the old one.
 
-Problems the comparison found and that were fixed: references printed as
-"clauses Clause 6" and "grammar rule 38, rule 39"; grammar rules with quotes
-doubled by the conversion; character literals whose quotes were curled the
-wrong way; apostrophes in code printed curly.
+Faults found by these checks and fixed: references printed as "clauses Clause
+6" and "grammar rule 38, rule 39"; quotes doubled by the conversion in four
+grammar rules; the alternatives of rule 66 typed as text; character literals
+with quotes curled the wrong way; apostrophes in code printed curly; table
+cells starting with "(a)" printed as lists; a table split in two; the caption
+of Figure 12-36 missing; two paragraphs split in two; a stray block quote;
+stray underscores and spaces; three references with http instead of https.

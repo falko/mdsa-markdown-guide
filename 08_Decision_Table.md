@@ -235,7 +235,6 @@ A decision table with multiple output components SHALL specify a name for each o
 A decision table that is the value expression of an InformationItem (e.g., a Decision's logic or a boxed Invocation's binding formula) SHALL specify the name of the InformationItem as its Information Item name. A decision table that is not contained in another boxed expression shall place the Information Item name in a name box just above and adjoining the table.
 
 A decision table that is contained in another boxed expression may use the containing expression for its
-
 Information Item name. For example, the Information Item name for a decision table bound to a function parameter is the name of the function parameter. Or, to save space, the Information Item name box may be omitted, and the Output label used instead.
 
 ### Output values
@@ -645,7 +644,7 @@ The outputEntry elements SHALL be in the same order as the containing DecisionTa
 
 The ruleAnnotation elements SHALL be in the same order as the containing DecisionTable's annotations. The *ith* ruleAnnotation refers to the *ith* RuleAnnotationClause.
 
-[DecisionRule attributes and model associations](#table-decisionrule-attributes-and-model-associations) presents the attributes and model associations of the DecisionRule element; [DecisionRule attributes and model associations](#table-decisionrule-attributes-and-model-associations) presents the attributes and model associations of the RuleAnnotation element.
+[DecisionRule attributes and model associations](#table-decisionrule-attributes-and-model-associations) presents the attributes and model associations of the DecisionRule element; [RuleAnnotation attributes and model associations](#table-ruleannotation-attributes-and-model-associations) presents the attributes and model associations of the RuleAnnotation element.
 
 ###### Table: DecisionRule attributes and model associations
 

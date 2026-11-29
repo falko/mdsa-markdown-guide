@@ -647,7 +647,10 @@ The complete FEEL grammar is specified below. Grammar rules are numbered, and in
 1. <a id="rule-iteration-context"></a>iteration context = expression, \[ "..", expression \];
 1. <a id="rule-string-escape-sequence"></a>string escape sequence = "\\'" | "\\"" | "\\\\" | "\\n" | "\\r" | "\\t" | code point;
 1. <a id="rule-at-literal"></a>at literal = "@", string literal
-1. <a id="rule-range-literal"></a>range literal = a. ( open range start | closed range start ) , range endpoint , ".." , range endpoint ( open range end | closed range end ) | b. open range start , ".." , range endpoint ( open range end | closed range end ) | c. ( open range start | closed range start ) , range endpoint , ".." , open range end ;
+1. <a id="rule-range-literal"></a>range literal =
+   1. <a id="rule-range-literal-i"></a>( open range start | closed range start ) , range endpoint , ".." , range endpoint ( open range end | closed range end ) |
+   1. <a id="rule-range-literal-ii"></a>open range start , ".." , range endpoint ( open range end | closed range end ) |
+   1. <a id="rule-range-literal-iii"></a>( open range start | closed range start ) , range endpoint , ".." , open range end ;
 1. <a id="rule-range-endpoint"></a>range endpoint = numeric literal | string literal | date time literal ;
 1. <a id="rule-descendant-expression"></a>descendant expression = expression , "..." , name ;
 
@@ -851,7 +854,7 @@ The value of a days and time duration can be expressed as a number of seconds. *
 
 Years and months durations in FEEL can be expressed using either a duration literal (see grammar [at literal](#rule-at-literal)) or the `duration()` and `years and months duration()` builtin functions (See [Conversion functions](#conversion-functions)). We use boldface years and month duration literals to represent values in the semantic domain. The literal format of the characters within the quotes of the string literal is defined by the lexical space of the XPath Data Model yearMonthDuration datatype. A years and months duration in the semantic domain is a pair of numbers for the years and months of duration, normalized such that the sum of these numbers is minimized. For example, FEEL(`duration("P0Y13M")`) = **P1Y1M**.
 
-The value of a years and months duration can be expressed as a number of months. *E.g.*, **value\_ymd(P1Y1M) = 13.** The **valueymd** function is one-to-one and so it has an inverse function **valueymd ₋₁**. *E.g.,* **valueymd ⁻¹(13) = P1Y1M.**
+The value of a years and months duration can be expressed as a number of months. *E.g.*, **valueymd(P1Y1M) = 13.** The **valueymd** function is one-to-one and so it has an inverse function **valueymd ₋₁**. *E.g.,* **valueymd ⁻¹(13) = P1Y1M.**
 
 #### Ternary logic
 
@@ -2412,7 +2415,7 @@ Else the result is **valuedtd ¹(valuedtd(e₁) \* value(e₂))** where **valued
 
 </td><td>
 
-If **valuedtd(e₂)=0**, the result is **null**. Else the result is **valuedtd(e₁) / valuedtd(e₂)** where **\_valuedtd** is defined in
+If **valuedtd(e₂)=0**, the result is **null**. Else the result is **valuedtd(e₁) / valuedtd(e₂)** where **valuedtd** is defined in
 
 [days and time duration](#days-and-time-duration).
 
@@ -2455,9 +2458,9 @@ Result
 
 </td><td>
 
-If **value(e₁)value(e2 )** requires a scale that is out of range, the result is **null**. Else the result is **(p,s)** such that
+If **value(e₁)^value(e₂)^** requires a scale that is out of range, the result is **null**. Else the result is **(p,s)** such that
 
-- **value(p,s)= value(e₁)^value(e₂⁾ + ε**
+- **value(p,s)= value(e₁)^value(e₂)^ + ε**
 
 - **p** is limited to 34 digits
 
@@ -4039,7 +4042,7 @@ Returns the **sample standard**
 
 </td><td>
 
-`stddev( 2, 4, 7, 5 ) = 2.08166599946613273528229 7706979931`
+`stddev( 2, 4, 7, 5 ) = 2.081665999466132735282297706979931`
 
 `stddev( [ 47 ] ) = null`
 
@@ -4543,8 +4546,6 @@ Example
 \(a\) `(range1.end > range2.start or (range1.end = range2.start and range1.end included and range2.start included)) and (range1.start < range2.end or (range1.start = range2.end and range1.start included and range2.end included))`
 
 </td><td><code>overlaps( [1..5], [3..8] ) = true</code><br><code>overlaps( [3..8], [1..5] ) = true</code><br><code>overlaps( [1..8], [3..5] ) = true</code><br><code>overlaps( [3..5], [1..8] ) = true</code><br><code>overlaps( [1..5], [6..8] ) = false</code><br><code>overlaps( [6..8], [1..5] ) = false</code><br><code>overlaps( [1..5], [5..8] ) = true</code><br><code>overlaps( [1..5], (5..8] ) = false</code><br><code>overlaps( [1..5), [5..8] ) = false</code><br><code>overlaps( [1..5), (5. .8] ) = false</code><br><code>overlaps( [5..8], [1..5] ) = true</code><br><code>overlaps( (5..8], [1..5] ) = false</code><br><code>overlaps( [5..8], [1..5) ) = false</code><br><code>overlaps( (5..8], [1..5) ) = false</code></td></tr>
-</table>
-<table>
 <tr><td>
 
 \(a\) `overlaps before(range1, range2)`
@@ -5214,7 +5215,7 @@ ChildExpression
 
 A Filter is a visual way to express list filtering.
 
-Filter inherits all the attributes and model associations from Expression. [ChildExpression attributes and model associations](#table-childexpression-attributes-and-model-associations) presents the additional attributes and model associations of the Filter element.
+Filter inherits all the attributes and model associations from Expression. [Filter attributes and model associations](#table-filter-attributes-and-model-associations) presents the additional attributes and model associations of the Filter element.
 
 ###### Table: Filter attributes and model associations
 

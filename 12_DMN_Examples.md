@@ -329,7 +329,7 @@ Auto-adjudication rate 90%
 
 </th><th>
 
-Monthly Auto- adjudication
+Monthly Auto-adjudication
 
 Rate
 
@@ -458,9 +458,7 @@ The DRG in [DRD of all automated decision-making](Images/drd-of-all-automated-de
 
 - The **Pre-bureau affordability** decision logic (shown as a boxed invocation in [Pre-bureau affordability decision logic](#table-pre-bureau-affordability-decision-logic)) invokes the Affordability calculation business knowledge model, passing `Applicant data.Monthly.Income` as the Monthly Income parameter, `Applicant data.Monthly.Repayments` as the Monthly Repayments parameter, `Applicant data.Monthly.Expenses` as the Monthly Expenses parameter, the output of the Pre-bureau risk category decision as the Risk Category parameter, and the output of the Required monthly installment decision as the Required Monthly Installment parameter.
 
-- The **Post-bureau affordability** decision logic (shown as a boxed invocation in [Post-bureau affordability decision logic](#table-post-bureau-affordability-decision-logic)) invokes the Affordability calculation business knowledge model, passing `Applicant data.Monthly.Income` as the Monthly
-
-> Income parameter, `Applicant data.Monthly.Repayments` as the Monthly Repayments parameter, `Applicant data.Monthly.Expenses` as the Monthly Expenses parameter, the output of the Post-bureau risk category decision as the Risk Category parameter, and the output of the Required monthly installment decision as the Required Monthly Installment parameter.
+- The **Post-bureau affordability** decision logic (shown as a boxed invocation in [Post-bureau affordability decision logic](#table-post-bureau-affordability-decision-logic)) invokes the Affordability calculation business knowledge model, passing `Applicant data.Monthly.Income` as the Monthly Income parameter, `Applicant data.Monthly.Repayments` as the Monthly Repayments parameter, `Applicant data.Monthly.Expenses` as the Monthly Expenses parameter, the output of the Post-bureau risk category decision as the Risk Category parameter, and the output of the Required monthly installment decision as the Required Monthly Installment parameter.
 
 - The **Affordability calculation** decision logic ([Affordability calculation decision logic](#table-affordability-calculation-decision-logic)) defines a boxed function deriving Affordability from Monthly Income, Monthly Repayments, Monthly Expenses and Required Monthly Installment. One step in this calculation derives Credit contingency factor by invoking the Credit contingency factor table business knowledge model, passing the output of the Risk category decision as the Risk Category parameter.
 
@@ -857,7 +855,7 @@ The input data elements include:
 
 - **Lender Ratings,** a structure of type *tLenderRatings* ([Type tLenderRatings, a collection of tLenderRating](#table-type-tlenderratings-a-collection-of-tlenderrating))
 
-The boxed expression format for the datatype definitions in [Type tProperty (non-normative representation)](#table-type-tproperty-non-normative-representation), [Type tBorrower](#table-type-tborrower), and [Type tLenderRatings, a collection of tLenderRating](#table-type-tlenderratings-a-collection-of-tlenderrating) is non-normative. [Type tProperty (non-normative representation)](#table-type-tproperty-non-normative-representation), for example, is a visualization of the XML representation of [Type tProperty (XML representation)](#example-2-ranked-loan-products).
+The boxed expression format for the datatype definitions in [Type tProperty (non-normative representation)](#table-type-tproperty-non-normative-representation), [Type tBorrower](#table-type-tborrower), and [Type tLenderRatings, a collection of tLenderRating](#table-type-tlenderratings-a-collection-of-tlenderrating) is non-normative. [Type tProperty (non-normative representation)](#table-type-tproperty-non-normative-representation), for example, is a visualization of the XML representation of [Type tProperty (XML representation)](#table-type-tproperty-xml-representation).
 
 ###### Table: Type tProperty (non-normative representation)
 
@@ -875,7 +873,8 @@ The boxed expression format for the datatype definitions in [Type tProperty (non
 </tbody>
 </table>
 
-**Type tProperty (XML representation)**
+###### Table: Type tProperty (XML representation)
+<table><tr><td>
 
 ```xml
 <semantic:itemDefinition name="tProperty" label="tProperty">
@@ -910,6 +909,8 @@ The boxed expression format for the datatype definitions in [Type tProperty (non
   </semantic:itemComponent>
 </semantic:itemDefinition>
 ```
+
+</td></tr></table>
 
 ###### Table: Type tBorrower
 

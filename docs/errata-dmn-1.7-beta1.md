@@ -17,6 +17,7 @@ noted ("fixed in the Markdown").
 
 ## Figures in Clause 8
 
+- **8.3.4 (DecisionRule metamodel)**: "Table 36 presents the attributes and model associations of the RuleAnnotation element"; Table 36 is the DecisionRule table, RuleAnnotation is Table 37. The Markdown refers to the RuleAnnotation table (fixed in the Markdown).
 - **Figure 8-14** ("Crosstab with multiple output components"): the cell for rules 1.3/2.3 lacks the comma that the other three output cells have ("output entry 1.3 output entry 2.3").
 - **"HC" vs "H"** (8.2.2): the text says "HC is a placeholder for hit policy indicator", but the schematic figures 8-5, 8-7 and 8-12 show "H".
 - **"Output label" vs "output label"**: capitalised in Figures 8-5, 8-7, 8-9, 8-15 and 8-16, lower case in 8-12 to 8-14.
@@ -28,6 +29,8 @@ noted ("fixed in the Markdown").
 - **Figure 7-4** ("Decision table with string literals"): shows the string literals with curly quotes; FEEL string literals use straight quotes ("HIGH"). The Markdown uses straight quotes.
 
 ## Clause 7
+
+- **7.2.2.1 (typographical string literals)**: "SHALL conform to grammar rule 22 (name)", but FEEL rule 22 is *division*; *name* is rule 25. The Markdown links to the rule *name* (fixed in the Markdown; the conversion had linked rule 22).
 
 - **List of FEEL built-in types**: "*date, time*, *date, and time*": the comma in "date, and time" is a typo (the Markdown writes `date and time`).
 - **typeLanguage link**: the link text "http://www.w3.org/2001/XMLSchema”" has a stray closing curly quote.
@@ -47,12 +50,22 @@ noted ("fixed in the Markdown").
 - **"If FEEL is used in other languages ... a version number MUST be added"**: probably means B-FEEL.
 - Many FEEL literals in the tables had curly quotes (`“x”`, `”1”`), now straight.
 
+## Clause 3 (References)
+
+- **[XFO]**: a stray "XQuery" follows the URL `https://www.w3.org/TR/xpath-functions/`. Not in the Markdown.
+- **[PRR]**: the document number reads "formal/2009-12 01" (hyphen missing). The Markdown has `formal/2009-12-01`.
+
 ## Clause 4
 
 - The summary of Clause 11 (B-FEEL) says it "provides examples of DMN used to model human and automated decision-making", which describes Clause 12.
 
 ## Clause 12 (examples)
 
+- **Spelling in the example models**: "MartitalStatus" (bindings and the Applicant data sample; the text says MaritalStatus), "Stragegy", "WrittenCosts", "debt-toincome". Kept.
+- **12.3 (ranked loan products)**: "see also clauses 0 and 10.6.1": a broken Word reference. Kept.
+- **"the first four context entries (Figure 12-51)"**: the entries are in Figure 12-50. Kept.
+- **Applicant data sample**: Expenses 100000, while the example context in Clause 10 has 3000. Kept; for the editors to decide.
+- **Figure 12-36** (Type tProperty, XML representation) was an image of XML; it is a code listing in a table now (Table 12.x), so that the references to it keep their number.
 - **Figures 12-30 to 12-33 are shifted by one**: "Requested Product input data sample" shows Bureau data, "Bureau Data input data sample" the output of the Bureau Strategy decision service, "Output of the Bureau Strategy Decision Service" the Routing output, and "Output of the Routing decision Service" the Requested product. (The Markdown puts each table under its own caption.)
 - **"MartitalStatus"** in Applicant data and in the Application risk score invocation; the text says MaritalStatus.
 - **"Stragegy"** in the output of the Bureau Strategy decision service.
@@ -68,6 +81,17 @@ noted ("fixed in the Markdown").
 
 ## Clause 10 (FEEL)
 
+- **Built-in functions (10.3.4)**:
+  - round half down: the description says "rounding mode round up"; it should say "round half down".
+  - The example `stddev( [ ] ) = null` is in the row of mode; it belongs to stddev.
+  - decimal uses "number¹" for the scale, floor to round half down plain "number1"; the footnote marker should be the same.
+  - Range functions: `before( 1, (1.10] )` should read `(1..10]`; the examples also have stray spaces in `[1..1 0]`, `[1.. 11)`, `(5. .8]`, `(1. .5]` and in `range 1 .end`.
+- **Properties (10.3.2.x)**: seconds: "The normalized minutes component"; should be seconds.
+- **Semantics of division (10.3.2.x)**: days and time duration / number: `valuedtd ¹(valuedtd(e₁) * value(e₂))`, which should be `valuedtd⁻¹(valuedtd(e₁) / value(e₂))`; elsewhere "valuedtj¹" for `valuedtd⁻¹`, and several inverse functions with a subscript "₋₁" instead of the superscript "⁻¹".
+- **Semantics of for (rule 44)**: `FEEL(e, si, ...` probably should be `FEEL(e, s'')`.
+- **Value functions**: 1.7 writes them with subscripts (value_t, value_dt, value_dtd, value_ymd); the Markdown writes valuet, valuedt, valuedtd, valueymd.
+- **10.5 (Filter metamodel)**: "Table 90 presents the additional attributes and model associations of the Filter element"; Table 90 is the ChildExpression table, Filter is Table 91. The Markdown refers to the Filter table (fixed in the Markdown).
+- **10.5 (ContextEntry metamodel)**: the caption of Table 85 reads "ContexEntry attributes and model associations" (typo for ContextEntry). Kept in the Markdown.
 Stray spaces inside FEEL examples (from the Word source; kept in the Markdown):
 `number("1.000.000,01 ", ". ", ",")`, `"\ U01F4 0E"` (for `"\U01F40E"`), `date("2017-01-01 ")`, `>= @"201 9-01-01"`, `not(e 1= e2)`, `every n 1 in e 1, ...`, `range 1 .end` / `range 1 .start` throughout the range function definitions, `time("1 1:00:00Z")`, `decimal(2. 5, 0)`, `modulo(10. 1, 4.5)`, `before( 1, (1.10] )`, `after( [1..1 0], ...)`, `overlaps( [1..5), (5. .8] )`, `get value(..., "key1 ")`, `"java.lang.Math "`, `S ₁` in the context types.
 
@@ -88,3 +112,8 @@ Wrong content:
 Structure:
 - "Examples of equivalence and conformance relations" repeats its header row before the last row.
 - "Semantics of range functions" is split into two tables; the second has no caption.
+## Clause 14 and Annexes
+
+- **14 (DMN DI class diagrams)**: "DC::Dimens ion" (stray space) in the DMNShape attributes. Kept.
+- **Annex A**: "Annex A..3 above" (doubled period, broken reference). Kept.
+
