@@ -47,6 +47,7 @@ RUN tlmgr install \
   helvetic \
   ifmtarg \
   import \
+  latexdiff \
   marginnote \
   ragged2e \
   soul \
@@ -57,6 +58,7 @@ RUN tlmgr install \
   titlesec \
   todonotes \
   transparent \
+  ulem \
   varwidth \
   xifthen \
   xstring

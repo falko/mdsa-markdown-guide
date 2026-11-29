@@ -40,7 +40,7 @@ references are links whose text is the target's title or caption.
 
 Start every commit message that changes the specification with the Jira key
 of its issue, e.g. `DMN18-23: Fix the result type of floor`; the change bar
-version (`make changebar from=REVISION`) attributes each change to the issue
+version (`make changebar from=REVISION [to=REVISION]`) attributes each change to the issue
 of its commit. Keep commits to one issue each.
 
 ## Building
