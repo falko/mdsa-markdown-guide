@@ -17,6 +17,10 @@ written like this.[^note]
     - first item
     - second item
 
+As on GitHub, only numbers start a numbered list. A line or table cell that
+starts with a letter or roman numeral, such as "(a) before(point1, point2)" or
+"b. the second case", is text.
+
 ## Code listings
 
 Fenced code blocks become code listings, formatted with the LaTeX `listings`

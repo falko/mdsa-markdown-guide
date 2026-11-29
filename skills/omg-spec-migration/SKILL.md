@@ -121,13 +121,28 @@ first, so that people only confirm what the tools could not decide.
      nowhere in the new PDF; get this as close to zero as possible and explain
      the rest (text that was in images and is now in tables counts as added).
    - *Reordered, renumbered, format, moved*: skim; these are expected.
-3. **Counts**: headings, figures, tables, grammar rules, code examples, in the
+3. **Grammars and code**: `migration/qa/grammar-compare.py` compares the
+   grammars rule by rule (every rule must match, except documented errata);
+   `migration/qa/code-compare.py` checks that every code span of the Markdown
+   occurs in the original (the rest: table cells read in another order,
+   listings that were images, errata).
+4. **References**: the text comparison lists inconsistent references (an old
+   figure or table number printed as two new ones, or two old ones as one).
+   Each is a wrong reference, in the original or in the conversion.
+5. **Counts**: headings, figures, tables, grammar rules, code examples, in the
    source and the result (e.g. `grep -c` on the Markdown against the original's
    list of figures and tables). Every caption and heading of the original
    exists.
-4. **Text of code**: code is compared like text by the comparison; also check
+6. **Text of code**: code is compared like text by the comparison; also check
    that all code is ASCII where the original's code was (the build reports
    typographic characters in code).
+
+**Agent triage** of the comparison report: split the rows of the "lost" and
+"changed" groups by page range among agents. Each classifies every row as
+present (extracted differently), a convention, an erratum or a problem (with
+file, line and fix), checking both PDFs and the Markdown, without editing.
+In DMN, this found faults no check had shown (table cells starting with
+"(a)", a table split in two, a missing caption, a paragraph split in two).
 
 **Agent review**, after the checks: per clause, an agent compares the pages
 of both PDFs as images (figures, notation tables, equations, anything the text

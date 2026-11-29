@@ -145,6 +145,23 @@ example:
 
 [^start]: A start position of 0 is treated like 1.
 
+A code block in a cell is printed line by line, in the code font, with its
+language's highlighting. A listing that should have a caption and a number,
+such as the XML of an example, can be written as a table of one cell:
+
+###### Table: Type tProperty (XML representation, excerpt)
+<table><tr><td>
+
+```xml
+<semantic:itemDefinition name="tProperty" label="tProperty">
+  <semantic:itemComponent name="Address">
+    <semantic:typeRef>string</semantic:typeRef>
+  </semantic:itemComponent>
+</semantic:itemDefinition>
+```
+
+</td></tr></table>
+
 Pipe tables are enough for simpler content: math, images, and line breaks
 written as `<br>`:
 

@@ -117,6 +117,24 @@ def artifacts(pgs):
     return found
 
 
+# Editorial changes that a migration makes on purpose: (old, new, name), each
+# a regular expression for the whole old and new text of a difference
+CONVENTIONS = [
+    (r'Fig-?ures?', r'Ta-?bles?', 'figure of notation became a table'),
+    (r'(\d+\.?\s?)?[a-h]', r'(\d+\.\s?)?(i|ii|iii|iv|v|vi|vii|viii)', 'grammar alternatives a, b, c -> i, ii, iii'),
+    (r'(This|The) page (is )?intentionally left blank\.?', r'', 'layout note removed'),
+    (r'[Ss]ections?', r'Clauses?|', 'section reference generated'),
+    (r'(\d+\.\s?)+', r'', 'typed number removed (generated)'),
+]
+
+
+def convention(old, new):
+    for o, n, name in CONVENTIONS:
+        if re.fullmatch(o, old.strip()) and re.fullmatch(n, new.strip()):
+            return name
+    return None
+
+
 def text(toks):
     return re.sub(r' ([^\w\s"\'(\[])', r'\1', ' '.join(t[1] for t in toks))
 
@@ -130,7 +148,7 @@ def main(old_pdf, old_margins, new_pdf, new_margins, report):
     # runs of deleted and inserted words, to find moved text
     deleted = collections.Counter()
     inserted = collections.Counter()
-    REF = r'\b(figures?|tables?|rules?|clauses?|chapters?|sections?)\s*[\d.]*\d'
+    REF = r'\b(figures?|tables?|clauses?|chapters?|sections?)\s*[\d.]*\d'
     refs = lambda s: re.sub(REF, 'REF', re.sub(r'(\d)\s*\.\s*(?=\d)', r'\1.', s), flags=re.I)
     mkey = lambda toks: re.sub(r'[\W_]+', '', refs(text(toks))).lower()
     for a0, al, b0, bl in hunks:
@@ -153,7 +171,8 @@ def main(old_pdf, old_margins, new_pdf, new_margins, report):
         return len(g & other_grams) >= 0.9 * len(g)
 
     cats = collections.OrderedDict((k, []) for k in (
-        'changed', 'reordered', 'renumbered', 'format', 'moved'))
+        'lost', 'changed', 'added', 'convention', 'reordered', 'renumbered',
+        'format', 'moved'))
     lost, added = 0, 0
     for a0, al, b0, bl in hunks:
         old = a[a0:a0 + al]
@@ -171,13 +190,33 @@ def main(old_pdf, old_margins, new_pdf, new_margins, report):
             cat = 'renumbered'
         elif present(old, grams_b) and present(new, grams_a):
             cat = 'reordered'
+        elif convention(text(old), text(new)):
+            cat = 'convention'
+            row = row + (convention(text(old), text(new)),)
         else:
-            cat = 'changed'
-            lost += len(words(old)) if not present(old, grams_b) else 0
-            added += len(words(new)) if not present(new, grams_a) else 0
+            old_here, new_here = present(old, grams_b), present(new, grams_a)
+            cat = 'lost' if not old_here and new_here else 'added' if old_here and not new_here else 'changed'
+            lost += len(words(old)) if not old_here else 0
+            added += len(words(new)) if not new_here else 0
         cats[cat].append(row)
+    # Consistency of references: each old number of a figure, table or clause
+    # maps to one new number, and no two old numbers map to the same new one
+    pairs = collections.defaultdict(set)
+    for a0, al, b0, bl in hunks:
+        m = re.search(r'\b(Figure|Table|[Cc]lause|[Ss]ection)\s*$', text(a[max(0, a0 - 1):a0]))
+        o, n = text(a[a0:a0 + al]).replace(' ', ''), text(b[b0:b0 + bl]).replace(' ', '')
+        caption = a0 + al < len(a) and a[a0 + al][0] == ':'   # "Table 54: Caption"
+        if m and not caption and re.fullmatch(r'[\d.]+\d', o) and re.fullmatch(r'[\d.]+\d', n):
+            kind = m.group(1).capitalize()
+            kind = 'Figure/Table' if kind in ('Figure', 'Table') else 'Clause'
+            pairs[(kind, 'old', o)].add(n)
+            pairs[(kind, 'new', n)].add(o)
+    conflicts = sorted((k, v) for k, v in pairs.items() if len(v) > 1)
     titles = {
+        'lost': 'Lost: text of the old PDF that occurs nowhere in the new one (to review first)',
         'changed': 'Changed words (to review)',
+        'added': 'Added: text of the new PDF that occurs nowhere in the old one (e.g. notation tables that were images)',
+        'convention': 'Conventions of the migration (listed once in the editorial changes)',
         'reordered': 'Reordered (the words occur elsewhere in the other PDF, e.g. table cells read in another order)',
         'renumbered': 'Renumbered references (generated numbers; Figure/Table for figures that became tables)',
         'format': 'Punctuation, case or spacing only',
@@ -185,7 +224,8 @@ def main(old_pdf, old_margins, new_pdf, new_margins, report):
     }
     cell = lambda s: s.replace('|', '\\|')[:400]
     table = lambda rs: '| Old p. | New p. | After | Old | New |\n|---|---|---|---|---|\n' + ''.join(
-        f'| {pa} | {pb} | …{cell(ctx[-60:])} | {cell(o)} | {cell(n)} |\n' for pa, pb, ctx, o, n in rs)
+        f'| {r[0]} | {r[1]} | …{cell(r[2][-60:])} | {cell(r[3])} | {cell(r[4])}'
+        + (f' ({r[5]})' if len(r) > 5 else '') + ' |\n' for r in rs)
     summary = ', '.join(f'{len(v)} {k}' for k, v in cats.items())
     with open(report, 'w') as f:
         f.write(f'# Text comparison\n\nOld: `{old_pdf}` ({len(a)} tokens)  \n'
@@ -193,13 +233,17 @@ def main(old_pdf, old_margins, new_pdf, new_margins, report):
                 f'{len(hunks)} differences: {summary}. In the changed ones, '
                 f'{lost} words of the old PDF occur nowhere in the new one, and '
                 f'{added} words of the new PDF nowhere in the old one.\n')
+        f.write(f'\n## Inconsistent references\n\n{len(conflicts)} found: an old number '
+                'printed as several new ones, or several old numbers as one new one (a wrong '
+                'reference in the original or in the Markdown).\n\n' + ''.join(
+                    f'- {k[0]} {k[2]} ({k[1]}) -> {", ".join(sorted(v))}\n' for k, v in conflicts))
         f.write(f'\n## Artifacts in the new PDF\n\n{len(arts)} found.\n\n'
                 '| New p. | What | Text |\n|---|---|---|\n' + ''.join(
                     f'| {n} | {w} | …{cell(t)}… |\n' for n, w, t in arts))
         for k, rs in cats.items():
             f.write(f'\n## {titles[k]}\n\n{len(rs)} differences.\n\n' + table(rs))
     print(f'{len(hunks)} differences: {summary}; changed: {lost} words lost, {added} added; '
-          f'{len(arts)} artifacts -> {report}')
+          f'{len(arts)} artifacts, {len(conflicts)} inconsistent references -> {report}')
 
 
 if __name__ == '__main__':
