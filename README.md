@@ -140,7 +140,10 @@ make pandoc check
 
 This builds the Docker image (the first time takes several minutes), builds the PDF
 (`MDTEST_1.0.pdf`), and checks it for undefined references and citations and for
-Markdown references that Pandoc did not process. It fails if it finds any.
+Markdown references that Pandoc did not process. It fails if it finds any. It
+also warns about layout problems: lines or tables wider than the page (with the
+PDF page), text in the margin, images that no file uses, and raster images of
+low resolution.
 `make pandoc build run` builds the PDF without the check.
 
 Until the Markdown pipeline fixes are merged into `mdsa-omg-core`, build with a

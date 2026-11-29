@@ -65,7 +65,9 @@ before inventing a way.
    `[check] OK: no undefined references or citations, no unprocessed Markdown references`
    and the exit status is 0. Do not infer success from a `grep` that finds
    `exit=` or from the PDF existing; never push or report success on a failed
-   build. A full build takes minutes; for notation tables a specification may
+   build. Treat its layout warnings (overfull lines or tables, text in the
+   margin, unused images, low-resolution raster images) as findings to fix or
+   explain; each names the PDF page. A full build takes minutes; for notation tables a specification may
    have a quicker preview (DMN: `tools/preview-tables.sh FILE.md`).
 5. Look at the pages you changed in the PDF (render them to PNG with
    `pdftoppm -f N -l N -r 90 -png`): numbering, references ("Table 8.3",
