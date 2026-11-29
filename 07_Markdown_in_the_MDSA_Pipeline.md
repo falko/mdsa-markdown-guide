@@ -1,5 +1,22 @@
 # Markdown in the MDSA Pipeline
 
+## Approach
+
+A specification written in Markdown is reviewed mostly in GitHub's preview of
+its files, and anyone who knows Markdown should be able to fix a typo or
+propose a change without learning Pandoc or LaTeX. So the Markdown is standard
+Markdown, written the way GitHub shows it: headings, paragraphs, lists, links,
+images, tables and code. It carries the content of the specification and
+nothing else: no identifiers, no attributes, no typed numbers, no layout.
+
+The build adds the formal parts of an OMG specification. It numbers clauses,
+figures, tables and grammar rules, turns a table's caption heading into its
+caption, turns links into numbered references ("Clause 9", "Table 10.1"), and
+takes the layout, fonts and page breaks from the OMG LaTeX templates. The same
+source therefore reads naturally on GitHub and becomes a formal document in
+the PDF. When Markdown is converted from another format, such as Word, only
+its content is kept; its layout is not.
+
 ## How Markdown files are built
 
 A specification repository created from the MDSA template contains one file

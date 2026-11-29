@@ -97,16 +97,59 @@ agent comparing PDF pages of old and new works well as a check.
 
 ### 5. Verification
 
-- `make check` ends with `[check] OK: ...` and exit status 0.
-- The counts of phase 3 match; every caption and heading of the source exists.
-- References print numbers ("Table 8.3", "Clause 9", "rule 2.i"), never "??".
-- Every page of the new PDF has been looked at, at least as thumbnails:
-  overflowing tables and code, empty or doubled figures, wrong captions
-  (figures under the wrong caption are a common converter error).
-- Text searches for leftovers: curly quotes and `…` in code, `\` escapes,
-  `{-}` outside the cases that need it, typed numbers in headings or links,
-  two trailing spaces (Word line breaks).
-- GitHub view of a few files of each kind: tables, links, anchors.
+The question is whether any specified content was lost or changed, not
+whether the PDF looks the same: layout, fonts, page breaks and what is on
+which page will differ, and that is intended. Run the deterministic checks
+first, so that people only confirm what the tools could not decide.
+
+**Deterministic checks** (repeat after every round of fixes):
+
+1. **Build check**: `make check` ends with `[check] OK: ...` and exit status
+   0: no undefined references, citations or labels, no unprocessed Markdown.
+   The build's warnings (link text that is not the target's title or caption,
+   missing targets) must be zero or explained.
+2. **Text comparison**: `migration/qa/pdf-text-diff.py` compares the text of
+   the original PDF and the new one word by word, without layout. Work
+   through its report:
+   - *Artifacts*: fix every one in the Markdown (or the core, if it is
+     generic), or explain it.
+   - *Changed words*: each row is a conversion convention (Figure became
+     Table, grammar alternatives a/b/c became i/ii/iii, typed rule numbers),
+     an erratum, or a real loss or addition. Fix losses; list conventions and
+     errata (below).
+   - *Lost words*: the report counts the words of the original that occur
+     nowhere in the new PDF; get this as close to zero as possible and explain
+     the rest (text that was in images and is now in tables counts as added).
+   - *Reordered, renumbered, format, moved*: skim; these are expected.
+3. **Counts**: headings, figures, tables, grammar rules, code examples, in the
+   source and the result (e.g. `grep -c` on the Markdown against the original's
+   list of figures and tables). Every caption and heading of the original
+   exists.
+4. **Text of code**: code is compared like text by the comparison; also check
+   that all code is ASCII where the original's code was (the build reports
+   typographic characters in code).
+
+**Agent review**, after the checks: per clause, an agent compares the pages
+of both PDFs as images (figures, notation tables, equations, anything the text
+comparison cannot see) and reports differences, without fixing them.
+
+**Human review**, last: the editors page through the new PDF next to the old
+one, looking at what no tool checks: figures (right image under the right
+caption, complete), notation tables against the original figures, tables that
+were images, and the rows the tools left unexplained. With the checks done,
+this is a final confirmation and should find little.
+
+**Editorial changes for the record.** OMG treats an adopted specification like
+source code: changes need a vote. Keep two lists for the task force:
+- the conventions of the migration that change the text without changing its
+  meaning (generated numbers, "Figure" to "Table" for figures that became
+  tables, grammar alternative numbering, straight quotes in code, references
+  printed as "Clause 6" or "6.2", bibliography style), described once each,
+  with the comparison report as evidence that nothing else changed;
+- the errata (`docs/errata-...md`): errors of the original found during the
+  migration, each kept as it was or fixed with the editors' agreement.
+The task force can then vote that the Markdown carries the adopted content,
+with the editorial changes listed, as the base for the next revision.
 
 ## Lessons from DMN
 
@@ -123,5 +166,12 @@ agent comparing PDF pages of old and new works well as a check.
 - Decide unnumbered headings with the specification's editors: most headings
   that Word leaves unnumbered are front matter (unnumbered automatically) or
   should be numbered; the rest become bold paragraphs.
+- Run the text comparison as soon as the first build works, not at the end.
+  In DMN it found what page-by-page reviews had missed: "clauses Clause 6"
+  and "rule 38, rule 39" (references after "clauses" and "rules"), grammar
+  rules with doubled quotes from the converter, character literals such as
+  `(' ')` whose quotes were curled the wrong way (write them as inline code),
+  and apostrophes in all code printed curly (set `upquote=true` for
+  `listings`).
 - Keep the converter output (OUTDIR) until the migration is reviewed; it is
   the reference for what the converter did and what people changed.

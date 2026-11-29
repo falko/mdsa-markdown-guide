@@ -31,6 +31,11 @@ in Clause 10". Do not write `click [here](#tables)` or
 `the [Tables](#tables) clause`. The build warns when a link text is not the title
 of the heading it links to.
 
+After the words "clause", "annex", "figure", "table" or "rule" (also in the
+plural), the references that follow show their numbers only, so a list reads
+as it would be typed: `clauses [Figures](09_Figures.md) and [Tables](10_Tables.md)`
+becomes "clauses [Figures](09_Figures.md) and [Tables](10_Tables.md)" in the PDF.
+
 Links to web pages stay links. Links to other files in the repository, such as
 models, cannot be followed in the PDF; the build warns about them. Refer to
 other documents with citations instead (see [Citations](12_Citations.md)).

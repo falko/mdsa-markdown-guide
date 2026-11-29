@@ -32,7 +32,8 @@ Check the generated PDF:
    repeats on every page, and its caption is below its last row.
 7. The terms in Clause 4 are formatted as a definition list.
 8. The example links in [Links to sections](11_Cross-references.md#links-to-sections)
-   show "Clause 10", "10.1", "8.2", "Clause 9" and "11.1", and the note in
+   show "Clause 10", "10.1", "8.2", "Clause 9" and "11.1", the list after
+   "clauses" shows "clauses 9 and 10", and the note in
    [Reviewing on GitHub](15_Reviewing_on_GitHub.md) is shown as a paragraph
    headed "Note".
 9. Every table caption is below its table, and no `Table:` heading appears as a

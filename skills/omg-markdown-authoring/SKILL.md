@@ -83,6 +83,9 @@ before inventing a way.
   without them, `*`, `_` and backticks are literal characters, as on GitHub.
 - Lists and headings directly after a line of text are lists and headings, as
   on GitHub.
+- A character literal in text, such as a space written `(' ')`, gets curly
+  quotes, curled the wrong way; write it as inline code. Set `upquote=true`
+  in the specification's `\lstset`, or `listings` prints `'` in code curly.
 - A Word or PDF source often shows a curly quote, an en dash or a ligature in
   code: write ASCII.
 - Do not add a feature to the core for one specification; ask whether

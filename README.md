@@ -198,6 +198,31 @@ This repository needs changes to the MDSA pipeline that are proposed upstream:
   and `docker_build_opts=` options, and passing `GITHUB_ACTIONS` into the container
   for annotations.
 
+## Design decisions
+
+The Markdown carries the content, and the build adds the formal parts: numbering,
+captions, references, layout. Alternatives that were tried and dropped:
+
+- **pandoc-crossref for numbering.** It needs its own syntax (`{#sec:id}`,
+  `@sec:id`), which GitHub shows as typed text. The links are resolved to their
+  targets anyway (to check link texts and to find targets in other files), so
+  `crossref-links.lua` writes the LaTeX labels and `\ref`s itself, and LaTeX
+  numbers them. That syntax still works, translated by the same filter.
+- **Pandoc attributes** (`{#id}`, `{.class}`, fenced divs), **Pandoc's
+  `Table: caption`** and **grid tables**: GitHub shows them as text. Captions
+  are `###### Table:` headings, and complex tables are HTML tables.
+- **Captions above tables in the PDF**: the Markdown has the caption heading
+  above the table, for GitHub and for links; the PDF follows the OMG style.
+- **Pandoc's code highlighting**: the OMG templates use `listings`, so the
+  Markdown does too.
+- **`longtable`**: no full grid with merged cells; `tabularray` has both.
+- **Word's layout for converted specifications** (page breaks matching Word's
+  pages, column widths, image sizes, fonts): layout comes from the OMG
+  templates. An earlier DMN version matched Word's page breaks; it was dropped.
+- **Hand-written LaTeX for inline FEEL** in DMN's filter: it broke on `%` and
+  unbalanced braces; Pandoc writes the code, and the filter only names the
+  language.
+
 ## Known limitations
 
 - Terms in Clause 4 put the definition on the same line as the term.
@@ -224,3 +249,4 @@ This repository needs changes to the MDSA pipeline that are proposed upstream:
 | `AGENTS.md` (`CLAUDE.md`, `GEMINI.md` point to it) | Instructions for coding agents |
 | `skills/` | Agent skills: authoring Markdown specifications, migrating specifications from Word or PDF |
 | `migration/word/` | Converter from Word to Markdown, kept for the next migration |
+| `migration/qa/` | Text comparison of an original PDF and the PDF built from the Markdown |
