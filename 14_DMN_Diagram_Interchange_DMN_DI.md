@@ -89,16 +89,12 @@ Description
 
 </td><td>
 
-The resolution of the diagram expressed in user units per inch. Default is
-
-300
+The resolution of the diagram expressed in user units per inch. Default is 300
 
 </td></tr>
 <tr><td>
 
-**diagramElements**:
-
-DMNDiagramElement \[0..\*\]
+**diagramElements**: DMNDiagramElement \[0..\*\]
 
 </td><td>A list of DMNDiagramElement (DMNShape and DMNEdge) that are depicted in this diagram.</td></tr>
 <tr><td>
@@ -185,9 +181,7 @@ Description
 </td><td>If the DMNShape depicts an Input Data element then this attribute is used to determine if the Input Data is listed on the Decision element (true) or drawn as separate notational elements in the DRD (false).</td></tr>
 <tr><td>
 
-**decisionServiceDividerLine**:
-
-DMNDecisionServiceDividerLine \[0..1\]
+**decisionServiceDividerLine**: DMNDecisionServiceDividerLine \[0..1\]
 
 </td><td>If the DMNShape depicts a Decision Service, this attribute references a DMNDecisionServiceDividerLine which is a DI::Edge that defines s where the DMNShape is divided into two parts by a straight solid line. This can be the case when a DMNShape depicts a Decision Service, where the set of output decisions is smaller than the set of encapsulated decisions. The start and end waypoints of the decisionServiceDividerLine MUST be on the border of the DMNShape.</td></tr>
 <tr><td>
@@ -203,13 +197,7 @@ DMNDecisionServiceDividerLine \[0..1\]
 
 The DMNEdge class specializes DI::Edge and DMNDiagramElement. It is a kind of Edge that can depict a relationship between two **DMN** model elements.
 
-DMNEdge are used to depict Requirements or Associations in the **DMN** model. Since DMNDiagramElement might be depicted more than once, sourceElement and targetElement attributes allow to determine to which depiction a
-
-DMNEdge is connected. When DMNEdge has a source, its sourceModelElement MUST refer to the
-
-DMNDiagramElement it starts from. That DMNDiagramElement MUST resolved to the DMNElement that is the actual source of the Requirement or Association. For Requirement, this is the required DMNElement. When it has a target, its targetModelElement MUST refer to the DMNDiagramElement where it ends. That
-
-DMNDiagramElement MUST resolved to the DMNElement that is the actual target of the Requirement or Association. For Requirement, this is the DMNElement holding it.
+DMNEdge are used to depict Requirements or Associations in the **DMN** model. Since DMNDiagramElement might be depicted more than once, sourceElement and targetElement attributes allow to determine to which depiction a DMNEdge is connected. When DMNEdge has a source, its sourceModelElement MUST refer to the DMNDiagramElement it starts from. That DMNDiagramElement MUST resolved to the DMNElement that is the actual source of the Requirement or Association. For Requirement, this is the required DMNElement. When it has a target, its targetModelElement MUST refer to the DMNDiagramElement where it ends. That DMNDiagramElement MUST resolved to the DMNElement that is the actual target of the Requirement or Association. For Requirement, this is the DMNElement holding it.
 
 DMNEdge extends DI::Edge and has the following properties:
 
@@ -237,9 +225,7 @@ Description
 </td><td>A reference to an InformationRequirement, KnowledgeRequirement, AuthorityRequirement or Association.</td></tr>
 <tr><td>
 
-**sourceElement**:
-
-DMNDiagramElement\[0.. 1\]
+**sourceElement**: DMNDiagramElement\[0.. 1\]
 
 </td><td>The actual DMNDiagramElement this DMNEdge is connecting from. MUST be specified when the DMNEdge has a source.</td></tr>
 <tr><td>
@@ -270,9 +256,7 @@ DMNLabel extends DI::Shape and has the following properties:
 
 ![DMNStyle](Images/dmnstyle.svg)
 
-DMNStyle specializes DC::Style. It is a kind of Style that provides appearance options for a
-
-DMNDiagramElement.
+DMNStyle specializes DC::Style. It is a kind of Style that provides appearance options for a DMNDiagramElement.
 
 DMNStyle is used to keep some non-normative visual attributes such as colors and font. DMN doesn’t give any semantic to color and font styling, but tools can decide to use them and interchange them.
 
@@ -322,9 +306,7 @@ Description
 
 </td><td>
 
-A unique id for this style so it can be referenced. Only styles defined in the DMNDI can be referenced by
-
-DMNDiagramElement and DMNDiagram.
+A unique id for this style so it can be referenced. Only styles defined in the DMNDI can be referenced by DMNDiagramElement and DMNDiagram.
 
 </td></tr>
 <tr><td>
@@ -380,9 +362,7 @@ Default is white.
 </td><td>If the text should be stroke through. Default is false.</td></tr>
 <tr><td>
 
-**labelHorizontalAlignment**:
-
-AlignmentKind \[0..1\]
+**labelHorizontalAlignment**: AlignmentKind \[0..1\]
 
 </td><td>
 

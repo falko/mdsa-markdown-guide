@@ -428,8 +428,8 @@ A multiple hit table may return output entries from multiple rules. The result w
 
 6.  **R**ule order: returns all hits in rule order. Note: the meaning may depend on the sequence of the rules.
 
-7.  **C**ollect: returns either all hits in arbitrary order, or the result of applying a simple function to them. An operator (`'+'`, `'<'`, `'>'`, `'#'`) can be added. If no operator is present, the result is the list of the output entries of all the rules matched.  
-      
+7.  **C**ollect: returns either all hits in arbitrary order, or the result of applying a simple function to them. An operator (`'+'`, `'<'`, `'>'`, `'#'`) can be added. If no operator is present, the result is the list of the output entries of all the rules matched.
+
     If an operator is present, the result is a singleton value resulting from applying the function denoted by the selected operator to the list of the output entries of all the rules matched. Collect operators are:
 
     a\) + (sum): the result of the decision table is the sum of all the outputs.
@@ -489,9 +489,7 @@ DecisionTable is a concrete specialization of Expression.
 
 An instance of DecisionTable contains a list of rules which are instances of DecisionRule, a list of inputs which are instances of InputClause, a list of outputs which are instances of OutputClause, and a list of annotations which are instances of RuleAnnotationClause.
 
-It has a preferredOrientation, which SHALL be one of the enumerated
-
-DecisionTableOrientation: Rule-as-Row, Rule-as-Column or CrossTable. An instance of DecisionTable SHOULD BE represented as specified by its preferredOrientation, as defined in clause [Table orientation](#table-orientation).
+It has a preferredOrientation, which SHALL be one of the enumerated DecisionTableOrientation: Rule-as-Row, Rule-as-Column or CrossTable. An instance of DecisionTable SHOULD BE represented as specified by its preferredOrientation, as defined in clause [Table orientation](#table-orientation).
 
 An instance of DecisionTable has an associated hitPolicy, which SHALL be one of the enumerated HitPolicy: UNIQUE, FIRST, PRIORITY, ANY, COLLECT, RULE ORDER, OUTPUT ORDER. The default value for the hitPolicy attribute is: UNIQUE. In the diagrammatic representation of an instance of DecisionTable, the hitPolicy is represented as specified in clause [Hit policy](#hit-policy).
 
@@ -557,9 +555,7 @@ Default is: UNIQUE.
 </td><td>If present, this attribute specifies the aggregation function to be applied to the unordered set of values of the applicable rules to determine the value of this DecisionTable when the hitPolicy is COLLECT.</td></tr>
 <tr><td>
 
-**preferredOrientation:**
-
-Decis ionTableOrientation \[0.. 1\]
+**preferredOrientation:** Decis ionTableOrientation \[0.. 1\]
 
 </td><td>The preferred orientation for the diagrammatic representation of this DecisionTable. This DecisionTable SHOULD BE represented as specified by this attribute.</td></tr>
 <tr><td>
@@ -592,10 +588,10 @@ When a DecisionTable contains more than one OutputClause, each OutputClause SHAL
 
 | Attribute | Description |
 |------------------------------------|------------------------------------|
-| **typeRef: String** \[1\] | The OutputClause of a single output decision table SHALL NOT specify a typeRef. OutputClauses of a multiple output decision table MAY specify a typeRef. A typeRef is the name of the datatype of the output, either an ItemDefinition, a base type in the specified expressionLanguage, or an imported type. |
+| **typeRef**: String \[1\] | The OutputClause of a single output decision table SHALL NOT specify a typeRef. OutputClauses of a multiple output decision table MAY specify a typeRef. A typeRef is the name of the datatype of the output, either an ItemDefinition, a base type in the specified expressionLanguage, or an imported type. |
 | **name:** string \[0..1\] | The OutputClause of a single output decision table SHALL NOT specify a name. OutputClauses of a multiple output decision table SHALL specify a name. |
 | **outputValues:** UnaryTests \[0..1\] | This attribute contains UnaryTests that constrain the result of the outputEntrys of the DecisionRules corresponding to this OutputClause. |
-| **defaultOutputEntry: Literal**Expression \[0..1\] | In an Incomplete table, this attribute lists an instance of LiteralExpression that is selected when no rules match for the decision table. |
+| **defaultOutputEntry**: LiteralExpression \[0..1\] | In an Incomplete table, this attribute lists an instance of LiteralExpression that is selected when no rules match for the decision table. |
 
 ###### Table: RuleAnnotationClause attributes and model associations
 
@@ -615,9 +611,7 @@ Description
 
 </td><td>
 
-RuleAnnotationClause SHALL specify a name
-
-that is used as the name of the rule annotation column of the containing decision table.
+RuleAnnotationClause SHALL specify a name that is used as the name of the rule annotation column of the containing decision table.
 
 </td></tr>
 </table>
@@ -628,9 +622,7 @@ The class DecisionRule is used to model the rules in a decision table (see [Nota
 
 An instance of DecisionRule has an ordered list of inputEntry instances which are instances of UnaryTests, an ordered list of outputEntry instances, which are instances of LiteralExpression, and an ordered list of ruleAnnotations.
 
-In a tabular representation of the containing instance of DecisionTable, the representation of an instance of
-
-DecisonRule depends on the orientation of the decision table. For instance, if the decision table is represented horizontally (rules as row, see [Table orientation](#table-orientation)), instances of DecisionRule are represented as rows, with all the inputEntrys represented on the left of all the outputEntrys, and all the ruleAnnotations represented to their right.
+In a tabular representation of the containing instance of DecisionTable, the representation of an instance of DecisonRule depends on the orientation of the decision table. For instance, if the decision table is represented horizontally (rules as row, see [Table orientation](#table-orientation)), instances of DecisionRule are represented as rows, with all the inputEntrys represented on the left of all the outputEntrys, and all the ruleAnnotations represented to their right.
 
 By definition, a DecisionRule element that has no inputEntrys is always applicable. Otherwise, an instance of DecisionRule is said to be *applicable* if and only if, all of the DecisionTable’s inputExpression values satisfy their corresponding inputEntry.
 

@@ -315,8 +315,20 @@ local function feel_block(el)
   end
 end
 
+-- Underlined code (the range parts in "FEEL range comparisons"): pandoc writes
+-- underlining with soul's \ul, which cannot contain code; \underline can
+local function underline(el)
+  if FORMAT:match('latex') then
+    local inner = pandoc.Inlines(el.content):walk({ Code = feel_code })
+    local out = pandoc.Inlines({ pandoc.RawInline('latex', '\\underline{') })
+    out:extend(inner)
+    out:insert(pandoc.RawInline('latex', '}'))
+    return out
+  end
+end
+
 -- not in headings and captions
-local feel = { traverse = 'topdown', Code = feel_code, CodeBlock = feel_block }
+local feel = { traverse = 'topdown', Code = feel_code, CodeBlock = feel_block, Underline = underline }
 feel.Header = function(h) return h, false end
 feel.Figure = function(f) return f, false end
 feel.Table = function(t)

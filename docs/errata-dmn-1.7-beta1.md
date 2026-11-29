@@ -117,3 +117,10 @@ Structure:
 - **14 (DMN DI class diagrams)**: "DC::Dimens ion" (stray space) in the DMNShape attributes. Kept.
 - **Annex A**: "Annex A..3 above" (doubled period, broken reference). Kept.
 
+
+## Found in the visual review of the tables
+
+- **Spaced tokens** (visible spaces in 1.7, kept): cardinalities `[0.. 1]`, `[0. .*]` and intervals `[1. .7]`, `[0. .60)`, `[0.. 11]` in attribute and property tables; `[1..1 0]`, `[1.. 11)`, `(5. .8]`, `(1. .5]`, `range 1 .end` in the range function examples; "Decis ionTableOrientation", "express ionLanguage"; the date literal `@"201 9-01-01"`.
+- **Header rows inside table bodies** (kept): "type1 | type2 | equivalent to | conforms to" in "Examples of equivalence and conformance relations"; "name | type(name) | description" in "Specific semantics of date, time and duration properties"; "e | type(e)" in "Examples of types of domain elements". Possibly leftovers of page breaks in an earlier edition.
+- **14 (DMN DI)**: "can be rendered.Measurement UnitAs per OMG DD": a heading "Measurement Unit" run into the text. Kept.
+- **Table 8.22 (Examples of decision tables)** and **Table A.1 (BPMN tasks)** are screenshots of tables, too small to read in print; candidates for real tables.

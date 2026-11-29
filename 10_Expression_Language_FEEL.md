@@ -475,16 +475,12 @@ FEEL Expression
 Value
 
 </th></tr>
-<tr><td><code>5 in (&lt;=5 )</code></td><td><code>true</code></td></tr>
-<tr><td><code>5 in ( (5..10] )</code></td><td><code>false</code></td></tr>
-<tr><td><code>5 in ( [5..10] )</code></td><td><code>true</code></td></tr>
-<tr><td><code>5 in (4, 5, 6)</code></td><td><code>true</code></td></tr>
+<tr><td><code>5 in (<ins>&lt;=5</ins> )</code></td><td><code>true</code></td></tr>
+<tr><td><code>5 in ( (<ins>5..10</ins>] )</code></td><td><code>false</code></td></tr>
+<tr><td><code>5 in ( [<ins>5..10</ins>] )</code></td><td><code>true</code></td></tr>
+<tr><td><code>5 in (<ins>4, 5, 6</ins>)</code></td><td><code>true</code></td></tr>
 <tr><td><code>5 in (&lt;5, &gt;5)</code></td><td><code>false</code></td></tr>
-<tr><td>
-
-***2012-12-31*** in ( (***2012-12-25..2013-02-14***) )
-
-</td><td><code>true</code></td></tr>
+<tr><td><code><b><i>2012-12-31</i></b> in ( (<b><i><ins>2012-12-25..2013-02-14</ins></i></b>) )</code></td><td><code>true</code></td></tr>
 </table>
 
 #### Numbers
@@ -807,7 +803,7 @@ There is no value for notANumber, positiveInfinity, or negativeInfinity. Use **n
 
 Grammar [string literal](#rule-string-literal) defines literal strings as a double-quoted sequence of Unicode characters (see <https://unicode.org/glossary/#character>), e.g., `"abc"`. The supported Unicode character range is \[\\u0-\\u10FFFF\]. The string literals are described by [string literal](#rule-string-literal). The corresponding Unicode code points are used to encode a string literal.
 
-The literal string `"abc"` is mapped to the semantic domain as a sequence of three Unicode characters **a**, **b**, and **c**, written **"abc"**. The literal `"\ U01F4 0E"` is mapped to a sequence of one Unicode character written **"🐎"** corresponding to the code point U+1F40E. ![](Images/string-symbol.svg)
+The literal string `"abc"` is mapped to the semantic domain as a sequence of three Unicode characters **a**, **b**, and **c**, written **"abc"**. The literal `"\ U01F4 0E"` is mapped to a sequence of one Unicode character written **"🐎"** corresponding to the code point U+1F40E.
 
 ##### boolean
 
@@ -948,15 +944,7 @@ We define **type(***e***)** as the type of the domain element **FEEL(***e,* **c)
 ###### Table: Examples of types of domain elements
 
 <table>
-<tr><td>
-
-*e*
-
-</td><td>
-
-**type(***e***)**
-
-</td></tr>
+<tr><th><em>e</em></th><th>type(<em>e</em>)</th></tr>
 <tr><td>
 
 `123`
@@ -1504,55 +1492,21 @@ A FEEL expression *e* denotes a value **e** in the semantic domain. Some kinds o
 ###### Table: Mapping between FEEL and other domains
 
 <table>
-<tr><td>
-
-***FEEL value***
-
-</td><td>
-
-***Java***
-
-</td><td>
-
-***XML***
-
-</td><td>
-
-***PMML***
-
-</td><td>
-
-***ONNX***
-
-</td></tr>
+<tr><th>FEEL value</th><th>Java</th><th>XML</th><th>PMML</th><th>ONNX</th></tr>
 <tr><td rowspan="3">number</td><td rowspan="3">java.math.BigDecimal</td><td>decimal</td><td>
 
-decimal, PROB-NUMBER,
-
-PERCENTAGE-NUMBER
+decimal, PROB-NUMBER, PERCENTAGE-NUMBER
 
 </td><td rowspan="3">FLOAT, UINT8, INT8, UINT16, INT16, INT32, INT64, FLOAT16, DOUBLE, UINT32, UINT64, COMPLEX64, COMPLEX128, BFLOAT16, FLOAT8E4M3FN, FLOAT8E4M3FNUZ, FLOAT8E5M2, FLOAT8E5M2FNUZ, UINT4, INT4</td></tr>
 <tr><td>integer</td><td>integer , INT-NUMBER</td></tr>
 <tr><td>double</td><td>double, REAL-NUMBER</td></tr>
 <tr><td>string</td><td>java.lang.String</td><td>string</td><td>string, FIELD-NAME</td><td>STRING</td></tr>
-<tr><td>date, time, date and time</td><td>
-
-javax.xml.datatype.
-
-XMLGregorianCalendar
-
-</td><td>date, dateTime, time, dateTimestamp</td><td>
+<tr><td>date, time, date and time</td><td>javax.xml.datatype.<br>XMLGregorianCalendar</td><td>date, dateTime, time, dateTimestamp</td><td>
 
 date, dateTime, time conversion required for dateDaysSince, *et. al.*
 
 </td><td></td></tr>
-<tr><td>duration</td><td>
-
-javax.xml.datatype.
-
-Duration
-
-</td><td>yearMonthDuration, dayTimeDuration</td><td></td><td></td></tr>
+<tr><td>duration</td><td>javax.xml.datatype.<br>Duration</td><td>yearMonthDuration,<br>dayTimeDuration</td><td></td><td></td></tr>
 <tr><td>boolean</td><td>java.lang.Boolean</td><td>boolean</td><td>boolean</td><td>BOOL</td></tr>
 <tr><td>list</td><td>java.util.List</td><td>contain multiple child elements</td><td>array (homogeneous)</td><td>contiguous array</td></tr>
 <tr><td>context</td><td>java.util.Map</td><td>contain attributes and child elements</td><td></td><td>Tensor</td></tr>
@@ -1565,19 +1519,7 @@ Some kinds of values can also be passed between FEEL and JSON, as summarized in 
 ###### Table: Mapping between FEEL and JSON domains
 
 <table>
-<tr><td>
-
-*FEEL type*
-
-</td><td>
-
-*JSON type*
-
-</td><td>
-
-*Notes*
-
-</td></tr>
+<tr><th>FEEL type</th><th>JSON type</th><th>Notes</th></tr>
 <tr><td>number</td><td>number</td><td> </td></tr>
 <tr><td>string</td><td>string</td><td> </td></tr>
 <tr><td>
@@ -1590,7 +1532,7 @@ date and time
 
 A string representation conforming to an ISO 8601 Date, Time or Date and Time combination.  
 If the FEEL date and time contains an IANA timezone id, the ISO 8601 Date and Time is suffixed by the IANA timezone id in rectangular brackets,  
-e.g. 2007-12-03T10:15:30+01:00\[Europe/Paris\]
+e.g. `2007-12-03T10:15:30+01:00[Europe/Paris]`
 
 </td></tr>
 <tr><td>
@@ -1637,9 +1579,7 @@ Built-in functions are invoked using the same syntax as other functions (grammar
 
 User-defined functions (grammar [function definition](#rule-function-definition)) have the form `function(X1, ... Xn) body`
 
-The terms *X1, ... Xn* are formal parameters. Each formal parameter has the form *ni* or `ni :ti`, where the *ni* are the parameter names and *ti* are their types. If the type isn’t specified, *Any* is assumed. The meaning of
-
-FEEL(`function(X1, ... Xₙ) body`, **s**) is an element in the FEEL semantic domain that we denote as **function(argument list: \[***X1, ... Xₙ***\], body:** *body***, scope: s)** (shortened to **f** below). FEEL functions are lexical closures, i.e.*,* the *body* is an expression that references the formal parameters and any other names in scope **s**.
+The terms *X1, ... Xn* are formal parameters. Each formal parameter has the form *ni* or `ni :ti`, where the *ni* are the parameter names and *ti* are their types. If the type isn’t specified, *Any* is assumed. The meaning of FEEL(`function(X1, ... Xₙ) body`, **s**) is an element in the FEEL semantic domain that we denote as **function(argument list: \[***X1, ... Xₙ***\], body:** *body***, scope: s)** (shortened to **f** below). FEEL functions are lexical closures, i.e.*,* the *body* is an expression that references the formal parameters and any other names in scope **s**.
 
 User-defined functions are invoked using the same syntax as other functions (grammar [function invocation](#rule-function-invocation)). The meaning of an invocation `f(n1:e1,...,nn:en)` in scope **s** is FEEL(*f,* **s**) applied to arguments *n1:*FEEL(*e1,* **s**)... *,nn:*FEEL(*en,* **s**). This can also be written as **f(n**1:**e**1... *,***n**ₙ:**e**ₙ).
 
@@ -1923,15 +1863,7 @@ Equality and inequality map to several kind- and datatype-specific tests, as sho
 ###### Table: Specific semantics of equality
 
 <table>
-<tr><td>
-
-**kind/datatype**
-
-</td><td>
-
-**`e₁ = e₂`**
-
-</td></tr>
+<tr><th>kind/datatype</th><th><code>e₁ = e₂</code></th></tr>
 <tr><td>list</td><td>
 
 lists must be same length N and **e₁\[i\] = e₂\[i\]** for 1 ≤ **i** ≤ N.
@@ -1989,15 +1921,7 @@ contexts must have same set of keys K and **e₁.k = e₂.k** for every k in K
 ###### Table: Specific semantics of inequality
 
 <table>
-<tr><td>
-
-**datatype**
-
-</td><td>
-
-**`e₁ < e₂`**
-
-</td></tr>
+<tr><th>datatype</th><th><code>e₁ &lt; e₂</code></th></tr>
 <tr><td>number</td><td>
 
 **value(e₁) \< value(e₂)**. **value** is defined in [number](#number). Precision is not considered.
@@ -2199,23 +2123,7 @@ Addition and subtraction are defined in [General semantics of addition and subtr
 ###### Table: Specific semantics of addition and subtraction
 
 <table>
-<tr><td>
-
-**type(e1)**
-
-</td><td>
-
-**type(e2)**
-
-</td><td>
-
-**`e1 + e2`, `e1 - e2`**
-
-</td><td>
-
-**result type**
-
-</td></tr>
+<tr><th>type(e1)</th><th>type(e2)</th><th><code>e1 + e2</code>, <code>e1 - e2</code></th><th>result type</th></tr>
 <tr><td>number</td><td>number</td><td>
 
 Let **e1=(p1,s1)** and **e2=(p2,s2)** as defined in [number](#number). If **value(p1,s1) +/- value(p2,s2)** requires a scale outside the range of valid scales, the result is **null**. Else the result is **(p,s)** such that
@@ -2253,11 +2161,7 @@ Addition is undefined. Subtraction is defined as **valuedtd⁻¹ (valuet(e1)-val
 </td><td>days and time duration</td></tr>
 <tr><td>date and time</td><td>years and months duration</td><td>
 
-date and time (date(**e1**.year +/– **e2**.years + floor((**e1**.month +/– **e2**.months)/12),
-
-**e1**.month +/– **e2**.months – floor((**e1**.month +/– **e2**.months)/12) \* 12, **e1**.day), time(**e1**)),
-
-where the named properties are as defined in **[List of properties per type](#table-list-of-properties-per-type)** below, and the date, date and time, time and floor functions are as defined in [Built-in functions](#built-in-functions-1), **valuedt** and **valuedt ⁻¹** is defined in [date](#date) and **valueymd** is defined in [years and months duration](#years-and-months-duration).
+date and time (date(**e1**.year +/– **e2**.years + floor((**e1**.month +/– **e2**.months)/12), **e1**.month +/– **e2**.months – floor((**e1**.month +/– **e2**.months)/12) \* 12, **e1**.day), time(**e1**)), where the named properties are as defined in **[List of properties per type](#table-list-of-properties-per-type)** below, and the date, date and time, time and floor functions are as defined in [Built-in functions](#built-in-functions-1), **valuedt** and **valuedt ⁻¹** is defined in [date](#date) and **valueymd** is defined in [years and months duration](#years-and-months-duration).
 
 </td><td>date and time</td></tr>
 <tr><td>years and months duration</td><td>date and time</td><td>Subtraction is undefined. Addition is commutative and is defined by the previous rule.</td><td>date and time</td></tr>
@@ -2300,27 +2204,7 @@ Multiplication and division are defined in [General semantics of multiplication 
 ###### Table: Specific semantics of multiplication and division
 
 <table>
-<tr><td>
-
-**type(e₁)**
-
-</td><td>
-
-**type(e₂)**
-
-</td><td>
-
-**`e₁ * e₂`**
-
-</td><td>
-
-**`e₁ / e₂`**
-
-</td><td>
-
-**result type**
-
-</td></tr>
+<tr><th>type(e₁)</th><th>type(e₂)</th><th><code>e₁ * e₂</code></th><th><code>e₁ / e₂</code></th><th>result type</th></tr>
 <tr><td>
 
 number
@@ -2337,9 +2221,7 @@ number
 
 If **value(p₁,s₁) \* value(p₂,s₂)** requires a scale outside the range of valid scales, the result is **null**. Else the result is **(p,s)** such that
 
-- **value(p,s) = value(p₁,s₁)**
-
-**\* value(p₂,s₂) + ε**
+- **value(p,s) = value(p₁,s₁) \* value(p₂,s₂) + ε**
 
 - **s ≤ s₁+s₂**
 
@@ -2355,9 +2237,7 @@ If **value(p₂,s₂)=0** or **value(p₁,s₁) / value(p₂,s₂)** requires a 
 
 - **s ≤ s₁-s₂**
 
-- **s** is maximized subject to the limitation that **p** has 34
-
-digits or less
+- **s** is maximized subject to the limitation that **p** has 34 digits or less
 
 </td><td>number</td></tr>
 <tr><td>years and months duration</td><td>number</td><td>
@@ -2368,7 +2248,7 @@ digits or less
 
 If **value(e₂)=0**, the result is **null**.
 
-Else the result is **valueymd⁻ ¹(valueymd(e₁) / value(e₂))** where **valueymd** and **valueymd⁻¹** are defined in [years and months duration](#years-and-months-duration).
+Else the result is **valueymd⁻¹(valueymd(e₁) / value(e₂))** where **valueymd** and **valueymd⁻¹** are defined in [years and months duration](#years-and-months-duration).
 
 </td><td>years and months duration</td></tr>
 <tr><td>number</td><td>years and months duration</td><td>
@@ -2641,17 +2521,13 @@ The year number as an integer in the interval \[-999,999,999 ..
 </td></tr>
 <tr><td>month</td><td>number</td><td>
 
-The month number as an integer in the interval \[1..12\], where 1 is
-
-January and 12 is December
+The month number as an integer in the interval \[1..12\], where 1 is January and 12 is December
 
 </td></tr>
 <tr><td>day</td><td>number</td><td>The day of the month as an integer in the interval [1..31]</td></tr>
 <tr><td>weekday</td><td>number</td><td>
 
-The day of the week as an integer in the interval \[1. .7\] where 1 is
-
-Monday and 7 is Sunday (compliant with the definition in ISO 8601)
+The day of the week as an integer in the interval \[1. .7\] where 1 is Monday and 7 is Sunday (compliant with the definition in ISO 8601)
 
 </td></tr>
 <tr><td>hour</td><td>number</td><td>The hour of the day as an integer in the interval [0..23]</td></tr>
@@ -2853,11 +2729,11 @@ FEEL Syntax
 Mapped to Domain (scope s)
 
 </th></tr>
-<tr><td rowspan="2"></td><td>
+<tr><td rowspan="2"><a href="#rule-context">57</a></td><td>
 
 `{ n₁ : e₁, n₂ : e₂, ...}`
 
-</td><td rowspan="3">
+</td><td rowspan="2">
 
 **{** "**n₁**"**:** FEEL(*e₁*, **s₁**)**,** "**n2**"**:** FEEL(*e₂*, **s₂**)**, ...}** such that the **si** are all **s** with a special first context **ci** containing a subset of the entries of this result context. If **ci** contains the entry for **nⱼ**, then **cⱼ** does not contain the entry for **nᵢ**.
 
@@ -2867,7 +2743,6 @@ Mapped to Domain (scope s)
 `{ "n₁" : e₁, "n₂" : e₂, ...}`
 
 </td></tr>
-<tr><td><a href="#rule-context">57</a></td><td></td></tr>
 <tr><td><a href="#rule-list">54</a></td><td>
 
 `[e₁, e₂, ...]`
@@ -3063,9 +2938,7 @@ The following schema and instance are equivalent to the following FEEL:
 </tbody>
 </table>
 
-When a decision model is evaluated, its input data described by an item definition such as an XML Schema element
-
-(clause [UnaryTests Metamodel](07_Relating_Decision_Logic_to_Decision_Requirements.md#unarytests-metamodel)) is bound to case data mapped to the FEEL domain. The case data can be in various formats, such as XML. We can notate case data as an equivalent boxed context, as above. Decision logic can reference entries in the context using expressions such as `Context.tns$Employee.tns$salary`, which has a value of 13000.
+When a decision model is evaluated, its input data described by an item definition such as an XML Schema element (clause [UnaryTests Metamodel](07_Relating_Decision_Logic_to_Decision_Requirements.md#unarytests-metamodel)) is bound to case data mapped to the FEEL domain. The case data can be in various formats, such as XML. We can notate case data as an equivalent boxed context, as above. Decision logic can reference entries in the context using expressions such as `Context.tns$Employee.tns$salary`, which has a value of 13000.
 
 ### Built-in functions
 
@@ -3231,9 +3104,7 @@ convert *from* to time (ignoring date components)
 
 </td><td>
 
-*hour*, *minute*, *second*, are numbers², *offset* is a days and time duration,
-
-or null
+*hour*, *minute*, *second*, are numbers², *offset* is a days and time duration, or null
 
 </td><td>creates a time from the given component values</td><td>
 
@@ -3556,9 +3427,7 @@ return *length* (or all) characters in *string*, starting at *start*
 
 </td><td>
 
-return a string which is composed by
-
-joining all the string elements from the list parameter, separated by the delimiter. The delimiter can be an empty string. Null elements in the list parameter are ignored.
+return a string which is composed by joining all the string elements from the list parameter, separated by the delimiter. The delimiter can be an empty string. Null elements in the list parameter are ignored.
 
 If ***list*** is empty, the result is the empty string.
 
@@ -3585,9 +3454,7 @@ If ***delimiter*** is null, the string elements are joined without a separator.
 
 </td><td>
 
-return a string which is composed by
-
-joining all the string elements from the list parameter
+return a string which is composed by joining all the string elements from the list parameter
 
 Null elements in the list parameter are ignored.
 
@@ -3675,9 +3542,7 @@ does the *list* contain the *element*?
 
 </td><td>list</td><td>
 
-return size of *list*, or zero if *list* is
-
-empty
+return size of *list*, or zero if *list* is empty
 
 </td><td>
 
@@ -3756,9 +3621,7 @@ return sum of numbers, or **null** if *list* is empty
 
 </td><td>
 
-list of Boolean items or argument list of one or more
-
-Boolean items
+list of Boolean items or argument list of one or more Boolean items
 
 </td><td>
 
@@ -3783,9 +3646,7 @@ return *false* if any item is *false*, else *true* if empty or all items are *tr
 
 </td><td>
 
-list of Boolean items or argument list of one or more
-
-Boolean items
+list of Boolean items or argument list of one or more Boolean items
 
 </td><td>
 
@@ -3808,9 +3669,7 @@ return *true* if any item is *true*, else *false* if empty or all items are *fal
 
 </td><td>
 
-list, number¹,
-
-number²
+list, number¹, number²
 
 </td><td>
 
@@ -4406,11 +4265,7 @@ Both are elements of the **D**
 
 </td><td>
 
-Returns **true** if both values are the same element in the
-
-FEEL semantic domain **D**
-
-(see [Equality, Identity and Equivalence](#equality-identity-and-equivalence))
+Returns **true** if both values are the same element in the FEEL semantic domain **D** (see [Equality, Identity and Equivalence](#equality-identity-and-equivalence))
 
 </td><td>
 
@@ -4731,9 +4586,7 @@ returns the month of the year according to the Gregorian calendar enumeration: �
 </td></tr>
 <tr><td><code>week of year( date )</code></td><td>date or date and time</td><td>
 
-returns the Gregorian number of the week within the year, accordingly to
-
-ISO 8601
+returns the Gregorian number of the week within the year, accordingly to ISO 8601
 
 </td><td>
 
@@ -4761,15 +4614,7 @@ Sort a list using an ordering function. The initial order of equal items is not 
 ###### Table: Semantics of sort functions
 
 <table>
-<tr><td>
-
-**Parameter name** (\* means optional)
-
-</td><td>
-
-**Domain**
-
-</td></tr>
+<tr><th>Parameter name (* means optional)</th><th>Domain</th></tr>
 <tr><td>list</td><td>list of any element, be careful with nulls</td></tr>
 <tr><td>precedes</td><td>
 
@@ -4993,9 +4838,7 @@ Every FEEL expression in a decision model has execution semantics. LiteralExpres
 
 Recall that a DecisionService is defined by four lists: inputData, inputDecisions, outputDecisions, and encapsulatedDecisions. The lists are not independent and thus not all required to be specified, e.g., each required decision (direct and indirect) of the outputDecisions must be an encapsulatedDecision, an inputDecision, or required by an inputDecision. For simplicity in the following, we assume that all four lists are correctly and completely specified.
 
-A DecisionService is given execution semantics by mapping it to a FEEL function *F*. Let S be a
-
-DecisionService with input data *id1*, *id2*, ..., input decisions *di1*, *di2*, ..., encapsulated decisions *de1*, *de2*, ..., and output decisions *do1*, *do2*, .... Each input data *idi* has a qualified name *nidᵢ*. Each decision *di* has a qualified name *ndᵢ*and a decision logic expression *ed*. The decisions may have knowledge requirements. In particular the decisions may require BusinessKnowledgeModels *bkm1*, *bkm2*, ... and DecisionServices *s1*, *s2*, .... BusinessKnowledgeModels have qualified names *nbkmᵢ*and encapsulatedLogic *f\_bkmi*. DecisionServices have qualified names *nsi* and equivalent logic *fsᵢ*, where the equivalent logic is defined recursively, binding *si* to S.
+A DecisionService is given execution semantics by mapping it to a FEEL function *F*. Let S be a DecisionService with input data *id1*, *id2*, ..., input decisions *di1*, *di2*, ..., encapsulated decisions *de1*, *de2*, ..., and output decisions *do1*, *do2*, .... Each input data *idi* has a qualified name *nidᵢ*. Each decision *di* has a qualified name *ndᵢ*and a decision logic expression *ed*. The decisions may have knowledge requirements. In particular the decisions may require BusinessKnowledgeModels *bkm1*, *bkm2*, ... and DecisionServices *s1*, *s2*, .... BusinessKnowledgeModels have qualified names *nbkmᵢ*and encapsulatedLogic *f\_bkmi*. DecisionServices have qualified names *nsi* and equivalent logic *fsᵢ*, where the equivalent logic is defined recursively, binding *si* to S.
 
 The syntax for FEEL function *F* is `funcion(nid₁, nid₂, ..., ndi₁, ndi₂, ... ) C.result`, where *C* is the context `{`
 
@@ -5076,18 +4919,14 @@ The instance of InformationItem that is contained in this ContextEntry, and whos
 
 </td><td>
 
-The instance of Expression that is the *expression* in this
-
-ContextEntry
+The instance of Expression that is the *expression* in this ContextEntry
 
 </td></tr>
 </table>
 
 ### FunctionDefinition metamodel
 
-A FunctionDefinition has formalParameters and a body. A FunctionDefinition element is
-
-represented diagrammatically as a **boxed function**, as described in clause. A FEEL *function definition* (grammar [function definition](#rule-function-definition) and clause [Semantic mappings](#semantic-mappings)) SHOULD be modeled as a FunctionDefinition element whenever possible.
+A FunctionDefinition has formalParameters and a body. A FunctionDefinition element is represented diagrammatically as a **boxed function**, as described in clause. A FEEL *function definition* (grammar [function definition](#rule-function-definition) and clause [Semantic mappings](#semantic-mappings)) SHOULD be modeled as a FunctionDefinition element whenever possible.
 
 FunctionDefinition inherits all the attributes and model associations from Expression. [FunctionDefinition attributes and model associations](#table-functiondefinition-attributes-and-model-associations) presents the additional attributes and model associations of the Function Definition element.
 
@@ -5114,9 +4953,7 @@ Description
 
 </td><td>
 
-The instance of Expression that is the body in this
-
-FunctionDefinition
+The instance of Expression that is the body in this FunctionDefinition
 
 </td></tr>
 <tr><td>
@@ -5129,9 +4966,7 @@ FunctionDefinition
 
 The kind attribute defines the type of the FunctionDefinition.
 
-The default value is FEEL. Supported values also include Java, ONNX and
-
-PMML
+The default value is FEEL. Supported values also include Java, ONNX and PMML
 
 </td></tr>
 </table>
@@ -5177,9 +5012,7 @@ Conditional inherits all the attributes and model associations from Expression. 
 
 ### ChildExpression metamodel
 
-A ChildExpression is used to hold an expression inside a node. [ChildExpression attributes and model associations](#table-childexpression-attributes-and-model-associations) presents the attributes of a
-
-ChildExpression.
+A ChildExpression is used to hold an expression inside a node. [ChildExpression attributes and model associations](#table-childexpression-attributes-and-model-associations) presents the attributes of a ChildExpression.
 
 ###### Table: ChildExpression attributes and model associations
 
@@ -5204,9 +5037,7 @@ Description
 
 </td><td>
 
-The instance of Expression that is the expression in this
-
-ChildExpression
+The instance of Expression that is the expression in this ChildExpression
 
 </td></tr>
 </table>

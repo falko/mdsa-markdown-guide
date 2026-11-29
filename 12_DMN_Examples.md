@@ -270,7 +270,7 @@ Description: The Credit contingency factor table decision logic defines a comple
 
 Description: The Affordability calculation decision logic defines a boxed function deriving Affordability from Monthly Income, Monthly Repayments, Monthly Expenses and Required Monthly Installment. One step in this calculation derives Credit contingency factor by invoking the Credit contingency factor table business.
 
-**Pre-bureau risk category table  **
+#### Pre-bureau risk category table {-}
 
 Description: The Pre-bureau risk category table decision logic defines a complete, unique-hit decision table deriving Pre-bureau risk category from Existing Customer and Application Risk Score.
 
@@ -307,33 +307,7 @@ In addition to the information represented in the DRD, the business context of t
 Decisions are mapped to the Performance Indicators and Goals that they impact as follows:
 
 <table>
-<tr><th></th><th>
-
-Monthly Loan
-
-Accept Rate
-
-</th><th>
-
-Monthly Value
-
-of Loans WrittenCosts
-
-</th><th>
-
-Monthly Bureau
-
-</th><th>
-
-Auto-adjudication rate 90%
-
-</th><th>
-
-Monthly Auto-adjudication
-
-Rate
-
-</th></tr>
+<tr><th></th><th>Monthly Loan Accept Rate</th><th>Monthly Value of Loans WrittenCosts</th><th>Monthly Bureau</th><th>Auto-adjudication rate 90%</th><th>Monthly Auto-adjudication Rate</th></tr>
 <tr><td>
 
 **Adjudication**
@@ -376,19 +350,7 @@ Credit officers are likely to be part of the Retail Banking organization, Credit
 These organizations own decisions, make decisions and own knowledge sources as follows:
 
 <table>
-<tr><th></th><th>
-
-Owns Decisions
-
-</th><th>
-
-Makes Decisions
-
-</th><th>
-
-Knowledge Sources
-
-</th></tr>
+<tr><th></th><th>Owns Decisions</th><th>Makes Decisions</th><th>Knowledge Sources</th></tr>
 <tr><td>
 
 **Credit officers**
@@ -411,7 +373,9 @@ Bureau call type
 
 Eligibility
 
-Pre-bureau risk category Post-bureau risk category
+Pre-bureau risk category
+
+Post-bureau risk category
 
 Routing
 

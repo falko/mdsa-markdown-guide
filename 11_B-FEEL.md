@@ -141,7 +141,7 @@ In B-FEEL, the semantics of addition and subtraction are modified when the types
 The following rules are added after the rules in [Specific semantics of addition and subtraction](10_Expression_Language_FEEL.md#table-specific-semantics-of-addition-and-subtraction) in order of precedence:
 
 <table>
-<tr><td>If type(e₁) or type(e₂) is …</td><td>e₁ + e₂ / e₁ - e₂</td></tr>
+<tr><th>If type(e₁) or type(e₂) is …</th><th>e₁ + e₂ / e₁ - e₂</th></tr>
 <tr><td>string</td><td>
 
 The non-string value is converted to a string using the `string` B-FEEL function and [Specific semantics of addition and subtraction](10_Expression_Language_FEEL.md#table-specific-semantics-of-addition-and-subtraction) applies. Subtraction returns an empty string.
@@ -197,7 +197,7 @@ In B-FEEL, the semantics of multiplication and division are modified when the ty
 The following rules are added after the rules in [Specific semantics of multiplication and division](10_Expression_Language_FEEL.md#table-specific-semantics-of-multiplication-and-division) in order of precedence:
 
 <table>
-<tr><td>If type(e₁) or type(e₂) is …</td><td>e₁ * e₂ and e₁ / e₂</td></tr>
+<tr><th>If type(e₁) or type(e₂) is …</th><th>e₁ * e₂ and e₁ / e₂</th></tr>
 <tr><td>number</td><td>
 
 The non-number type is converted to a number using the `number` B-FEEL function and [Specific semantics of multiplication and division](10_Expression_Language_FEEL.md#table-specific-semantics-of-multiplication-and-division) applies.

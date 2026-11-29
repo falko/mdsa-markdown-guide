@@ -219,18 +219,14 @@ Description
 <tr><td>text: string[0..1]</td><td>The text of this UnaryTests. It SHALL be a valid expression in the expressionLanguage</td></tr>
 <tr><td>expressionLanguage: anyURI[0..1]</td><td>
 
-This attribute identifies the expression language used in this UnaryTests. This value overrides the expression language specified for the containing instance of
-
-DecisionRequirementDiagram. The language SHALL be specified in a URI format.
+This attribute identifies the expression language used in this UnaryTests. This value overrides the expression language specified for the containing instance of DecisionRequirementDiagram. The language SHALL be specified in a URI format.
 
 </td></tr>
 </table>
 
 ### ItemDefinition metamodel
 
-The inputs and output of decisions, business knowledge models, and decision services, and the output of input data (all DRGElements) are data items whose value, at the logic level, is assigned to variables or represented by
-
-Expressions.
+The inputs and output of decisions, business knowledge models, and decision services, and the output of input data (all DRGElements) are data items whose value, at the logic level, is assigned to variables or represented by Expressions.
 
 An important characteristic of data items in decision models is their structure. **DMN** does not require a particular format for this data structure, but it does designate a subset of FEEL as its default.
 
@@ -250,9 +246,7 @@ An ItemDefinition element MAY have a typeRef, which is a string that references,
 
 An ItemDefinition element may restrict the values that are allowed from typeRef, using the allowedValues attribute. allowedValues is an instance of UnaryTests that constrains the domain of the typeRef. If an ItemDefinition element does not contain allowedValues, its range of allowed values is the full range of the referenced typeRef. When an ItemDefinition has sibling itemComponents, their values are available in the evaluation context of the UnaryTests of the allowedValues. In cases where the isCollection attribute of an ItemDefinition is true, each element of the collection must satisfy the UnaryTests of the allowedValues, i.e. the allowedValues are projected onto the collection elements. The default value of isCollection is false. The allowedValues attribute has been deprecated as of DMN 1.5 and replaced with the typeConstraint attribute. The typeConstraint attribute differs from allowedValues by not projecting onto collection elements but directly constraining the collection.
 
-An alternative way to define an instance of ItemDefinition is as a composition of ItemDefinition elements. An instance of ItemDefinition may contain zero or more itemComponent, which are themselves
-
-ItemDefinitions. Each itemComponent may be defined by either a typeRef, allowedValues, and typeConstraint or a nested itemComponent. In this way, complex types may be defined within DMN. The name of an itemComponent (nested ItemDefinition) must be unique within its containing ItemDefinition or itemComponent.
+An alternative way to define an instance of ItemDefinition is as a composition of ItemDefinition elements. An instance of ItemDefinition may contain zero or more itemComponent, which are themselves ItemDefinitions. Each itemComponent may be defined by either a typeRef, allowedValues, and typeConstraint or a nested itemComponent. In this way, complex types may be defined within DMN. The name of an itemComponent (nested ItemDefinition) must be unique within its containing ItemDefinition or itemComponent.
 
 An alternative way to define an instance of ItemDefinition is by specifying a FunctionItem element, which defines the signature of a function: the parameters and the output of the function. An instance of ItemDefinition may contain at most one FunctionItem. A FunctionItem may contain zero or more parameters defined as InformationItems and one output type defined as a typeRef. The names of the parameters of a FunctionItem are unique.
 
@@ -274,8 +268,8 @@ The ItemDefinition element specializes NamedElement and it inherits its attribut
 | **typeLanguage**: String \[0..1\] | This attribute identifies the type language used to specify the base type of this ItemDefinition. This value overrides the type language specified in the Definitions element. The language SHALL be specified in a URI format. |
 | **allowedValues**: UnaryTests \[0..1\] | This attribute is a UnaryTests that restricts the values in the base type that are allowed in this ItemDefinition. In case of a collection, it is projected on the collection elements. (deprecated) |
 | **itemComponent**: ItemDefinition \[\*\] | This attribute defines zero or more nested ItemDefinitions that compose this ItemDefinition. |
-| **isCollection: Boolean \[0..1\]** | Setting this flag to *true* indicates that the actual values defined by this ItemDefinition are collections of allowed values. The default is *false*. |
-| **isRange: Boolean \[0..1\]** | Setting this flag to *true* indicates that the actual values defined by this ItemDefinition are ranges of allowed values. The default is *false*. The attributes isCollection and isRange are mutually exclusive |
+| **isCollection**: Boolean \[0..1\] | Setting this flag to *true* indicates that the actual values defined by this ItemDefinition are collections of allowed values. The default is *false*. |
+| **isRange**: Boolean \[0..1\] | Setting this flag to *true* indicates that the actual values defined by this ItemDefinition are ranges of allowed values. The default is *false*. The attributes isCollection and isRange are mutually exclusive |
 | **functionItem**: FunctionItem \[0..1\] | This attribute describes an optional FunctionItem that compose this ItemDefinition. |
 | **typeConstraint:** UnaryTests \[0..1\] | This attribute is a UnaryTests that restricts the values in the base type that are allowed in this ItemDefinition. In case of a collection, it directly constrains the collection and is not projected on the collection elements. |
 
@@ -296,9 +290,7 @@ InformationItem is a concrete subclass of NamedElement, from which it inherits t
 
 Variables represent values that result from a decision, are assigned to input data by an external data source or are passed to a module of decision logic that is defined as a function (and that is represented by a business knowledge model element). In the first or second case, a variable may be referenced by other dependent decisions by means of their information requirements. In the third case, a variable is one of the parameters of the function that is the realization, at the decision logic level, of a business knowledge model element.
 
-A variable representing an instance of Decision or InputData referenced by aInformationRequirement
-
-SHOULD be referenced by the value expression of the decision logic in the Decision element that contains the InformationRequirement element. A parameter in an instance of BusinessKnowledgeModel SHOULD be a variable in the value expression of that BusinessKnowledgeModel element.
+A variable representing an instance of Decision or InputData referenced by aInformationRequirement SHOULD be referenced by the value expression of the decision logic in the Decision element that contains the InformationRequirement element. A parameter in an instance of BusinessKnowledgeModel SHOULD be a variable in the value expression of that BusinessKnowledgeModel element.
 
 The ItemInformation elements are assigned values as follows:
 
@@ -363,9 +355,7 @@ Description
 
 </td><td>
 
-This attribute identifies the expression language used in this LiteralExpression. This value overrides the expression language specified for the containing instance of
-
-DecisionRequirementDiagram. The language SHALL be specified in a URI format.
+This attribute identifies the expression language used in this LiteralExpression. This value overrides the expression language specified for the containing instance of DecisionRequirementDiagram. The language SHALL be specified in a URI format.
 
 </td></tr>
 <tr><td>

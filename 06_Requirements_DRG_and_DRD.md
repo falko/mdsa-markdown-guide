@@ -61,15 +61,7 @@ Notation
 ![](Images/elements-symbol.svg)
 
 </td></tr>
-<tr><td>
-
-Business
-
-Knowledge
-
-Model
-
-</td><td>A business knowledge model denotes a function encapsulating business knowledge, e.g., as business rules, a decision table, or an analytic model.</td><td>
+<tr><td>Business Knowledge Model</td><td>A business knowledge model denotes a function encapsulating business knowledge, e.g., as business rules, a decision table, or an analytic model.</td><td>
 
 ![](Images/businessknowledgemodel-symbol.svg)
 
@@ -89,26 +81,12 @@ or alternatively
 ![](Images/input-data-symbol-2.svg)
 
 </td></tr>
-<tr><td>
-
-Knowledge
-
-Source
-
-</td><td>A knowledge source denotes an authority for a business knowledge model or decision.</td><td>
+<tr><td>Knowledge Source</td><td>A knowledge source denotes an authority for a business knowledge model or decision.</td><td>
 
 ![](Images/knowledgesource-symbol.svg)
 
 </td></tr>
-<tr><td>
-
-Decision
-
-Service
-
-(expanded)
-
-</td><td>
+<tr><td>Decision Service (expanded)</td><td>
 
 A decision service may enclose a set of reusable decisions (not shown in the element to the right) that can be invoked internally by another decision or externally, e.g., by a **BPMN** process.
 
@@ -117,48 +95,22 @@ A decision service may enclose a set of reusable decisions (not shown in the ele
 ![](Images/decisionservice-expanded-symbol.svg)
 
 </td></tr>
-<tr><td>
-
-Decision
-
-Service
-
-(collapsed)
-
-</td><td>A decision service denotes a set of reusable decisions (that may be hidden using the element to the right).</td><td>
+<tr><td>Decision Service (collapsed)</td><td>A decision service denotes a set of reusable decisions (that may be hidden using the element to the right).</td><td>
 
 ![](Images/decisionservice-collapsed-symbol.svg)
 
 </td></tr>
-<tr><td rowspan="3">Requirements</td><td>
-
-Information
-
-Requirement
-
-</td><td>An information requirement denotes input data, or a decision output being used as one of the inputs of a decision.</td><td>
+<tr><td rowspan="3">Requirements</td><td>Information Requirement</td><td>An information requirement denotes input data, or a decision output being used as one of the inputs of a decision.</td><td>
 
 ![](Images/requirements-symbol.svg)
 
 </td></tr>
-<tr><td>
-
-Knowledge
-
-Requirement
-
-</td><td>A knowledge requirement denotes the invocation of a business knowledge model.</td><td>
+<tr><td>Knowledge Requirement</td><td>A knowledge requirement denotes the invocation of a business knowledge model.</td><td>
 
 ![](Images/knowledgerequirement-symbol.svg)
 
 </td></tr>
-<tr><td>
-
-Authority
-
-Requirement
-
-</td><td>An authority requirement denotes the dependence of a DRD element on another DRD element that acts as a source of guidance or knowledge.</td><td>
+<tr><td>Authority Requirement</td><td>An authority requirement denotes the dependence of a DRD element on another DRD element that acts as a source of guidance or knowledge.</td><td>
 
 ![](Images/authorityrequirement-symbol.svg)
 
@@ -409,13 +361,9 @@ The typeLanguage SHALL be specified in a URI format (the URI for FEEL is “http
 
 "http://www.omg.org/spec/DMN/uninterpreted/20140801" can be used to indicate that a type definition is not meant to be interpreted)).
 
-An instance of Definitions may specify an exporter and exporterVersion, which are Strings naming
+An instance of Definitions may specify an exporter and exporterVersion, which are Strings naming the tool and version used to create the XML serialization. In standards such as **BPMN**, this has been found to aid in model interchange between tools.
 
-the tool and version used to create the XML serialization. In standards such as **BPMN**, this has been found to aid in model interchange between tools.
-
-An instance of Definitions is composed of zero or more drgElements, which are instances of
-
-DRGElement, zero or more elementCollections, which are instances of ElementCollection, zero or more itemDefinitions, which are instances of ItemDefinition and of zero or more businessContextElements, which are instances of BusinessContextElement.
+An instance of Definitions is composed of zero or more drgElements, which are instances of DRGElement, zero or more elementCollections, which are instances of ElementCollection, zero or more itemDefinitions, which are instances of ItemDefinition and of zero or more businessContextElements, which are instances of BusinessContextElement.
 
 It may contain any number of associated import, which are instances of Import. Imports are used to import elements defined outside of this Definitions, e.g., in other Definitions elements, and to make them available for use by elements in this Definitions.
 
@@ -462,11 +410,7 @@ This attribute identifies the expression language used in LiteralExpressions wit
 
 </td><td>
 
-This attribute identifies the type language used in
-
-LiteralExpressions within the scope of this
-
-Definitions. The Default is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)). This value MAY be overridden on each individual ItemDefinition.
+This attribute identifies the type language used in LiteralExpressions within the scope of this Definitions. The Default is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)). This value MAY be overridden on each individual ItemDefinition.
 
 The language SHALL be specified in a URI format.
 
@@ -493,15 +437,11 @@ The language SHALL be specified in a URI format.
 </td><td>This attribute lists the instances of DRGElement that are contained in this Definitions.</td></tr>
 <tr><td>
 
-**businessContextElement**:
-
-BusinessContextElement \[\*\]
+**businessContextElement**: BusinessContextElement \[\*\]
 
 </td><td>
 
-This attribute lists the instances of
-
-BusinessContextElement that are contained in this Definitions.
+This attribute lists the instances of BusinessContextElement that are contained in this Definitions.
 
 </td></tr>
 <tr><td>
@@ -584,9 +524,7 @@ Description
 
 </td><td>
 
-This attribute lists the instances of DRGElement that this
-
-ElementCollection groups.
+This attribute lists the instances of DRGElement that this ElementCollection groups.
 
 </td></tr>
 </table>
@@ -599,11 +537,7 @@ The specializations of DRGElement are Decision, InputData, Invocable, and Knowle
 
 DRGElement is a specialization of NamedElement, from which it inherits the name and optional id, description, and label attributes. The id of a DRGElement element SHALL be unique within the containing instance of Definitions.
 
-A **Decision Requirements Diagram** (**DRD**) is the diagrammatic representation of one or more instances of DRGElement and their information, knowledge, and authority requirement relations. The instances of DRGElement
-
-are represented as the vertices in the diagram; the edges represent instances of InformationRequirement,
-
-KnowledgeRequirement or AuthorityRequirement (see clauses [Information Requirement metamodel](#information-requirement-metamodel), [Knowledge Requirement metamodel](#knowledge-requirement-metamodel), and [Authority Requirement metamodel](#authority-requirement-metamodel)). The connection rules are specified in [Connection rules](#connection-rules)).
+A **Decision Requirements Diagram** (**DRD**) is the diagrammatic representation of one or more instances of DRGElement and their information, knowledge, and authority requirement relations. The instances of DRGElement are represented as the vertices in the diagram; the edges represent instances of InformationRequirement, KnowledgeRequirement or AuthorityRequirement (see clauses [Information Requirement metamodel](#information-requirement-metamodel), [Knowledge Requirement metamodel](#knowledge-requirement-metamodel), and [Authority Requirement metamodel](#authority-requirement-metamodel)). The connection rules are specified in [Connection rules](#connection-rules)).
 
 DRGElement inherits all the attributes and model associations of NamedElement. It does not define additional attributes and model associations of the DRGElement element.
 
@@ -741,9 +675,7 @@ Description
 
 </td><td>
 
-This attribute lists the instances of
-
-InformationRequirement that compose this Decision.
+This attribute lists the instances of InformationRequirement that compose this Decision.
 
 </td></tr>
 <tr><td>
@@ -752,9 +684,7 @@ InformationRequirement that compose this Decision.
 
 </td><td>
 
-This attribute lists the instances of
-
-KnowledgeRequirement that compose this Decision.
+This attribute lists the instances of KnowledgeRequirement that compose this Decision.
 
 </td></tr>
 <tr><td>
@@ -763,9 +693,7 @@ KnowledgeRequirement that compose this Decision.
 
 </td><td>
 
-This attribute lists the instances of
-
-AuthorityRequirement that compose this Decision.
+This attribute lists the instances of AuthorityRequirement that compose this Decision.
 
 </td></tr>
 <tr><td>
@@ -775,15 +703,11 @@ AuthorityRequirement that compose this Decision.
 </td><td>This attribute lists the instances of BMM::Objective that are supported by this Decision.</td></tr>
 <tr><td>
 
-**impactedPerformanceIndicator**:
-
-PerformanceIndicator \[\*\]
+**impactedPerformanceIndicator**: PerformanceIndicator \[\*\]
 
 </td><td>
 
-This attribute lists the instances of
-
-PerformanceIndicator that are impacted by this Decision.
+This attribute lists the instances of PerformanceIndicator that are impacted by this Decision.
 
 </td></tr>
 <tr><td>
@@ -838,9 +762,7 @@ BusinessContextElement inherits all the attributes and model associations from N
 |--------------------------|-----------------------------------------|
 | **URI**: anyURI \[0..1\] | The URI of this BusinessContextElement. |
 
-PerformanceIndicator inherits all the attributes and model associations from
-
-BusinessContextElement. [PerformanceIndicator attributes and model associations](#table-performanceindicator-attributes-and-model-associations) presents the additional attributes and model associations of the PerformanceIndicator class.
+PerformanceIndicator inherits all the attributes and model associations from BusinessContextElement. [PerformanceIndicator attributes and model associations](#table-performanceindicator-attributes-and-model-associations) presents the additional attributes and model associations of the PerformanceIndicator class.
 
 ###### Table: PerformanceIndicator attributes and model associations
 
@@ -869,9 +791,7 @@ Invocable is a specialization of DRGElement and it inherits the name and optiona
 
 A BusinessKnowledgeModel element may have zero or more knowledgeRequirement, which are instance of KnowledgeRequirement, and zero or more authorityRequirement, which are instances of AuthorityRequirement. These model elements are described below.
 
-The **requirement subgraph** of a BusinessKnowledgeModel element is the directed graph composed of the
-
-BusinessKnowledgeModel element itself, its knowledgeRequirement elements, and the union of the requirement subgraphs of all the requiredKnowledge elements that are referenced by its knowledgeRequirements.
+The **requirement subgraph** of a BusinessKnowledgeModel element is the directed graph composed of the BusinessKnowledgeModel element itself, its knowledgeRequirement elements, and the union of the requirement subgraphs of all the requiredKnowledge elements that are referenced by its knowledgeRequirements.
 
 An instance of BusinessKnowledgeModel is said to be **well-formed** if and only if, either it does not have any knowledgeRequirement, or all of its knowledgeRequirement elements are well-formed. That condition entails, in particular, that the requirement subgraph of a BusinessKnowledgeModel element SHALL be acyclic, that is, that a BusinessKnowledgeModel element SHALL not require itself, directly or indirectly.
 
@@ -913,9 +833,7 @@ Description
 
 </td><td>
 
-This attribute lists the instances of
-
-AuthorityRequirement that compose this BusinessKnowledgeModel.
+This attribute lists the instances of AuthorityRequirement that compose this BusinessKnowledgeModel.
 
 </td></tr>
 </table>
@@ -961,9 +879,7 @@ DecisionService inherits all the attributes and model associations from Invocabl
 
 **DMN** uses the class InputData to model the inputs of a decision whose values are defined outside of the decision model.
 
-InputData is a concrete specialization of DRGElement and it inherits the name and optional id, description and label attributes from NamedElement. The name of an InputData must be different
-
-from the name of any other decision, input data, business knowledge model, decision service, or import in the decision model.
+InputData is a concrete specialization of DRGElement and it inherits the name and optional id, description and label attributes from NamedElement. The name of an InputData must be different from the name of any other decision, input data, business knowledge model, decision service, or import in the decision model.
 
 An instance of InputData defines an InformationItem that stores its value. This InformationItem may include a typeRef that specifies the type of data that is this InputData represents, either an ItemDefinition, base type in the specified expressionLanguage, or imported type.
 
@@ -983,9 +899,7 @@ InputData inherits all the attributes and model associations from DRGElement. [I
 
 The class KnowledgeSource is used to model authoritative knowledge sources in a decision model. In a DRD, an instance of KnowledgeSource is represented by a **knowledge source** diagram element.
 
-KnowledgeSource is a concrete specialization of DRGElement, and thus of NamedElement, from which it inherits the name and optional id, description, and label attributes. In addition, a KnowledgeSource has a locationURI, which is a URI. It has a type, which is a string, and an owner, which is an instance of
-
-OrganisationalUnit. The type is intended to identify the kind of the authoritative source, e.g., Policy Document, Regulation, Analytic Insight.
+KnowledgeSource is a concrete specialization of DRGElement, and thus of NamedElement, from which it inherits the name and optional id, description, and label attributes. In addition, a KnowledgeSource has a locationURI, which is a URI. It has a type, which is a string, and an owner, which is an instance of OrganisationalUnit. The type is intended to identify the kind of the authoritative source, e.g., Policy Document, Regulation, Analytic Insight.
 
 A KnowledgeSource element is also composed of zero or more authorityRequirement elements, which are instances of AuthorityRequirement.
 
@@ -1024,9 +938,7 @@ Description
 
 </td><td>
 
-This attribute lists the instances of
-
-AuthorityRequirement that contribute to this KnowledgeSource.
+This attribute lists the instances of AuthorityRequirement that contribute to this KnowledgeSource.
 
 </td></tr>
 </table>
@@ -1071,9 +983,7 @@ Description
 
 </td><td>
 
-The instance of Decision that this
-
-InformationRequirement associates with its containing Decision element.
+The instance of Decision that this InformationRequirement associates with its containing Decision element.
 
 </td></tr>
 <tr><td>
@@ -1082,9 +992,7 @@ InformationRequirement associates with its containing Decision element.
 
 </td><td>
 
-The instance of InputData that this
-
-InformationRequirement associates with its containing Decision element.
+The instance of InputData that this InformationRequirement associates with its containing Decision element.
 
 </td></tr>
 </table>
@@ -1093,9 +1001,7 @@ InformationRequirement associates with its containing Decision element.
 
 The class KnowledgeRequirement is used to model a **knowledge requirement**, as represented by a dashed arrow in a DRD. KnowledgeRequirement is a specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
 
-A KnowledgeRequirement element is a component of a Decision element or of a
-
-BusinessKnowledgeModel element, and it associates that requiring Decision or BusinessKnowledgeModel element with a requiredKnowledge element, which is an instance of Invocable.
+A KnowledgeRequirement element is a component of a Decision element or of a BusinessKnowledgeModel element, and it associates that requiring Decision or BusinessKnowledgeModel element with a requiredKnowledge element, which is an instance of Invocable.
 
 Notice that a KnowledgeRequirement element must reference the instance of Invocable that it associates with the requiring Decision or BusinessKnowledgeModel element, not contain it: instances of BusinessKnowledgeModel can only be contained in Definitions elements.
 
@@ -1129,9 +1035,7 @@ Description
 
 </td><td>
 
-The instance of Invocable that this
-
-KnowledgeRequirement associates with its containing Decision or BusinessKnowledgeModel element.
+The instance of Invocable that this KnowledgeRequirement associates with its containing Decision or BusinessKnowledgeModel element.
 
 </td></tr>
 </table>
@@ -1140,9 +1044,7 @@ KnowledgeRequirement associates with its containing Decision or BusinessKnowledg
 
 The class AuthorityRequirement is used to model an **authority requirement**, as represented by an arrow drawn with a dashed line and a filled circular head in a DRD. AuthorityRequirement is a specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
 
-An AuthorityRequirement element is a component of a Decision, BusinessKnowledgeModel or
-
-KnowledgeSource element, and it associates that requiring Decision, BusinessKnowledgeModel or KnowledgeSource element with a requiredAuthority element, which is an instance of KnowledgeSource, a requiredDecision element, which is an instance of Decision, or a requiredInput element, which is an instance of InputData.
+An AuthorityRequirement element is a component of a Decision, BusinessKnowledgeModel or KnowledgeSource element, and it associates that requiring Decision, BusinessKnowledgeModel or KnowledgeSource element with a requiredAuthority element, which is an instance of KnowledgeSource, a requiredDecision element, which is an instance of Decision, or a requiredInput element, which is an instance of InputData.
 
 Notice that an AuthorityRequirement element must reference the instance of KnowledgeSource, Decision or InputData that it associates with the requiring element, not contain it: instances of Knowledge Source, Decision or InputData can only be contained in Definitions elements.
 
@@ -1166,13 +1068,7 @@ Description
 
 </td><td>
 
-The instance of KnowledgeSource that this
-
-AuthorityRequirement associates with its containing
-
-KnowledgeSource, Decision or
-
-BusinessKnowledgeModel element.
+The instance of KnowledgeSource that this AuthorityRequirement associates with its containing KnowledgeSource, Decision or BusinessKnowledgeModel element.
 
 </td></tr>
 <tr><td>
@@ -1181,9 +1077,7 @@ BusinessKnowledgeModel element.
 
 </td><td>
 
-The instance of Decision that this
-
-AuthorityRequirement associates with its containing KnowledgeSource element.
+The instance of Decision that this AuthorityRequirement associates with its containing KnowledgeSource element.
 
 </td></tr>
 <tr><td>
@@ -1192,9 +1086,7 @@ AuthorityRequirement associates with its containing KnowledgeSource element.
 
 </td><td>
 
-The instance of InputData that this
-
-AuthorityRequirement associates with its containing KnowledgeSource element.
+The instance of InputData that this AuthorityRequirement associates with its containing KnowledgeSource element.
 
 </td></tr>
 </table>

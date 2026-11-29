@@ -71,12 +71,12 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dmn-1.7')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: release-latest
+      group: release-${{ github.ref_name }}
     steps:
       - name: Download PDF
         uses: actions/download-artifact@v4
@@ -87,10 +87,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        # main publishes "latest"; the dmn-1.7 branch, while it lives in the guide
+        # repository, publishes "dmn-1.7-latest"
         run: |
-          gh release delete latest --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
-          gh release create latest *.pdf \
+          tag=latest; [ "$GITHUB_REF_NAME" = main ] || tag="$GITHUB_REF_NAME-latest"
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release create "$tag" *.pdf \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Latest build of main" \
-            --notes "PDF built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC') by [this workflow run]($RUN_URL). Replaced by every build of main."
+            --title "Latest build of $GITHUB_REF_NAME" \
+            --notes "PDF built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC') by [this workflow run]($RUN_URL). Replaced by every build of $GITHUB_REF_NAME."

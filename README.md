@@ -1,5 +1,9 @@
 # Decision Model and Notation (DMN) 1.7 in Markdown
 
+**Latest PDF: [DMN_1.7.pdf](https://github.com/falko/mdsa-markdown-guide/releases/download/dmn-1.7-latest/DMN_1.7.pdf)**
+(built from the `dmn-1.7` branch by the CI workflow; after the move to its own
+repository, builds of `main` publish the release `latest`)
+
 The Decision Model and Notation (DMN) 1.7 Beta 1 specification, written in
 Markdown and built into an OMG specification PDF with the containerized
 [MDSA](https://github.com/ObjectManagementGroup/mdsa-omg-spec) (Model Driven
