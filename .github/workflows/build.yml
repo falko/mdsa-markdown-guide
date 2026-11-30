@@ -11,8 +11,9 @@
 #   download URL: https://github.com/<owner>/<repo>/releases/latest/download/<file>.pdf
 # - Change bar PDFs ('make changebar', changes marked and attributed to the Jira
 #   key at the start of each commit message), kept as the artifact "changebar-pdf":
-#   - pull requests: from the merge base to the head of the pull request, with
-#     strict=1, so the job fails if a commit has no Jira key or does not build;
+#   - pull requests: from the merge base to the head of the pull request; with
+#     CHANGEBAR_STRICT (below), the job fails if a commit has no Jira key or does
+#     not build;
 #   - a pushed tag ballot-*: from the previous tag (ballot or release) to the
 #     tag, published with the clean PDF as the release of the tag;
 #   - run manually with "from" (and "to", default: the branch head), e.g. the
@@ -43,6 +44,9 @@ env:
   # the "Check out mdsa-omg-core" step; the image then uses the official core.
   CORE_REPOSITORY: falko/mdsa-omg-core
   CORE_REF: changebar-latexdiff
+  # Pull requests: fail if a commit has no Jira key at the start of its message
+  # or does not build ('make changebar strict=1'); empty: report only
+  CHANGEBAR_STRICT: '1'
 
 jobs:
   build:
@@ -100,10 +104,11 @@ jobs:
         run: |
           strict=
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            FROM=$(git merge-base "$BASE_SHA" "$HEAD_SHA"); TO=$HEAD_SHA; strict=1
+            FROM=$(git merge-base "$BASE_SHA" "$HEAD_SHA"); TO=$HEAD_SHA; strict=$CHANGEBAR_STRICT
           elif [ -z "$FROM" ]; then
             TO=$GITHUB_REF_NAME
-            FROM=$(git describe --tags --abbrev=0 --exclude '*latest' "$TO^")
+            FROM=$(git describe --tags --abbrev=0 --exclude '*latest' "$TO^") || {
+              echo "::error::No tag before $TO: tag the previous release (e.g. dmn-1.7-beta1) or ballot first"; exit 1; }
           fi
           TO=${TO:-$GITHUB_SHA}
           echo "### Change bar PDF from \`$FROM\` to \`$TO\`" >> "$GITHUB_STEP_SUMMARY"
