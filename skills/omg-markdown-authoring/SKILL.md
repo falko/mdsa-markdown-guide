@@ -102,6 +102,11 @@ before inventing a way.
   in the specification's `\lstset`, or `listings` prints `'` in code curly.
 - A Word or PDF source often shows a curly quote, an en dash or a ligature in
   code: write ASCII.
+- `listings` highlights code word by word: in a language whose names contain
+  spaces or keywords (FEEL's `date and time`), the keyword is highlighted
+  inside the name. Enclose such names in invisible delimiters
+  (`moredelim=[is][style]{@[}{]@}` in the language) from the specification's
+  filter; no keywords are highlighted inside them (DMN's `specification.lua`).
 - Do not add a feature to the core for one specification; ask whether
   standard Markdown can express it first.
 
