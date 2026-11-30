@@ -149,6 +149,9 @@
   morekeywords={for,in,return,if,then,else,some,every,satisfies,and,or,between,
     instance,of,function,external,null,true,false},
   morekeywords=[2]{date,time,duration,days,years,months,context,list,not},
+  % names with spaces, enclosed by specification.lua, without keywords inside:
+  % types (date and time) in @[ ]@, italic; functions (string length) in @< >@
+  moredelim=[is][\itshape]{@[}{]@}, moredelim=[is][]{@<}{>@},
   morecomment=[l]{//}, morecomment=[s]{/*}{*/},
   morestring=[b]", sensitive=true}
 

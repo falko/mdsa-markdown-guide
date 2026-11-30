@@ -296,12 +296,58 @@ local function notation(tbl)
 end
 
 
+-- FEEL names with spaces: listings reads code word by word and would print
+-- "and" in "date and time" as a keyword. These names (the built-in functions
+-- and types of FEEL that have spaces) are enclosed in invisible delimiters of
+-- the listings language FEEL (_Specification_AuthorSettings.tex), which print
+-- them without keywords inside: the types like date and time (@[ ]@, italic),
+-- the functions like other functions (@< >@, plain). Not in string literals.
+local FEEL_TYPES = { 'years and months duration', 'days and time duration', 'date and time' }
+local FEEL_NAMES = {
+  'round half down', 'round half up', 'overlaps before', 'overlaps after',
+  'substring before', 'substring after', 'distinct values', 'month of year',
+  'insert before', 'insert after', 'list contains', 'list replace', 'context merge',
+  'string length', 'week of year', 'day of year', 'day of week', 'context put',
+  'get entries', 'string join', 'finished by', 'started by', 'starts with',
+  'ends with', 'upper case', 'lower case', 'round down', 'get value', 'round up',
+  'index of', 'met by',
+}
+
+local function feel_names(code)
+  local function mark(text)
+    for _, names in ipairs({ { FEEL_TYPES, '@[', ']@' }, { FEEL_NAMES, '@<', '>@' } }) do
+      for _, name in ipairs(names[1]) do
+        local pattern = '%f[%w]' .. name:gsub(' ', '%%s+') .. '%f[%W]'
+        text = text:gsub(pattern, function(m) return names[2] .. m .. names[3] end)
+      end
+    end
+    return text
+  end
+  -- string literals ("...", with backslash escapes) stay as they are
+  local out, i = {}, 1
+  while i <= #code do
+    local q = code:find('"', i, true)
+    if not q then
+      table.insert(out, mark(code:sub(i)))
+      break
+    end
+    table.insert(out, mark(code:sub(i, q - 1)))
+    local j = q + 1
+    while j <= #code and code:sub(j, j) ~= '"' do
+      j = j + (code:sub(j, j) == '\\' and 2 or 1)
+    end
+    table.insert(out, code:sub(q, j))
+    i = j + 1
+  end
+  return table.concat(out)
+end
+
 -- FEEL code: inline code (unless XML or with a class) and ```feel blocks.
 -- pandoc writes inline code (escaping and delimiters) only with a language it
 -- knows, so it is written as Ada and the language is then replaced by FEEL.
 local function feel_code(el)
   if #el.classes == 0 and not el.text:match('^%s*<') then
-    local code = pandoc.Code(el.text, pandoc.Attr('', { 'ada' }))
+    local code = pandoc.Code(feel_names(el.text), pandoc.Attr('', { 'ada' }))
     local tex = pandoc.write(pandoc.Pandoc({ pandoc.Plain({ code }) }), 'latex', PANDOC_WRITER_OPTIONS)
     tex = tex:gsub('%s+$', '')
     local replaced, n = tex:gsub('language=Ada', 'language=FEEL', 1)
@@ -311,7 +357,7 @@ end
 
 local function feel_block(el)
   if el.classes:includes('feel') then
-    return pandoc.RawBlock('latex', '\\begin{lstlisting}[language=FEEL]\n' .. el.text .. '\n\\end{lstlisting}')
+    return pandoc.RawBlock('latex', '\\begin{lstlisting}[language=FEEL]\n' .. feel_names(el.text) .. '\n\\end{lstlisting}')
   end
 end
 
