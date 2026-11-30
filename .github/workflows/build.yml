@@ -9,14 +9,30 @@
 # - The PDF is kept as the workflow artifact "specification-pdf".
 # - Builds of 'main' are published as the release "latest", so the PDF has a stable
 #   download URL: https://github.com/<owner>/<repo>/releases/latest/download/<file>.pdf
+# - Change bar PDFs ('make changebar', changes marked and attributed to the Jira
+#   key at the start of each commit message), kept as the artifact "changebar-pdf":
+#   - pull requests: from the merge base to the head of the pull request, with
+#     strict=1, so the job fails if a commit has no Jira key or does not build;
+#   - a pushed tag ballot-*: from the previous tag (ballot or release) to the
+#     tag, published with the clean PDF as the release of the tag;
+#   - run manually with "from" (and "to", default: the branch head), e.g. the
+#     convenience document of the RTF report from the previous release tag.
 
 name: Build specification
 
 on:
   push:
     branches: [main, dmn-1.7]
+    tags: ['ballot-*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      from:
+        description: 'Change bar PDF from this revision (tag, branch or commit); empty: none'
+        required: false
+      to:
+        description: 'Change bar PDF up to this revision (default: the branch head)'
+        required: false
 
 permissions:
   contents: read
@@ -33,8 +49,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # the whole history: the change bar PDF builds every commit in its range
       - name: Check out specification
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check out mdsa-omg-core
         if: env.CORE_REPOSITORY != ''
@@ -66,8 +85,41 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: specification-pdf
-          path: "*.pdf"
+          path: |
+            *.pdf
+            !*-changebar.pdf
           if-no-files-found: error
+
+      - name: Build change bar PDF
+        if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/ballot-') || inputs.from != ''
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          strict=
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            FROM=$(git merge-base "$BASE_SHA" "$HEAD_SHA"); TO=$HEAD_SHA; strict=1
+          elif [ -z "$FROM" ]; then
+            TO=$GITHUB_REF_NAME
+            FROM=$(git describe --tags --abbrev=0 --exclude '*latest' "$TO^")
+          fi
+          TO=${TO:-$GITHUB_SHA}
+          echo "### Change bar PDF from \`$FROM\` to \`$TO\`" >> "$GITHUB_STEP_SUMMARY"
+          make pandoc changebar from="$FROM" to="$TO" strict=$strict \
+            ${CORE_REPOSITORY:+core=.ci/mdsa-omg-core} \
+            docker_build_opts="--cache-from type=gha,scope=mdsa-pandoc --load" \
+            | tee changebar.log
+          grep -h '^\[changebar\] \(WARNING\|ERROR\|[0-9]* revision\)' changebar.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload change bar PDF
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: changebar-pdf
+          path: "*-changebar.pdf"
+          if-no-files-found: ignore
 
   release:
     needs: build
@@ -97,3 +149,27 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Latest build of $GITHUB_REF_NAME" \
             --notes "PDF built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC') by [this workflow run]($RUN_URL). Replaced by every build of $GITHUB_REF_NAME."
+
+  ballot:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/ballot-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download PDFs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-pdf'
+          merge-multiple: true
+
+      - name: Publish the ballot release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" *.pdf \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Ballot $GITHUB_REF_NAME" \
+            --notes "The specification at $GITHUB_REF_NAME, and the change bar version with the changes since the previous ballot or release, each attributed to its Jira issue. Built by [this workflow run]($RUN_URL)."

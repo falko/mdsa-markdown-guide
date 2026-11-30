@@ -150,7 +150,7 @@ check: build ${_core}
 # messages start with the Jira key of their issue ("DMN18-23: ...").
 changebar: build ${_core}
 	@echo Building change bar PDF from ${from} to $(or ${to},the working tree)
-	@docker run --rm ${_runargs} ${_image} changebar from=${from} to=${to}
+	@docker run --rm ${_runargs} ${_image} changebar from=${from} to=${to} strict=${strict}
 
 debug: build ${_core}
 	@echo Debugging PDF run
