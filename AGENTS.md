@@ -31,7 +31,7 @@ Claude Code finds them through `.claude/skills`; other agents read them from
   `skills/` and `migration/` are not built; every other top-level `.md` file
   is converted.
 - Build: `make pandoc check`. Until the pipeline changes are merged, CI builds
-  with the `clause-autoinclude` branch of https://github.com/falko/mdsa-omg-core;
+  with the `changebar-latexdiff` branch of https://github.com/falko/mdsa-omg-core;
   locally use a checkout of it with `make core=../mdsa-omg-core pandoc check`.
   The build has passed only if it ends with `[check] OK: ...` and exit status 0.
 - Characters without a glyph in pdfLaTeX's fonts (subscripts, emoji) break the

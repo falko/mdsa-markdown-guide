@@ -56,6 +56,69 @@ Avoid the following, because GitHub and the PDF show them differently:
   code in the text instead.
 - LaTeX commands in the text, such as `\newpage`: GitHub shows them as typed.
 
+## Change bar versions
+
+A task force votes on changes in the PDF: the ballot shows each change of a
+ballot marked, and the report of a revision task force comes with a
+convenience document that shows all changes since the last release. Both are
+change bar versions of the specification, built from its Git history:
+
+```bash
+make pandoc changebar from=ballot-05 to=ballot-06
+```
+
+This builds the PDF with the suffix `-changebar` (here `MDTEST_1.0-changebar.pdf`):
+
+- added text in blue, deleted text in red and struck through, and a change
+  bar in the margin; deleted tables and images are shown again, in red;
+- in the margin next to the bar, the resolution id of each change: the issue
+  key of the commit that made it, numbered per issue (`DMN18-23.1`,
+  `DMN18-23.2`, ...);
+- at the front, "Locations of Applied Issue Resolutions": a row per issue
+  (its key, linked to the OMG Jira, and the subjects of its commits) and a
+  row per resolution, linked to the change, with its page; "(with change
+  markup)" in the footer of every page links back to it.
+
+This is the change markup of earlier OMG specifications written in LaTeX
+(MEF, PSUM). Without `to`, the version runs to the working tree, and changes
+not yet committed are marked "uncommitted".
+
+The issue of a commit is the Jira key at the start of its message:
+
+```text
+DMN18-23: Fix the result type of floor
+DMN18-23, DMN18-24: Rename the built-in function
+```
+
+A key elsewhere in the message ("see also DMN18-13") does not count. One
+commit resolves one issue, or a few issues together; a commit without a key
+is reported, and listed in the table under its short hash. `strict=1` makes
+both an error, and also a commit that does not build.
+
+The changes are found in the LaTeX: the LaTeX of the first and the last
+revision is compared with latexdiff, so the version shows what changed in
+the document, whatever the Markdown looked like. To attribute each change to
+its issue, the LaTeX of every commit in between is built with the same
+pipeline and compared with that of the commit before. Changes of the pipeline
+itself therefore never show as changes of the specification. The same works
+for specifications written in LaTeX.
+
+A specification that uses this works with Git like this:
+
+1. Each issue is resolved in its own pull request, whose commits start with
+   the issue key. The CI workflow builds the change bar version of the pull
+   request (from where it branched off to its head) for the reviewers, and
+   fails if a commit has no key or does not build (`CHANGEBAR_STRICT` in the
+   workflow; this guide's own commits have no keys, so here it only reports).
+   Pull requests are squashed to one commit per issue when merged.
+2. A ballot is a branch with the resolutions of the ballot; when it is ready,
+   it is tagged (`ballot-05`). The workflow then publishes the release
+   `ballot-05` with the specification and its change bar version since the
+   previous tag. After the vote, `main` is fast-forwarded to the ballot.
+3. Releases are tagged (`dmn-1.7-beta1`). The convenience document of the
+   report is the change bar version from the previous release to the final
+   one: run the workflow by hand with `from` and `to`, or `make changebar`.
+
 ## Further documentation
 
 - GitHub's Markdown:

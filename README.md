@@ -150,7 +150,7 @@ Until the Markdown pipeline fixes are merged into `mdsa-omg-core`, build with a
 checkout of the branch that contains them:
 
 ```bash
-git clone -b clause-autoinclude https://github.com/falko/mdsa-omg-core ../mdsa-omg-core
+git clone -b changebar-latexdiff https://github.com/falko/mdsa-omg-core ../mdsa-omg-core
 make core=../mdsa-omg-core pandoc check
 ```
 
@@ -170,6 +170,11 @@ feature fails the check.
 - **PDF:** every run keeps the PDF as the artifact `specification-pdf`. Builds of
   `main` also replace the release [`latest`](https://github.com/falko/mdsa-markdown-guide/releases/tag/latest),
   so the PDF has the stable download link at the top of this page.
+- **Change bar PDF:** pull requests also get the change bar version from where
+  they branched off (the artifact `changebar-pdf`), a pushed tag `ballot-*` a
+  release with the clean and the change bar PDF since the previous tag, and a
+  manual run with `from` and `to` any other change bar version; see
+  [Change bar versions](15_Reviewing_on_GitHub.md#change-bar-versions).
 - **Annotations:** in GitHub Actions, the build reports its warnings (e.g. a link
   text that is not the heading title) and `make check` errors as annotations,
   which a pull request shows on the changed lines. The Makefile passes
@@ -190,16 +195,18 @@ This repository needs changes to the MDSA pipeline that are proposed upstream:
   GitHub Actions, all tables as tabularray tables in the OMG style (full grid),
   HTML tables with Markdown in the cells, automatically numbered grammar rules
   with references, and a hook for a specification's own filter
-  (`specification.lua`).
+  (`specification.lua`); in a third step (#5), the change bar version
+  (`make changebar`).
 - [Pull requests to mdsa-omg-spec](https://github.com/ObjectManagementGroup/mdsa-omg-spec/pulls?q=is%3Apr+author%3Afalko):
   `mdsa-omg-core` submodule from the OMG repository; zero-padded clause file names.
-- To follow for `containerized-spec` (already applied here in `Dockerfile` and
-  `Makefile`): zero-padded clause file names, Inkscape and the `catchfile` LaTeX
+- [Pull request to containerized-spec](https://github.com/jasonmccsmith/containerized-spec/pull/1)
+  (`Dockerfile` and `Makefile` as here): Inkscape and the `catchfile` LaTeX
   package for SVG images, `tlmgr update --self`, picking up new core versions without
   `make forcebuild`, the LaTeX packages `tabularray`, `ninecolors` and `varwidth` for
-  tables, the `check`, `core=`, `pandoc_tag=`, `texlive_repository=`
-  and `docker_build_opts=` options, and passing `GITHUB_ACTIONS` into the container
-  for annotations.
+  tables, `latexdiff` and `ulem` for the change bar version, the `check`,
+  `changebar`, `core=`, `pandoc_tag=`, `texlive_repository=` and
+  `docker_build_opts=` options, and passing `GITHUB_ACTIONS` into the container
+  for annotations. Still to follow there: zero-padded clause file names.
 
 ## Design decisions
 

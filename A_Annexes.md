@@ -73,3 +73,11 @@ Check the generated PDF:
     1 to 4 with alternatives i, ii, iii, and the references above it read
     "rule 2.i", "rule 2" and "rule 1", and the number in a column of rule
     numbers reads "2.i", without "rule".
+16. The change bar version of a pull request (the artifact `changebar-pdf` of
+    its CI run, or `make pandoc changebar from=REVISION`) marks every change of
+    the pull request and nothing else: added text blue, deleted text red and
+    struck through, also in table cells, headings and code; deleted tables and
+    images shown again in red; a change bar with the resolution id next to it
+    in the outer margin; "Locations of Applied Issue Resolutions" at the front
+    with a row per issue and a working link per resolution; and "(with change
+    markup)" in the footer, linking back to it.

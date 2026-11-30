@@ -125,7 +125,10 @@ first, so that people only confirm what the tools could not decide.
    grammars rule by rule (every rule must match, except documented errata);
    `migration/qa/code-compare.py` checks that every code span of the Markdown
    occurs in the original (the rest: table cells read in another order,
-   listings that were images, errata).
+   listings that were images, errata). Give it the Word source where there is
+   one (`code-compare.py SOURCE.docx - *.md`): a PDF's text loses subscripts,
+   symbols and underlined code (DMN: 2 spans left against Word, 9 against the
+   PDF). Check listings that were images against the image, line by line.
 4. **References**: the text comparison lists inconsistent references (an old
    figure or table number printed as two new ones, or two old ones as one).
    Each is a wrong reference, in the original or in the conversion.
@@ -165,6 +168,13 @@ source code: changes need a vote. Keep two lists for the task force:
   migration, each kept as it was or fixed with the editors' agreement.
 The task force can then vote that the Markdown carries the adopted content,
 with the editorial changes listed, as the base for the next revision.
+
+**Baseline tag.** Tag the commit the task force adopted with the release it
+carries (`dmn-1.7-beta1`). Change bar versions start there: the convenience
+document of the next report is the change bar version from this tag, and the
+first ballot's is the one since this tag. From then on, every commit that
+changes the specification starts with its Jira key; migration commits before
+the tag need none.
 
 ## Lessons from DMN
 

@@ -1,6 +1,6 @@
 ---
 name: omg-markdown-authoring
-description: Write or change the Markdown of an OMG specification that is built with the MDSA pipeline (mdsa-omg-core, pandoc, OMG LaTeX templates). Use for new clauses, sections, figures, tables, cross-references, citations, code, grammars, notation tables (such as DMN decision tables and boxed expressions), and for fixing a build of such a specification.
+description: Write or change the Markdown of an OMG specification that is built with the MDSA pipeline (mdsa-omg-core, pandoc, OMG LaTeX templates). Use for new clauses, sections, figures, tables, cross-references, citations, code, grammars, notation tables (such as DMN decision tables and boxed expressions), for fixing a build of such a specification, and for its commits and change bar versions (Jira keys in commit messages, make changebar, ballots).
 ---
 
 # Authoring OMG specifications in Markdown
@@ -73,6 +73,18 @@ before inventing a way.
    `pdftoppm -f N -l N -r 90 -png`): numbering, references ("Table 8.3",
    "Clause 9", "rule 2.i"), tables within the page width, code not overflowing.
 6. In CI, the same build runs for every push and pull request.
+7. Commit: once a specification is under revision, every commit that changes
+   it starts its message with the Jira key of the issue it resolves
+   (`DMN18-23: Fix the result type of floor`; several: `DMN18-23, DMN18-24: ...`),
+   one issue per commit or pull request; only a key at the very start counts.
+   The change bar version attributes each change to the issue of its commit:
+   `make pandoc changebar from=REVISION [to=REVISION]` (without `to`: the
+   working tree, uncommitted changes included) builds the PDF with the suffix
+   `-changebar`; `strict=1` fails on a commit without key or one that does not
+   build. CI builds it for each pull request (artifact `changebar-pdf`) and
+   for each `ballot-*` tag (a release). Look at it before asking for review:
+   every change of yours marked, nothing else, each with its issue in the
+   margin. See the guide, Clause 15 "Change bar versions".
 
 ## Pitfalls
 
