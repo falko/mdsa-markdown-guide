@@ -51,10 +51,13 @@ make changebar from=dmn-1.7-beta1
 make changebar from=ballot-05 to=ballot-06
 ```
 
-This builds `DMN_1.7-changebar.pdf`: added text blue, deleted text red and
-struck through, a bar in the margin and the issue keys after each change,
-and at the front a table of changes with one row per issue, linked to Jira,
-the commit subjects and the pages of its changes. Without `to`, it runs to
+This builds `DMN_1.7-changebar.pdf` in the change markup of earlier OMG
+specifications (MEF, PSUM): added text blue, deleted text red and struck
+through, a change bar and, in the margin, the resolution id of each change
+(`DMN18-23.1`, `DMN18-23.2`, ...). At the front, "Locations of Applied Issue
+Resolutions" has a row per issue, linked to Jira, with its commit subjects,
+and a row per resolution, linked to the change; "(with change markup)" in
+the footer links back to it. Without `to`, it runs to
 the working tree, uncommitted changes included ("uncommitted"). Commits
 without a key are reported and listed under their short hash. The LaTeX of
 every commit is built with the same core and compared with latexdiff, so
