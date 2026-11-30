@@ -148,9 +148,21 @@ check: build ${_core}
 # Change bar version since a revision (a tag, branch or commit):
 # make changebar from=dmn-1.7-beta1 [to=REVISION] builds DMN_1.7-changebar.pdf. Commit
 # messages start with the Jira key of their issue ("DMN18-23: ...").
+# The commit rules of make changebar (the guide, Clause 15): a commit that
+# changes the specification's content starts with the Jira key of its issue
+# (project CHANGEBAR_PROJECT); one that changes only other files (CI, tools,
+# docs, README; _Specification_Setup.tex, the version and date of a ballot or
+# release) has none. Model and machine-readable files are content too.
+export CHANGEBAR_CONTENT ?= *.md !README.md !AGENTS.md !CLAUDE.md !GEMINI.md Images/* \
+	specification.bib specification.lua Specification_Template.tex \
+	_Specification_AuthorSettings.tex 07+_Technical_Content.tex GeneratedContent/* \
+	*.xsd */*.xsd *.dmn */*.dmn *.xmi */*.xmi
+export CHANGEBAR_PROJECT ?= DMN18
+
 changebar: build ${_core}
 	@echo Building change bar PDF from ${from} to $(or ${to},the working tree)
-	@docker run --rm ${_runargs} ${_image} changebar from=${from} to=${to} strict=${strict}
+	@docker run --rm ${_runargs} -e CHANGEBAR_CONTENT -e CHANGEBAR_PROJECT -e CHANGEBAR_TITLE \
+		${_image} changebar from=${from} to=${to} strict=${strict}
 
 debug: build ${_core}
 	@echo Debugging PDF run

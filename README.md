@@ -41,46 +41,38 @@ tools/preview-tables.sh 08_Decision_Table.md
 
 ## Changes and change bar versions
 
-Every commit that changes the specification starts its message with the Jira
-key of the issue it resolves, e.g. `DMN18-23: Fix the result type of floor`
-(several issues: `DMN18-23, DMN18-24: ...`). The change bar version shows
-every change from one revision to another, attributed to its issue:
+The task force works with Git as the ABPSC's GitHub process proposes (Pete
+Rivett, "GitHub Process proposals", and the ABPSC's change control
+requirements): an issue in Jira, a branch and pull request per issue, merged
+into `develop` as one squashed commit when its ballot passed; `main` has only
+approved versions, tagged. Until DMN moves to its own repository, the branch
+`dmn-1.7` plays the role of `develop`.
+
+What the change bar version relies on:
+
+- **Commit messages**: a commit that changes the specification's content
+  starts with the Jira key of its issue: `DMN18-23: Fix the result type of
+  floor` (several: `DMN18-23, DMN18-24: ...`). A commit that changes only
+  other files (CI, tools, `docs/`, README) has no key, and no commit does both.
+  What is content is listed in the `Makefile` (`CHANGEBAR_CONTENT`: the
+  Markdown, images, bibliography, `specification.lua`, the LaTeX settings,
+  generated and machine-readable files). The title of a pull request is the
+  message of its squash commit, so it starts with the key too.
+- **Tags**: releases (`dmn-1.7-beta1`) and ballots (`ballot-01`, with the
+  version of the ballot in `_Specification_Setup.tex`). A change bar version
+  runs from one tag to another.
 
 ```bash
 make changebar from=dmn-1.7-beta1
-make changebar from=ballot-05 to=ballot-06
+make changebar from=ballot-01 to=ballot-02
 ```
 
-This builds `DMN_1.7-changebar.pdf` in the change markup of earlier OMG
-specifications (MEF, PSUM): added text blue, deleted text red and struck
-through, a change bar and, in the margin, the resolution id of each change
-(`DMN18-23.1`, `DMN18-23.2`, ...). At the front, "Locations of Applied Issue
-Resolutions" has a row per issue, linked to Jira, with its commit subjects,
-and a row per resolution, linked to the change; "(with change markup)" in
-the footer links back to it. Without `to`, it runs to
-the working tree, uncommitted changes included ("uncommitted"). Commits
-without a key are reported and listed under their short hash. The LaTeX of
-every commit is built with the same core and compared with latexdiff, so
-changes of the pipeline do not show as changes of the specification.
-
-How the task force works with it (the guide, Clause 15 "Change bar
-versions", describes it in full):
-
-1. **Pull requests**: one per issue, its commits starting with the issue
-   key, squashed to one commit when merged. CI builds the change bar PDF of
-   the pull request (artifact `changebar-pdf`) for the reviewers, and fails
-   if a commit has no key or does not build (`make changebar strict=1`).
-2. **Ballots**: a branch with the resolutions of a ballot, tagged
-   `ballot-NN` when it is ready. CI then publishes the release `ballot-NN`
-   with `DMN_1.7.pdf` and the change bar PDF since the previous tag. After
-   the vote, `main` is fast-forwarded to the ballot.
-3. **Releases**: tagged `dmn-1.7-beta1`, `dmn-1.8-beta1`, ... The convenience
-   document of the RTF report is the change bar version from the previous
-   release to the final one: run the workflow "Build specification" by hand
-   with `from` (and `to`), or `make changebar`.
-
-The first tag, `dmn-1.7-beta1`, marks the Markdown the task force adopts as
-the base of DMN 1.8; commits before it (the migration) have no keys.
+This builds `DMN_1.7-changebar.pdf`: added text blue, deleted text red and
+struck through, a change bar with the issue of each change next to it, and at
+the front a table of the issues, linked to Jira and to their changes. Without
+`to`, it runs to the working tree. CI builds it for every pull request (and
+fails it if the commits break the rules above) and publishes it with every
+`ballot-*` tag; see the guide, Clause 15, for the details.
 
 ## How DMN is written
 

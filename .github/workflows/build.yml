@@ -7,13 +7,17 @@
 #   passes the latest mdsa-omg-core and mdsa-tools commits as build arguments, so
 #   cached layers are reused until one of them, or the Dockerfile, changes.
 # - The PDF is kept as the workflow artifact "specification-pdf".
-# - Builds of 'main' are published as the release "latest", so the PDF has a stable
-#   download URL: https://github.com/<owner>/<repo>/releases/latest/download/<file>.pdf
+# - Branches (the GitHub process of the ABPSC): 'develop' has the changes the task
+#   force adopted, 'main' only approved versions (tagged). Builds of 'develop' are
+#   published as the release "latest", so the PDF has a stable download URL:
+#   https://github.com/<owner>/<repo>/releases/latest/download/<file>.pdf
 # - Change bar PDFs ('make changebar', changes marked and attributed to the Jira
 #   key at the start of each commit message), kept as the artifact "changebar-pdf":
 #   - pull requests: from the merge base to the head of the pull request; with
-#     CHANGEBAR_STRICT (below), the job fails if a commit has no Jira key or does
-#     not build;
+#     CHANGEBAR_STRICT (below), the job fails if the commits break the rules of
+#     the Makefile (CHANGEBAR_CONTENT: Jira key for content, none for anything
+#     else), the pull request's title has no key though content changed, or a
+#     commit does not build;
 #   - a pushed tag ballot-*: from the previous tag (ballot or release) to the
 #     tag, published with the clean PDF as the release of the tag;
 #   - run manually with "from" (and "to", default: the branch head), e.g. the
@@ -23,7 +27,7 @@ name: Build specification
 
 on:
   push:
-    branches: [main, dmn-1.7]
+    branches: [main, develop, dmn-1.7]
     tags: ['ballot-*']
   pull_request:
   workflow_dispatch:
@@ -98,6 +102,7 @@ jobs:
         if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/ballot-') || inputs.from != ''
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CHANGEBAR_TITLE: ${{ github.event.pull_request.title }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}
@@ -128,7 +133,7 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dmn-1.7')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/dmn-1.7')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -144,10 +149,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        # main publishes "latest"; the dmn-1.7 branch, while it lives in the guide
-        # repository, publishes "dmn-1.7-latest"
+        # develop publishes "latest"; the dmn-1.7 branch, while it lives in the
+        # guide repository, publishes "dmn-1.7-latest"
         run: |
-          tag=latest; [ "$GITHUB_REF_NAME" = main ] || tag="$GITHUB_REF_NAME-latest"
+          tag=latest; [ "$GITHUB_REF_NAME" = develop ] || tag="$GITHUB_REF_NAME-latest"
           gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
           gh release create "$tag" *.pdf \
             --repo "$GITHUB_REPOSITORY" \
