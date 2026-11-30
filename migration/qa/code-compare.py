@@ -2,15 +2,19 @@
 """Checks that the code of the Markdown occurs in the original PDF.
 
     code-compare.py ORIGINAL.pdf TOP,BOTTOM FILE.md...
+    code-compare.py ORIGINAL.docx - FILE.md...
 
 Every code block and inline code span of the Markdown files (also <code> in
 HTML tables) is looked up in the text of the original PDF, ignoring spacing,
 line breaks and the kind of quotes and dashes. Code that does not occur was
 changed by the conversion or by an edit: each is listed with file and line,
 to be confirmed as intended (an erratum, a convention) or fixed.
-TOP,BOTTOM as for pdf-text-diff.py.
+TOP,BOTTOM as for pdf-text-diff.py. The Word source is the better original
+where it exists: the text layer of a PDF loses some characters (subscripts,
+symbols, underlined code), so code can look changed that is not. Markup in
+the code (<ins> for underlining, <b>, <i>) is ignored.
 """
-import html, importlib.util, os, re, sys, unicodedata
+import html, importlib.util, os, re, sys, unicodedata, zipfile
 
 spec = importlib.util.spec_from_file_location(
     'ptd', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pdf-text-diff.py'))
@@ -22,6 +26,17 @@ def squash(s):
     s = unicodedata.normalize('NFKC', s).translate(ptd.TRANSLATE)
     s = s.replace('→', '->')
     return re.sub(r'\s+', '', s).replace('"', "'")
+
+
+def docx_text(path):
+    """The text of a Word document, a paragraph per line."""
+    xml = zipfile.ZipFile(path).read('word/document.xml').decode('utf-8')
+    paras = []
+    for p in re.findall(r'<w:p[ >].*?</w:p>', xml, re.S):
+        p = re.sub(r'<w:tab/>', '\t', p)
+        p = re.sub(r'<w:br[^>]*/>', '\n', p)
+        paras.append(html.unescape(''.join(re.findall(r'<w:t(?: [^>]*)?>([^<]*)</w:t>', p))))
+    return '\n'.join(paras)
 
 
 def code_spans(path):
@@ -38,13 +53,16 @@ def code_spans(path):
     return out
 
 
-def main(pdf, margins, *files):
-    pages = ptd.strip_toc(ptd.pages(pdf, *map(float, margins.split(','))))
-    original = squash('\n'.join(l for _, lines in pages for l in lines))
+def main(source, margins, *files):
+    if source.endswith('.docx'):
+        original = squash(docx_text(source))
+    else:
+        pages = ptd.strip_toc(ptd.pages(source, *map(float, margins.split(','))))
+        original = squash('\n'.join(l for _, lines in pages for l in lines))
     total, missing = 0, []
     for path in files:
         for line, code in code_spans(path):
-            c = squash(code)
+            c = squash(re.sub(r'</?(ins|b|i|em|strong|u)>', '', code))
             if len(c) < 3:
                 continue
             total += 1

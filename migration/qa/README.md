@@ -33,8 +33,9 @@ migration is described in the skill
 "Verification".
 
 For DMN 1.7 Beta 1 (270 pages from Word, 257 from Markdown), all 105 grammar
-rules matched, 1,156 of 1,165 code spans occurred in the original (the other 9
-explained), and the text comparison found, among
+rules matched, 1,156 of 1,165 code spans occurred in the original PDF (the
+other 9 explained; against the Word source, `code-compare.py SOURCE.docx -
+*.md`, all but 2 of 1,167, both explained), and the text comparison found, among
 about 1,700 differences, references printed as "clauses Clause 6" and "rule
 38, rule 39" (fixed in `mdsa-omg-core`), grammar rules with doubled quotes
 from the converter, character literals with quotes curled the wrong way, and
