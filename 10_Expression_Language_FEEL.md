@@ -1301,7 +1301,7 @@ In implicit type conversions, the data type is converted automatically without l
 
 - *from decimal to integer*:
 
-> When the type of an expression is number and the expected value in the context is an integer (e.g. arguments of built-in functions `substring` and `decimal`) any fractional part of this number will be discarded.
+  When the type of an expression is number and the expected value in the context is an integer (e.g. arguments of built-in functions `substring` and `decimal`) any fractional part of this number will be discarded.
 
 There is one type of conversion to handle semantic errors:
 
