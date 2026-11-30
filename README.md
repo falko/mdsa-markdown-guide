@@ -63,6 +63,25 @@ without a key are reported and listed under their short hash. The LaTeX of
 every commit is built with the same core and compared with latexdiff, so
 changes of the pipeline do not show as changes of the specification.
 
+How the task force works with it (the guide, Clause 15 "Change bar
+versions", describes it in full):
+
+1. **Pull requests**: one per issue, its commits starting with the issue
+   key, squashed to one commit when merged. CI builds the change bar PDF of
+   the pull request (artifact `changebar-pdf`) for the reviewers, and fails
+   if a commit has no key or does not build (`make changebar strict=1`).
+2. **Ballots**: a branch with the resolutions of a ballot, tagged
+   `ballot-NN` when it is ready. CI then publishes the release `ballot-NN`
+   with `DMN_1.7.pdf` and the change bar PDF since the previous tag. After
+   the vote, `main` is fast-forwarded to the ballot.
+3. **Releases**: tagged `dmn-1.7-beta1`, `dmn-1.8-beta1`, ... The convenience
+   document of the RTF report is the change bar version from the previous
+   release to the final one: run the workflow "Build specification" by hand
+   with `from` (and `to`), or `make changebar`.
+
+The first tag, `dmn-1.7-beta1`, marks the Markdown the task force adopts as
+the base of DMN 1.8; commits before it (the migration) have no keys.
+
 ## How DMN is written
 
 Everything the guide describes, and in addition:

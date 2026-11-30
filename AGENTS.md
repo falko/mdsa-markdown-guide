@@ -40,8 +40,13 @@ references are links whose text is the target's title or caption.
 
 Start every commit message that changes the specification with the Jira key
 of its issue, e.g. `DMN18-23: Fix the result type of floor`; the change bar
-version (`make changebar from=REVISION [to=REVISION]`) attributes each change to the issue
-of its commit. Keep commits to one issue each.
+version (`make changebar from=REVISION [to=REVISION]`) attributes each change
+to the issue of its commit. Keep commits to one issue each, and a pull request
+to one issue; CI fails a pull request with a commit without key or one that
+does not build. Before asking for review, look at the change bar PDF of the
+pull request (artifact `changebar-pdf`): every change of yours marked,
+nothing else. Until the baseline tag `dmn-1.7-beta1` exists, migration fixes
+need no key.
 
 ## Building
 
