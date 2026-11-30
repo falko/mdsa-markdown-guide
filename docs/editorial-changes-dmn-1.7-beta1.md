@@ -48,7 +48,12 @@ separately in [errata-dmn-1.7-beta1.md](errata-dmn-1.7-beta1.md).
    the PDF text reads in another order, the XML of Figure 12-36 (an image in
    1.7, now a listing), and two notational changes (the commas in 7.2.2.1 are
    outside the quotes of `"HIGH"`, `"DECLINE"`; `<DMN:Definitions>` in 13.1,
-   printed "<DMN Definitions>" in 1.7).
+   printed "<DMN Definitions>" in 1.7). Compared with the Word source of 1.7 Beta 1
+   instead of its PDF (`code-compare.py SOURCE.docx - *.md`), 1,165 of 1,167
+   code spans occur verbatim: what the PDF text had lost (subscripts,
+   underlined code, `<DMN:Definitions>`) is there. The two others are the
+   commas of 7.2.2.1 and the XML of Figure 12-36, whose listing was checked
+   against the image line by line (all ids, names and the nesting agree).
 6. **References**: each figure and table number of 1.7 maps to one number in
    the Markdown, except where 1.7 itself refers to the wrong table (listed in
    the errata).
