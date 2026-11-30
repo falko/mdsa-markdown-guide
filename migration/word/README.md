@@ -48,6 +48,23 @@ Tuned for DMN, to move into a profile per specification:
 - the crop margins of the PDF in `images.py` (`write_crop`), and the caption
   pattern in `find_caption`
 
+## Regression test
+
+Run on the Word source of DMN 1.7 Beta 1 (`DMN_1.7_Beta_1_v2_clean_for_markdown.docx`,
+not in any repository; ask the DMN task force) and the published PDF, the
+converter reproduces the Markdown of the `dmn-1.7` commit `9337cd2` (the last
+one before the edits by hand), checked in November 2026 with the pandoc of the
+pipeline image:
+
+- the clause files except one paragraph in Clause 10 ("from decimal to
+  integer"): now a continuation of its list item, as in Word, then a block
+  quote;
+- 189 of 201 images byte for byte; the 12 cut from the PDF differ only in
+  the rounding of glyph outlines (another poppler version).
+
+After a change to the converter, run it again on the same files and compare
+with that commit; every difference should be one the change intended.
+
 ## Known gaps
 
 What the converter does not yet do as the guide asks today; each was fixed by
