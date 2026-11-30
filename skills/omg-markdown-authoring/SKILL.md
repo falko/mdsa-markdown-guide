@@ -74,7 +74,9 @@ before inventing a way.
    "Clause 9", "rule 2.i"), tables within the page width, code not overflowing.
 6. In CI, the same build runs for every push and pull request.
 7. Commit: once a specification is under revision, every commit that changes
-   it starts its message with the Jira key of the issue it resolves
+   its content (`CHANGEBAR_CONTENT` in its Makefile) starts its message with
+   the Jira key of the issue it resolves, and a commit that changes only other
+   files (CI, tools, documentation) has none
    (`DMN18-23: Fix the result type of floor`; several: `DMN18-23, DMN18-24: ...`),
    one issue per commit or pull request; only a key at the very start counts.
    The change bar version attributes each change to the issue of its commit:

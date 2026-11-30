@@ -137,7 +137,8 @@ check: build
 # its commit message; strict=1 fails if a commit has none or does not build
 changebar: build
 	@echo Building change bar PDF from ${from} to $(or ${to},the working tree)
-	@docker run --rm ${_runargs} ${_image} changebar from=${from} to=${to} strict=${strict}
+	@docker run --rm ${_runargs} -e CHANGEBAR_CONTENT -e CHANGEBAR_PROJECT -e CHANGEBAR_TITLE \
+		${_image} changebar from=${from} to=${to} strict=${strict}
 
 debug: build
 	@echo Debugging PDF run

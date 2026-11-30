@@ -99,6 +99,7 @@ jobs:
         if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/ballot-') || inputs.from != ''
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CHANGEBAR_TITLE: ${{ github.event.pull_request.title }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}

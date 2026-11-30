@@ -90,10 +90,15 @@ DMN18-23: Fix the result type of floor
 DMN18-23, DMN18-24: Rename the built-in function
 ```
 
-A key elsewhere in the message ("see also DMN18-13") does not count. One
-commit resolves one issue, or a few issues together; a commit without a key
-is reported, and listed in the table under its short hash. `strict=1` makes
-both an error, and also a commit that does not build.
+A key elsewhere in the message ("see also DMN18-13") does not count. Which
+files are the specification's content is listed in the Makefile
+(`CHANGEBAR_CONTENT`, patterns such as `*.md !README.md Images/*`): a commit
+that changes content has the key of its issue, a commit that changes only
+other files (CI, tools, documentation) has none, and no commit does both.
+`CHANGEBAR_PROJECT` limits the keys to the Jira project (`DMN18`). A commit
+without a key appears in the table of changes, under its short hash, only if
+it changed the document. `strict=1` makes every break of these rules an
+error, and also a commit that does not build.
 
 The changes are found in the LaTeX: the LaTeX of the first and the last
 revision is compared with latexdiff, so the version shows what changed in
@@ -103,21 +108,22 @@ pipeline and compared with that of the commit before. Changes of the pipeline
 itself therefore never show as changes of the specification. The same works
 for specifications written in LaTeX.
 
-A specification that uses this works with Git like this:
+The Git process around it is the one proposed in the ABPSC (Pete Rivett's
+"GitHub Process proposals"): a branch and pull request per issue, merged into
+`develop` as one squashed commit when its ballot passed, and `main` for the
+approved versions only. The pipeline's CI workflow supports it:
 
-1. Each issue is resolved in its own pull request, whose commits start with
-   the issue key. The CI workflow builds the change bar version of the pull
-   request (from where it branched off to its head) for the reviewers, and
-   fails if a commit has no key or does not build (`CHANGEBAR_STRICT` in the
-   workflow; this guide's own commits have no keys, so here it only reports).
-   Pull requests are squashed to one commit per issue when merged.
-2. A ballot is a branch with the resolutions of the ballot; when it is ready,
-   it is tagged (`ballot-05`). The workflow then publishes the release
-   `ballot-05` with the specification and its change bar version since the
-   previous tag. After the vote, `main` is fast-forwarded to the ballot.
-3. Releases are tagged (`dmn-1.7-beta1`). The convenience document of the
-   report is the change bar version from the previous release to the final
-   one: run the workflow by hand with `from` and `to`, or `make changebar`.
+- for a pull request, it builds the change bar version from where the pull
+  request branched off, for the reviewers, and checks the rules above
+  (`CHANGEBAR_STRICT`; this guide's own commits have no keys, so here it only
+  reports), including the pull request's title, which becomes the message of
+  the squashed commit;
+- for a tag `ballot-NN`, it publishes the release `ballot-NN` with the
+  specification and its change bar version since the previous tag (ballot or
+  release); the version of the ballot is set in `_Specification_Setup.tex`;
+- run by hand with `from` and `to`, it builds any other change bar version,
+  such as the convenience document of a report (from the previous release
+  tag, e.g. `dmn-1.7-beta1`, to the final one).
 
 ## Further documentation
 
