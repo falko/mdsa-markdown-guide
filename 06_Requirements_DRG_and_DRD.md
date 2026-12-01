@@ -280,9 +280,9 @@ Two examples, a Decision and an Input Data, are shown in [Decision and Input Dat
 
 ![DMNElement Class Diagram](Images/dmnelement-class-diagram.svg)
 
-DMNElement is the abstract superclass for the decision model elements. It provides the optional attributes id, description and label, which are Strings which other elements will inherit. The id of a DMNElement is further restricted to the syntax of an XML ID (<https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/datatypes.html#ID>), and SHALL be unique within the decision model.
+`DMNElement` is the abstract superclass for the decision model elements. It provides the optional attributes `id`, `description` and `label`, which are Strings which other elements will inherit. The `id` of a `DMNElement` is further restricted to the syntax of an XML ID (<https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/datatypes.html#ID>), and SHALL be unique within the decision model.
 
-DMNElement has abstract specializations NamedElement and Expression NamedElement adds the required attribute name, and includes the abstract specializations BusinessContextElement and DRGElement, as well as concrete specializations Definitions, ItemDefinition, InformationItem, ElementCollection and DecisionService.
+`DMNElement` has abstract specializations `NamedElement` and Expression `NamedElement` adds the required attribute name, and includes the abstract specializations `BusinessContextElement` and `DRGElement`, as well as concrete specializations `Definitions`, `ItemDefinition`, `InformationItem`, `ElementCollection` and `DecisionService`.
 
 [DMNElement attributes and model associations](#table-dmnelement-attributes-and-model-associations) presents the attributes and model associations of the DMNElement element.
 
@@ -315,7 +315,7 @@ Description
 </td><td>An alternative short description of this element. It should primarily be used on elements that do not have a name attribute, e.g., an Input Expression. Similar to the description attribute, it has no notation defined and is neither related to the DMNLabel element that is used in Diagram Interchange nor to the outputLabel attribute of a Decision Table.</td></tr>
 <tr><td>
 
-**extensionElements:** ExtensionElement \[0..1\]
+**extensionElements:** `ExtensionElement` \[0..1\]
 
 </td><td>
 
@@ -324,7 +324,7 @@ This attribute is used as a container to attach additional elements to any DMN E
 </td></tr>
 <tr><td>
 
-**extensionAttributes:** ExtensionAttribute \[0..\*\]
+**extensionAttributes:** `ExtensionAttribute` \[0..\*\]
 
 </td><td>
 
@@ -345,29 +345,29 @@ This attribute is used to attach named extended attributes and model association
 
 ![Definitions Class Diagram](Images/definitions-class-diagram.svg)
 
-The Definitions class is the outermost containing object for all elements of a **DMN** decision model. It defines the scope of visibility and the namespace for all contained elements. Elements that are contained in an instance of Definitions have their own defined life-cycle and are not deleted with the deletion of other elements. The interchange of **DMN** files will always be through one or more Definitions.
+The `Definitions` class is the outermost containing object for all elements of a **DMN** decision model. It defines the scope of visibility and the namespace for all contained elements. Elements that are contained in an instance of `Definitions` have their own defined life-cycle and are not deleted with the deletion of other elements. The interchange of **DMN** files will always be through one or more `Definitions`.
 
-Definitions is a kind of NamedElement, from which an instance of Definitions inherits the name and optional id, description, and label attributes, which are Strings.
+`Definitions` is a kind of `NamedElement`, from which an instance of `Definitions` inherits the `name` and optional `id`, `description`, and `label` attributes, which are Strings.
 
-An instance of Definitions has a namespace, which is a String. The namespace identifies the default target namespace for the elements in the Definitions and follows the convention established by XML Schema.
+An instance of `Definitions` has a `namespace`, which is a String. The `namespace` identifies the default target namespace for the elements in the `Definitions` and follows the convention established by XML Schema.
 
-An instance of Definitions may specify an expressionLanguage, which is a URI that identifies the default expression language used in elements within the scope of this Definitions. This value may be overridden on each individual LiteralExpression. The language SHALL be specified in a URI format. The default expression language is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)), indicated by the URI: "https://www.omg.org/spec/DMN/FEEL/". If FEEL is used in other languages, e.g. as an expression language in a **BPMN** process model, a version number MUST be added to the URL, i.e. "https://www.omg.org/spec/DMN/FEEL/1.7". The simple expression language S-FEEL ([Simple Expression Language (S-FEEL)](09_Simple_Expression_Language_S-FEEL.md#simple-expression-language-s-feel)), being a subset of FEEL, is indicated by the same URI. **DMN** provides a URI for expression languages that are not meant to be interpreted automatically (e.g., pseudo-code that may resemble FEEL but is not): "http://www.omg.org/spec/DMN/uninterpreted/20140801".
+An instance of `Definitions` may specify an `expressionLanguage`, which is a URI that identifies the default expression language used in elements within the scope of this `Definitions`. This value may be overridden on each individual `LiteralExpression`. The language SHALL be specified in a URI format. The default expression language is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)), indicated by the URI: "https://www.omg.org/spec/DMN/FEEL/". If FEEL is used in other languages, e.g. as an expression language in a **BPMN** process model, a version number MUST be added to the URL, i.e. "https://www.omg.org/spec/DMN/FEEL/1.7". The simple expression language S-FEEL ([Simple Expression Language (S-FEEL)](09_Simple_Expression_Language_S-FEEL.md#simple-expression-language-s-feel)), being a subset of FEEL, is indicated by the same URI. **DMN** provides a URI for expression languages that are not meant to be interpreted automatically (e.g., pseudo-code that may resemble FEEL but is not): "http://www.omg.org/spec/DMN/uninterpreted/20140801".
 
-An instance of Definitions may specify a typeLanguage, which is a URI that identifies the default type language used in elements within the scope of this Definitions. For example, a typeLanguage value of
+An instance of `Definitions` may specify a `typeLanguage`, which is a URI that identifies the default type language used in elements within the scope of this `Definitions`. For example, a `typeLanguage` value of
 
-“http://www.w3.org/2001/XMLSchema” indicates that the data structures defined within that Definitions are, by default, in the form of XML Schema types. If unspecified, the default typeLanguage is FEEL. This value may be overridden on each individual ItemDefinition.
+“http://www.w3.org/2001/XMLSchema” indicates that the data structures defined within that `Definitions` are, by default, in the form of XML Schema types. If unspecified, the default `typeLanguage` is FEEL. This value may be overridden on each individual `ItemDefinition`.
 
-The typeLanguage SHALL be specified in a URI format (the URI for FEEL is “https://www.omg.org/spec/DMN/20230324/FEEL/”; the URI
+The `typeLanguage` SHALL be specified in a URI format (the URI for FEEL is “https://www.omg.org/spec/DMN/20230324/FEEL/”; the URI
 
 "http://www.omg.org/spec/DMN/uninterpreted/20140801" can be used to indicate that a type definition is not meant to be interpreted)).
 
-An instance of Definitions may specify an exporter and exporterVersion, which are Strings naming the tool and version used to create the XML serialization. In standards such as **BPMN**, this has been found to aid in model interchange between tools.
+An instance of `Definitions` may specify an `exporter` and `exporterVersion`, which are Strings naming the tool and version used to create the XML serialization. In standards such as **BPMN**, this has been found to aid in model interchange between tools.
 
-An instance of Definitions is composed of zero or more drgElements, which are instances of DRGElement, zero or more elementCollections, which are instances of ElementCollection, zero or more itemDefinitions, which are instances of ItemDefinition and of zero or more businessContextElements, which are instances of BusinessContextElement.
+An instance of `Definitions` is composed of zero or more drgElements, which are instances of DRGElement, zero or more elementCollections, which are instances of ElementCollection, zero or more itemDefinitions, which are instances of ItemDefinition and of zero or more businessContextElements, which are instances of BusinessContextElement.
 
-It may contain any number of associated import, which are instances of Import. Imports are used to import elements defined outside of this Definitions, e.g., in other Definitions elements, and to make them available for use by elements in this Definitions.
+It may contain any number of associated `import`, which are instances of `Import`. Imports are used to import elements defined outside of this `Definitions`, e.g., in other `Definitions` elements, and to make them available for use by elements in this `Definitions`.
 
-Definitions inherits all the attributes and model associations from NamedElement. [Definitions attributes and model associations](#table-definitions-attributes-and-model-associations) presents the additional attributes and model associations of the Definitions element.
+`Definitions` inherits all the attributes and model associations from `NamedElement`. [`Definitions` attributes and model associations](#table-definitions-attributes-and-model-associations) presents the additional attributes and model associations of the `Definitions` element.
 
 ###### Table: Definitions attributes and model associations
 
@@ -392,7 +392,7 @@ Description
 
 </td><td>
 
-This attribute identifies the concrete DMN version used in this Definitions (see clause [Document Structure](13_Exchange_Formats.md#document-structure) for its use in the XML serialization).
+This attribute identifies the concrete DMN version used in this `Definitions` (see clause [Document Structure](13_Exchange_Formats.md#document-structure) for its use in the XML serialization).
 
 </td></tr>
 <tr><td>
@@ -401,7 +401,7 @@ This attribute identifies the concrete DMN version used in this Definitions (see
 
 </td><td>
 
-This attribute identifies the expression language used in LiteralExpressions within the scope of this Definitions. The Default is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)). This value MAY be overridden on each individual LiteralExpression. The language SHALL be specified in a URI format.
+This attribute identifies the expression language used in `LiteralExpressions` within the scope of this Definitions. The Default is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)). This value MAY be overridden on each individual `LiteralExpression`. The language SHALL be specified in a URI format.
 
 </td></tr>
 <tr><td>
@@ -410,7 +410,7 @@ This attribute identifies the expression language used in LiteralExpressions wit
 
 </td><td>
 
-This attribute identifies the type language used in LiteralExpressions within the scope of this Definitions. The Default is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)). This value MAY be overridden on each individual ItemDefinition.
+This attribute identifies the type language used in `LiteralExpressions` within the scope of this Definitions. The Default is FEEL ([Expression Language (FEEL)](10_Expression_Language_FEEL.md#expression-language-feel)). This value MAY be overridden on each individual ItemDefinition.
 
 The language SHALL be specified in a URI format.
 
@@ -427,12 +427,12 @@ The language SHALL be specified in a URI format.
 </td><td>This attribute names the version of the tool used to export the XML serialization.</td></tr>
 <tr><td>
 
-**itemDefinition**: ItemDefinition \[\*\]
+**itemDefinition**: `ItemDefinition` \[\*\]
 
 </td><td>This attribute lists the instances of ItemDefinition that are contained in this Definitions.</td></tr>
 <tr><td>
 
-**drgElement**: DRGElement \[\*\]
+**drgElement**: `DRGElement` \[\*\]
 
 </td><td>This attribute lists the instances of DRGElement that are contained in this Definitions.</td></tr>
 <tr><td>
@@ -446,39 +446,39 @@ This attribute lists the instances of BusinessContextElement that are contained 
 </td></tr>
 <tr><td>
 
-**elementCollection:** ElementCollection \[\*\]
+**elementCollection:** `ElementCollection` \[\*\]
 
 </td><td>This attribute lists the instances of ElementCollection that are contained in this Definitions.</td></tr>
 <tr><td>
 
-**import**: Import \[\*\]
+**import**: `Import` \[\*\]
 
 </td><td>This attribute is used to import externally defined elements and make them available for use by elements in this Definitions.</td></tr>
 <tr><td>
 
-**artifact:** Artifact \[0..\*\]
+**artifact:** `Artifact` \[0..\*\]
 
 </td><td>Artifacts include text annotations, groups, and associations among DMN elements.</td></tr>
 <tr><td>
 
-**dmnDI**: DMNDI \[0..1\]
+**dmnDI**: `DMNDI` \[0..1\]
 
 </td><td>
 
-This attribute contains the Diagram Interchange information contained within this Definitions (see [Exchange Formats](13_Exchange_Formats.md#exchange-formats) for more information on the DMN Diagram Interchange).
+This attribute contains the Diagram Interchange information contained within this `Definitions` (see [Exchange Formats](13_Exchange_Formats.md#exchange-formats) for more information on the DMN Diagram Interchange).
 
 </td></tr>
 </table>
 
 ### Import metamodel
 
-The Import class is used when referencing external elements, either **DMN** DRGElement or ItemDefinition instances contained in other Definitions elements, or non-**DMN** elements, such as an XML Schema or a PMML file. Imports SHALL be explicitly defined.
+The `Import` class is used when referencing external elements, either **DMN** `DRGElement` or `ItemDefinition` instances contained in other `Definitions` elements, or non-**DMN** elements, such as an XML Schema or a PMML file. `Imports` SHALL be explicitly defined.
 
-An instance of Import has an importType, which is a String that specifies the type of import associated with the element. For example, a value of “http://www.w3.org/2001/XMLSchema” indicates that the imported element is an XML schema. The **DMN** namespace indicates that the imported element is a **DMN** Definitions element.
+An instance of `Import` has an `importType`, which is a String that specifies the type of import associated with the element. For example, a value of “http://www.w3.org/2001/XMLSchema” indicates that the imported element is an XML schema. The **DMN** namespace indicates that the imported element is a **DMN** `Definitions` element.
 
-The location of the imported element may be specified by associating an optional locationURI with an instance of Import. The locationURI is a URI.
+The location of the imported element may be specified by associating an optional `locationURI` with an instance of `Import`. The `locationURI` is a URI.
 
-An instance of Import has a namespace, which is a URI that identifies the namespace of the imported element, and also a name, inherited from NamedElement, which is a string that serves as a prefix in namespace-qualified names, such as typeRefs specifying imported ItemDefinitions and expressions referencing imported InformationItems. The namespace value should be globally unique, but the import name, which is typically a short business-friendly name, must be distinct from the names of other imports, decisions, input data, business knowledge models, decision services, and item definitions within the importing model only. Multiple imports with empty import names are allowed in the default namespace and their precedence is resolved according to their definition order.
+An instance of `Import` has a `namespace`, which is a URI that identifies the namespace of the imported element, and also a `name`, inherited from `NamedElement`, which is a string that serves as a prefix in namespace-qualified names, such as typeRefs specifying imported ItemDefinitions and expressions referencing imported InformationItems. The `namespace` value should be globally unique, but the import `name`, which is typically a short business-friendly name, must be distinct from the names of other imports, decisions, input data, business knowledge models, decision services, and item definitions within the importing model only. Multiple imports with empty import names are allowed in the default namespace and their precedence is resolved according to their definition order.
 
 When the import name attribute is an empty string, the elements are imported in the default namespace of the model. When a name collision occurs between an element in the default namespace and an imported element, the imported element does not replace the one already in the default namespace while the elements without name collision are imported.
 
@@ -500,11 +500,11 @@ The ElementCollection class is used to define named groups of DRGElement instanc
 
 - To identify the elements to be depicted on a DRD.
 
-ElementCollection is a kind of NamedElement, from which an instance of ElementCollection inherits the name and optional id, description, and label attributes, which are Strings. The id of an ElementCollection element SHALL be unique within the containing instance of Definitions.
+`ElementCollection` is a kind of `NamedElement`, from which an instance of `ElementCollection` inherits the `name` and optional `id`, `description`, and `label` attributes, which are Strings. The `id` of an `ElementCollection` element SHALL be unique within the containing instance of `Definitions`.
 
-An ElementCollection element has any number of associated drgElements, which are the instances of DRGElement that this ElementCollection defines together as a group. Notice that an ElementCollection element must reference the instances of DRGElement that it collects, not contain them: instances of DRGElement can only be contained in Definitions elements.
+An `ElementCollection` element has any number of associated drgElements, which are the instances of `DRGElement` that this `ElementCollection` defines together as a group. Notice that an `ElementCollection` element must reference the instances of `DRGElement` that it collects, not contain them: instances of `DRGElement` can only be contained in `Definitions` elements.
 
-ElementCollection inherits all the attributes and model associations from NamedElement. [ElementCollection attributes and model associations](#table-elementcollection-attributes-and-model-associations) presents the additional attributes and model associations of the ElementCollection element.
+`ElementCollection` inherits all the attributes and model associations from `NamedElement`. [`ElementCollection` attributes and model associations](#table-elementcollection-attributes-and-model-associations) presents the additional attributes and model associations of the `ElementCollection` element.
 
 ###### Table: ElementCollection attributes and model associations
 
@@ -520,7 +520,7 @@ Description
 </th></tr>
 <tr><td>
 
-**drgElement**: DRGElement \[\*\]
+**drgElement**: `DRGElement` \[\*\]
 
 </td><td>
 
@@ -531,25 +531,25 @@ This attribute lists the instances of DRGElement that this ElementCollection gro
 
 ### DRG Element metamodel
 
-DRGElement is the abstract superclass for all **DMN** elements that are contained within Definitions and that have a graphical representation in a DRD. All the elements of a **DMN** decision model that are not contained directly in a Definitions element (specifically: all three kinds of requirement, bindings, clause and decision rules, import, and objective) SHALL be contained in an instance of DRGElement, or in a model element that is contained in an instance of DRGElement, recursively.
+`DRGElement` is the abstract superclass for all **DMN** elements that are contained within `Definitions` and that have a graphical representation in a DRD. All the elements of a **DMN** decision model that are not contained directly in a `Definitions` element (specifically: all three kinds of requirement, bindings, clause and decision rules, import, and objective) SHALL be contained in an instance of `DRGElement`, or in a model element that is contained in an instance of `DRGElement`, recursively.
 
-The specializations of DRGElement are Decision, InputData, Invocable, and KnowledgeSource. Invocable is further specialized into BusinessKnowledgeModel and DecisionService.
+The specializations of `DRGElement` are `Decision`, `InputData`, `Invocable`, and KnowledgeSource. Invocable is further specialized into BusinessKnowledgeModel and DecisionService.
 
 DRGElement is a specialization of NamedElement, from which it inherits the name and optional id, description, and label attributes. The id of a DRGElement element SHALL be unique within the containing instance of Definitions.
 
 A **Decision Requirements Diagram** (**DRD**) is the diagrammatic representation of one or more instances of DRGElement and their information, knowledge, and authority requirement relations. The instances of DRGElement are represented as the vertices in the diagram; the edges represent instances of InformationRequirement, KnowledgeRequirement or AuthorityRequirement (see clauses [Information Requirement metamodel](#information-requirement-metamodel), [Knowledge Requirement metamodel](#knowledge-requirement-metamodel), and [Authority Requirement metamodel](#authority-requirement-metamodel)). The connection rules are specified in [Connection rules](#connection-rules)).
 
-DRGElement inherits all the attributes and model associations of NamedElement. It does not define additional attributes and model associations of the DRGElement element.
+DRGElement inherits all the attributes and model associations of NamedElement. It does not define additional attributes and model associations of the `DRGElement` element.
 
 ### Artifact metamodel
 
-Artifacts are used to provide additional information about a Decision Model. DMN provides two standard Artifacts: Association and Text Annotation. Associations can be used to link Artifacts to any DMNElement.
+Artifacts are used to provide additional information about a Decision Model. DMN provides two standard Artifacts: `Association` and `Text Annotation`. Associations can be used to link Artifacts to any `DMNElement`.
 
 #### Association
 
-An Association is used to link information and Artifacts with DMN graphical elements. Text Annotations and other Artifacts can be associated with the graphical elements. An arrowhead on the Association indicates a direction of flow (e.g., data), when appropriate.
+An `Association` is used to link information and Artifacts with DMN graphical elements. Text Annotations and other Artifacts can be associated with the graphical elements. An arrowhead on the `Association` indicates a direction of flow (e.g., data), when appropriate.
 
-The Association element inherits the attributes and model associations of DMNElement (see [DMNElement attributes and model associations](#table-dmnelement-attributes-and-model-associations)). [Association attributes and model associations](#table-association-attributes-and-model-associations) presents the additional attributes and model associations for an Association.
+The `Association` element inherits the attributes and model associations of `DMNElement` (see [`DMNElement` attributes and model associations](#table-dmnelement-attributes-and-model-associations)). [`Association` attributes and model associations](#table-association-attributes-and-model-associations) presents the additional attributes and model associations for an `Association`.
 
 ###### Table: Association attributes and model associations
 
@@ -572,12 +572,12 @@ Description
 </td><td>associationDirection is an attribute that defines whether or not the Association shows any directionality with an arrowhead. The default is None (no arrowhead). A value of One means that the arrowhead SHALL be at the Target Object. A value of Both means that there SHALL be an arrowhead at both ends of the Association line.</td></tr>
 <tr><td>
 
-**sourceRef:** DMNElement \[1\]
+**sourceRef:** `DMNElement` \[1\]
 
 </td><td>The DMNElement that the Association is connecting from.</td></tr>
 <tr><td>
 
-**targetRef:** DMNElement \[1\]
+**targetRef:** `DMNElement` \[1\]
 
 </td><td>The DMNElement that the Association is connecting to.</td></tr>
 </table>
@@ -588,7 +588,7 @@ The **Group** object is an Artifact that provides a visual mechanism to group el
 
 As an Artifact, a **Group** is not a DRGElement, and, therefore, cannot be connected to/from an Information Requirement, Knowledge Requirement, or Authority Requirement. It can only be connected to/from an Association.
 
-The Group element inherits the attributes and model associations of Artifact. [Group model associations](#table-group-model-associations) presents the additional attributes and model associations for a Group.
+The `Group` element inherits the attributes and model associations of `Artifact`. [`Group` model associations](#table-group-model-associations) presents the additional attributes and model associations for a `Group`.
 
 ###### Table: Group model associations
 
@@ -600,7 +600,7 @@ The Group element inherits the attributes and model associations of Artifact. [G
 
 Text Annotations are a mechanism for a modeler to provide additional text information for the reader of a DMN Diagram.
 
-The TextAnnotation element inherits the attributes and model associations of DMNElement (see [DMNElement attributes and model associations](#table-dmnelement-attributes-and-model-associations)). [TextAnnotation attributes](#table-textannotation-attributes) presents the additional attributes for a TextAnnotation.
+The `TextAnnotation` element inherits the attributes and model associations of `DMNElement` (see [`DMNElement` attributes and model associations](#table-dmnelement-attributes-and-model-associations)). [`TextAnnotation` attributes](#table-textannotation-attributes) presents the additional attributes for a `TextAnnotation`.
 
 ###### Table: TextAnnotation attributes
 
@@ -613,29 +613,29 @@ The TextAnnotation element inherits the attributes and model associations of DMN
 
 ![Decision Class Diagram](Images/decision-class-diagram.svg)
 
-The class Decision is used to model a decision.
+The class `Decision` is used to model a decision.
 
-Decision is a concrete specialization of DRGElement and it inherits the name and optional id, description and label attributes from NamedElement The name of a Decision must be different from the name of any other invocable, input data, decision, or import in the decision model.
+`Decision` is a concrete specialization of `DRGElement` and it inherits the `name` and optional `id`, `description` and `label` attributes from `NamedElement` The `name` of a `Decision` must be different from the name of any other invocable, input data, decision, or import in the decision model.
 
-In addition, it may have a question and allowedAnswers, which are all strings. The optional description attribute is meant to contain a brief description of the decision-making embodied in the Decision. The optional question attribute is meant to contain a natural language question that characterizes the Decision such that the output of the Decision is an answer to the question. The optional allowedAnswers attribute is meant to contain a natural language description of the answers allowed for the question such as Yes/No, a list of allowed values, a range of numeric values etc.
+In addition, it may have a `question` and `allowedAnswers`, which are all strings. The optional `description` attribute is meant to contain a brief description of the decision-making embodied in the `Decision`. The optional `question` attribute is meant to contain a natural language question that characterizes the `Decision` such that the output of the `Decision` is an answer to the question. The optional `allowedAnswers` attribute is meant to contain a natural language description of the answers allowed for the question such as Yes/No, a list of allowed values, a range of numeric values etc.
 
-In a DRD, an instance of Decision is represented by a **decision** diagram element.
+In a DRD, an instance of `Decision` is represented by a **decision** diagram element.
 
-A Decision element is composed of an optional decisionLogic, which is an instance of Expression, and of zero or more informationRequirement, knowledgeRequirement and authorityRequirement elements, which are instances of InformationRequirement, KnowledgeRequirement and AuthorityRequirement, respectively.
+A `Decision` element is composed of an optional `decisionLogic`, which is an instance of `Expression`, and of zero or more `informationRequirement`, `knowledgeRequirement` and `authorityRequirement` elements, which are instances of `InformationRequirement`, `KnowledgeRequirement` and `AuthorityRequirement`, respectively.
 
-In addition, a Decision defines an InformationItem representing its output. This InformationItem may include an optional typeRef, which references an ItemDefinition or other type definition specifying the datatype of the possible outcomes of the Decision.
+In addition, a `Decision` defines an `InformationItem` representing its output. This `InformationItem` may include an optional `typeRef`, which references an `ItemDefinition` or other type definition specifying the datatype of the possible outcomes of the `Decision`.
 
-The **requirement subgraph** of a Decision element is the directed graph composed of the Decision element itself, its informationRequirements, its knowledgeRequirements, and the union of the requirement subgraphs of each requiredDecision or requiredKnowledge element: that is, the requirement subgraph of a Decision element is the closure of the informationRequirement, requiredInput, requiredDecision, knowledgeRequirement and requiredKnowledge associations starting from that Decision element.
+The **requirement subgraph** of a `Decision` element is the directed graph composed of the `Decision` element itself, its `informationRequirements`, its `knowledgeRequirements`, and the union of the requirement subgraphs of each `requiredDecision` or `requiredKnowledge` element: that is, the requirement subgraph of a `Decision` element is the closure of the `informationRequirement`, `requiredInput`, `requiredDecision`, `knowledgeRequirement` and `requiredKnowledge` associations starting from that `Decision` element.
 
-An instance of Decision – that is, the model of a decision – is said to be **well-formed** if and only if all of its informationRequirement and knowledgeRequirement elements are well-formed, That condition entails, in particular, that the requirement subgraph of a Decision element SHALL be acyclic, that is, that a Decision element SHALL not require itself, directly or indirectly.
+An instance of `Decision` – that is, the model of a decision – is said to be **well-formed** if and only if all of its `informationRequirement` and `knowledgeRequirement` elements are well-formed, That condition entails, in particular, that the requirement subgraph of a `Decision` element SHALL be acyclic, that is, that a `Decision` element SHALL not require itself, directly or indirectly.
 
 Besides its logical components, information requirements, decision logic etc, the model of a decision may also document a business context for the decision (see clause [Business Context Element metamodel](#business-context-element-metamodel) and [BusinessContextElement class diagram](Images/businesscontextelement-class-diagram.svg)).
 
-The business context for an instance of Decision is defined by its association with any number of supportedObjectives, which are instances of Objective as defined in OMG BMM, any number of impactedPerformance Indicators, which are instances of Performance Indicator, any number of decisionMaker and any number of decisionOwner, which are instances of OrganisationalUnit.
+The business context for an instance of `Decision` is defined by its association with any number of `supportedObjectives`, which are instances of `Objective` as defined in OMG BMM, any number of `impactedPerformance Indicators`, which are instances of `Performance Indicator`, any number of `decisionMaker` and any number of `decisionOwner`, which are instances of `OrganisationalUnit`.
 
-In addition, an instance of Decision may reference any number of usingProcess, which are instances of Process as defined in OMG **BPMN 2.0**, and any number of usingTask, which are instances of Task as defined in OMG **BPMN 2.0**, and which are the Processes and Tasks that use the Decision element.
+In addition, an instance of `Decision` may reference any number of `usingProcess`, which are instances of `Process` as defined in OMG **BPMN 2.0**, and any number of `usingTask`, which are instances of `Task` as defined in OMG **BPMN 2.0**, and which are the Processes and Tasks that use the `Decision` element.
 
-Decision inherits all the attributes and model associations from DRGElement. [Decision attributes and model associations](#table-decision-attributes-and-model-associations) presents the additional attributes and model associations of the Decision class.
+`Decision` inherits all the attributes and model associations from `DRGElement`. [`Decision` attributes and model associations](#table-decision-attributes-and-model-associations) presents the additional attributes and model associations of the `Decision` class.
 
 ###### Table: Decision attributes and model associations
 
@@ -661,17 +661,17 @@ Description
 </td><td>A natural language description of the answers allowed for the question such as Yes/No, a list of allowed values, a range of numeric values etc.</td></tr>
 <tr><td>
 
-**variable**: InformationItem
+**variable**: `InformationItem`
 
 </td><td>The instance of InformationItem that stores the result of this Decision.</td></tr>
 <tr><td>
 
-**decisionLogic**: Expression \[0..1\]
+**decisionLogic**: `Expression` \[0..1\]
 
 </td><td>The instance of Expression that represents the decision logic for this Decision.</td></tr>
 <tr><td>
 
-**informationRequirement**: InformationRequirement \[\*\]
+**informationRequirement**: `InformationRequirement` \[\*\]
 
 </td><td>
 
@@ -680,16 +680,16 @@ This attribute lists the instances of InformationRequirement that compose this D
 </td></tr>
 <tr><td>
 
-**knowledgeRequirement**: KnowledgeRequirement \[\*\]
+**knowledgeRequirement**: `KnowledgeRequirement` \[\*\]
 
 </td><td>
 
-This attribute lists the instances of KnowledgeRequirement that compose this Decision.
+This attribute lists the instances of `KnowledgeRequirement` that compose this Decision.
 
 </td></tr>
 <tr><td>
 
-**authorityRequirement**: AuthorityRequirement \[\*\]
+**authorityRequirement**: `AuthorityRequirement` \[\*\]
 
 </td><td>
 
@@ -698,7 +698,7 @@ This attribute lists the instances of AuthorityRequirement that compose this Dec
 </td></tr>
 <tr><td>
 
-**supportedObjective**: BMM::Objective \[\*\]
+**supportedObjective**: `BMM::Objective` \[\*\]
 
 </td><td>This attribute lists the instances of BMM::Objective that are supported by this Decision.</td></tr>
 <tr><td>
@@ -712,12 +712,12 @@ This attribute lists the instances of PerformanceIndicator that are impacted by 
 </td></tr>
 <tr><td>
 
-**decisionMaker**: OrganisationalUnit \[\*\]
+**decisionMaker**: `OrganisationalUnit` \[\*\]
 
 </td><td>The instances of OrganisationalUnit that make this Decision.</td></tr>
 <tr><td>
 
-**decisionOwner**: OrganisationalUnit \[\*\]
+**decisionOwner**: `OrganisationalUnit` \[\*\]
 
 </td><td>The instances of OrganisationalUnit that own this Decision.</td></tr>
 <tr><td>
@@ -726,7 +726,7 @@ This attribute lists the instances of PerformanceIndicator that are impacted by 
 
 </td><td>
 
-This attribute lists the instances of **BPMN**::process that require this Decision to be made.
+This attribute lists the instances of **BPMN**::process that require this `Decision` to be made.
 
 </td></tr>
 <tr><td>
@@ -735,26 +735,26 @@ This attribute lists the instances of **BPMN**::process that require this Decisi
 
 </td><td>
 
-This attribute lists the instances of **BPMN**::task that make this Decision.
+This attribute lists the instances of **BPMN**::task that make this `Decision`.
 
 </td></tr>
 </table>
 
 ### Business Context Element metamodel
 
-![BusinessContextElement class diagram](Images/businesscontextelement-class-diagram.svg)
+![`BusinessContextElement` class diagram](Images/businesscontextelement-class-diagram.svg)
 
-The abstract class BusinessContextElement, and its concrete specializations PerformanceIndicator and OrganizationUnit are placeholders, anticipating a definition to be adopted from other OMG meta-models, such as OMG OSM when it is further developed.
+The abstract class `BusinessContextElement`, and its concrete specializations `PerformanceIndicator` and `OrganizationUnit` are placeholders, anticipating a definition to be adopted from other OMG meta-models, such as OMG OSM when it is further developed.
 
-BusinessContextElement is a specialization of NamedElement, from which it inherits the name and optional id, description, and label attributes.
+`BusinessContextElement` is a specialization of `NamedElement`, from which it inherits the `name` and optional `id`, `description`, and `label` attributes.
 
-In addition, instances of BusinessContextElements may have a URI, which is a URI, and
+In addition, instances of `BusinessContextElements` may have a `URI`, which is a URI, and
 
-- an instance of PerformanceIndicator references any number of impactingDecision, which are the Decision elements that impact it;
+- an instance of `PerformanceIndicator` references any number of `impactingDecision`, which are the `Decision` elements that impact it;
 
-- an instance of OrganisationalUnit references any number of decisionMade and of decisionOwned, which are the Decision elements that model the decisions that the organization unit makes or owns.
+- an instance of `OrganisationalUnit` references any number of `decisionMade` and of `decisionOwned`, which are the `Decision` elements that model the decisions that the organization unit makes or owns.
 
-BusinessContextElement inherits all the attributes and model associations from NamedElement. [BusinessContextElement attributes and model associations](#table-businesscontextelement-attributes-and-model-associations) presents the additional attributes and model associations of the BusinessContextElement class.
+`BusinessContextElement` inherits all the attributes and model associations from `NamedElement`. [`BusinessContextElement` attributes and model associations](#table-businesscontextelement-attributes-and-model-associations) presents the additional attributes and model associations of the `BusinessContextElement` class.
 
 ###### Table: BusinessContextElement attributes and model associations
 
@@ -762,7 +762,7 @@ BusinessContextElement inherits all the attributes and model associations from N
 |--------------------------|-----------------------------------------|
 | **URI**: anyURI \[0..1\] | The URI of this BusinessContextElement. |
 
-PerformanceIndicator inherits all the attributes and model associations from BusinessContextElement. [PerformanceIndicator attributes and model associations](#table-performanceindicator-attributes-and-model-associations) presents the additional attributes and model associations of the PerformanceIndicator class.
+`PerformanceIndicator` inherits all the attributes and model associations from BusinessContextElement. [`PerformanceIndicator` attributes and model associations](#table-performanceindicator-attributes-and-model-associations) presents the additional attributes and model associations of the `PerformanceIndicator` class.
 
 ###### Table: PerformanceIndicator attributes and model associations
 
@@ -770,7 +770,7 @@ PerformanceIndicator inherits all the attributes and model associations from Bus
 |-----------------------------------|-------------------------------------|
 | **impactingDecision:** Decision \[\*\] | This attribute lists the instances of Decision that impact this PerformanceIndicator. |
 
-OrganisationalUnit inherits all the attributes and model associations from BusinessContextElement. [OrganisationalUnit attributes and model associations](#table-organisationalunit-attributes-and-model-associations) presents the additional attributes and model associations of the OrganisationalUnit class.
+`OrganisationalUnit` inherits all the attributes and model associations from `BusinessContextElement`. [`OrganisationalUnit` attributes and model associations](#table-organisationalunit-attributes-and-model-associations) presents the additional attributes and model associations of the `OrganisationalUnit` class.
 
 ###### Table: OrganisationalUnit attributes and model associations
 
@@ -781,21 +781,21 @@ OrganisationalUnit inherits all the attributes and model associations from Busin
 
 ### Business Knowledge Model metamodel
 
-![BusinessKnowledgeModel class diagram](Images/businessknowledgemodel-class-diagram.svg)
+![`BusinessKnowledgeModel` class diagram](Images/businessknowledgemodel-class-diagram.svg)
 
 A business knowledge model has an abstract part, representing reusable, invocable decision logic, and a concrete part, which mandates that the decision logic must be a single FEEL boxed function definition. A decision service is also an invocable element and thus can be invoked as required knowledge from other decisions and business knowledge models.
 
-The class Invocable is used to model an invocable element and the class BusinessKnowledgeModel is used to model a business knowledge model.
+The class `Invocable` is used to model an invocable element and the class `BusinessKnowledgeModel` is used to model a business knowledge model.
 
-Invocable is a specialization of DRGElement and it inherits the name and optional id, description, and label attributes from NamedElement. The name of an Invocable must be different from the name of any other invocable, input data, decision, or import in the decision model. BusinessKnowledgeModel is a specialization of Invocable from which it additionally inherits the variable attribute.
+`Invocable` is a specialization of `DRGElement` and it inherits the `name` and optional `id`, `description`, and `label` attributes from `NamedElement`. The `name` of an `Invocable` must be different from the name of any other invocable, input data, decision, or import in the decision model. `BusinessKnowledgeModel` is a specialization of `Invocable` from which it additionally inherits the `variable` attribute.
 
-A BusinessKnowledgeModel element may have zero or more knowledgeRequirement, which are instance of KnowledgeRequirement, and zero or more authorityRequirement, which are instances of AuthorityRequirement. These model elements are described below.
+A `BusinessKnowledgeModel` element may have zero or more `knowledgeRequirement`, which are instance of `KnowledgeRequirement`, and zero or more `authorityRequirement`, which are instances of `AuthorityRequirement`. These model elements are described below.
 
-The **requirement subgraph** of a BusinessKnowledgeModel element is the directed graph composed of the BusinessKnowledgeModel element itself, its knowledgeRequirement elements, and the union of the requirement subgraphs of all the requiredKnowledge elements that are referenced by its knowledgeRequirements.
+The **requirement subgraph** of a `BusinessKnowledgeModel` element is the directed graph composed of the `BusinessKnowledgeModel` element itself, its knowledgeRequirement elements, and the union of the requirement subgraphs of all the requiredKnowledge elements that are referenced by its knowledgeRequirements.
 
-An instance of BusinessKnowledgeModel is said to be **well-formed** if and only if, either it does not have any knowledgeRequirement, or all of its knowledgeRequirement elements are well-formed. That condition entails, in particular, that the requirement subgraph of a BusinessKnowledgeModel element SHALL be acyclic, that is, that a BusinessKnowledgeModel element SHALL not require itself, directly or indirectly.
+An instance of `BusinessKnowledgeModel` is said to be **well-formed** if and only if, either it does not have any `knowledgeRequirement`, or all of its `knowledgeRequirement` elements are well-formed. That condition entails, in particular, that the requirement subgraph of a `BusinessKnowledgeModel` element SHALL be acyclic, that is, that a `BusinessKnowledgeModel` element SHALL not require itself, directly or indirectly.
 
-At the decision logic level, a BusinessKnowledgeModel element contains a FunctionDefinition, which is an instance of Expression containing zero or more parameters, which are instances of Information Item. The FunctionDefinition that is contained in a BusinessKnowledgeModel element is the reusable module of decision logic that is represented by this BusinessKnowledgeModel element. An Invocable element contains an InformationItem that holds an invocable reference to the abstract business knowledge, which allows a Decision to invoke it by name. The name of that InformationItem SHALL be the same as the name of the Invocable element. Invocable inherits all the attributes and model associations from DRGElement.
+At the decision logic level, a `BusinessKnowledgeModel` element contains a `FunctionDefinition`, which is an instance of `Expression` containing zero or more parameters, which are instances of `Information Item`. The `FunctionDefinition` that is contained in a `BusinessKnowledgeModel` element is the reusable module of decision logic that is represented by this `BusinessKnowledgeModel` element. An `Invocable` element contains an `InformationItem` that holds an invocable reference to the abstract business knowledge, which allows a `Decision` to invoke it by name. The name of that `InformationItem` SHALL be the same as the name of the `Invocable` element. `Invocable` inherits all the attributes and model associations from `DRGElement`.
 
 [Invocable attributes and model associations](#table-invocable-attributes-and-model-associations) presents the additional attributes and model associations of the Invocable class. [BusinessKnowledgeModel attributes and model associations](#table-businessknowledgemodel-attributes-and-model-associations) presents the additional attributes and model associations of the BusinessKnowledgeModel class.
 
@@ -819,50 +819,50 @@ Description
 </th></tr>
 <tr><td>
 
-**encapsulatedLogic:** FunctionDefinition \[0.. 1\]
+**encapsulatedLogic:** `FunctionDefinition` \[0.. 1\]
 
 </td><td>The function that encapsulates the logic encapsulated by this BusinessKnowledgeModel.</td></tr>
 <tr><td>
 
-**knowledgeRequirement**: KnowledgeRequirement \[\*\]
+**knowledgeRequirement**: `KnowledgeRequirement` \[\*\]
 
 </td><td>This attribute lists the instances of KnowledgeRequirement that compose this BusinessKnowledgeModel.</td></tr>
 <tr><td>
 
-**authorityRequirement**: AuthorityRequirement \[\*\]
+**authorityRequirement**: `AuthorityRequirement` \[\*\]
 
 </td><td>
 
-This attribute lists the instances of AuthorityRequirement that compose this BusinessKnowledgeModel.
+This attribute lists the instances of AuthorityRequirement that compose this `BusinessKnowledgeModel`.
 
 </td></tr>
 </table>
 
 ### Decision service metamodel
 
-![DecisionService class diagram](Images/decisionservice-class-diagram.svg)
+![`DecisionService` class diagram](Images/decisionservice-class-diagram.svg)
 
-The DecisionService class is used to define named decision services against the decision model contained in an instance of Definitions.
+The `DecisionService` class is used to define named decision services against the decision model contained in an instance of `Definitions`.
 
-DecisionService is a kind of Invocable element, from which an instance of DecisionService inherits the name and optional id, description, and label attributes, which are Strings, and a variable, which is an InformationItem. The id of a DecisionService element SHALL be unique within the containing instance of Definitions.
+`DecisionService` is a kind of `Invocable` element, from which an instance of `DecisionService` inherits the `name` and optional `id`, `description`, and `label` attributes, which are Strings, and a `variable`, which is an `InformationItem`. The `id` of a `DecisionService` element SHALL be unique within the containing instance of `Definitions`.
 
-The name of the variable and the name of the DecisionService SHALL be the same. This name may be used to invoke a DecisionService from the decision logic of another decision or business knowledge model.
+The `name` of the `variable` and the `name` of the `DecisionService` SHALL be the same. This name may be used to invoke a `DecisionService` from the decision logic of another decision or business knowledge model.
 
-A DecisionService element has one or more associated outputDecisions, which are the instances of Decision required to be output by this DecisionService, i.e., the Decisions whose results the Decision Service must return when called.
+A `DecisionService` element has one or more associated `outputDecisions`, which are the instances of `Decision` required to be output by this `DecisionService`, i.e., the Decisions whose results the Decision Service must return when called.
 
-A DecisionService element has zero or more encapsulatedDecisions, which are the instances of Decision required to be encapsulated by this DecisionService, i.e., the Decisions to be evaluated by the Decision Service when it is called.
+A `DecisionService` element has zero or more `encapsulatedDecisions`, which are the instances of `Decision` required to be encapsulated by this `DecisionService`, i.e., the Decisions to be evaluated by the Decision Service when it is called.
 
-A DecisionService element has zero or more inputDecisions, which are the instances of Decision required as input by this DecisionService, i.e., the Decisions whose results will be provided to the Decision Service when it is called.
+A `DecisionService` element has zero or more `inputDecisions`, which are the instances of `Decision` required as input by this `DecisionService`, i.e., the Decisions whose results will be provided to the Decision Service when it is called.
 
-A DecisionService element has zero or more inputData, which are the instances of InputData required as input by this DecisionService, i.e., the Input Data which will be provided to the Decision Service when it is called.
+A `DecisionService` element has zero or more `inputData`, which are the instances of `InputData` required as input by this `DecisionService`, i.e., the Input Data which will be provided to the Decision Service when it is called.
 
-The encapsulatedDecisions, inputDecisions and inputData attributes are optional. At least one of the encapsulatedDecisions and inputDecisions attributes SHALL be specified.
+The `encapsulatedDecisions`, `inputDecisions` and `inputData` attributes are optional. At least one of the `encapsulatedDecisions` and `inputDecisions` attributes SHALL be specified.
 
-The **requirement subgraph** of a DecisionService element is the directed graph composed of the DecisionService element itself and the union of the requirement subgraphs of all the Decision elements that are referenced by its encapsulatedDecisions and outputDecisions.
+The **requirement subgraph** of a `DecisionService` element is the directed graph composed of the `DecisionService` element itself and the union of the requirement subgraphs of all the `Decision` elements that are referenced by its `encapsulatedDecisions` and `outputDecisions`.
 
-An instance of DecisionService is said to be **well-formed** if and only if its requirement subgraph is acyclic, that is, that a DecisionService element SHALL not require itself, directly or indirectly.
+An instance of `DecisionService` is said to be **well-formed** if and only if its requirement subgraph is `acyclic`, that is, that a `DecisionService` element SHALL not require itself, directly or indirectly.
 
-DecisionService inherits all the attributes and model associations from Invocable. [DecisionService attributes and model associations](#table-decisionservice-attributes-and-model-associations) presents the additional attributes and model associations of the DecisionService element.
+`DecisionService` inherits all the attributes and model associations from `Invocable`. [`DecisionService` attributes and model associations](#table-decisionservice-attributes-and-model-associations) presents the additional attributes and model associations of the `DecisionService` element.
 
 ###### Table: DecisionService attributes and model associations
 
@@ -877,15 +877,15 @@ DecisionService inherits all the attributes and model associations from Invocabl
 
 ![InputData class diagram](Images/inputdata-class-diagram.svg)
 
-**DMN** uses the class InputData to model the inputs of a decision whose values are defined outside of the decision model.
+**DMN** uses the class `InputData` to model the inputs of a decision whose values are defined outside of the decision model.
 
-InputData is a concrete specialization of DRGElement and it inherits the name and optional id, description and label attributes from NamedElement. The name of an InputData must be different from the name of any other decision, input data, business knowledge model, decision service, or import in the decision model.
+`InputData` is a concrete specialization of `DRGElement` and it inherits the `name` and optional `id`, `description` and `label` attributes from `NamedElement`. The `name` of an `InputData` must be different from the `name` of any other decision, input data, business knowledge model, decision service, or import in the decision model.
 
-An instance of InputData defines an InformationItem that stores its value. This InformationItem may include a typeRef that specifies the type of data that is this InputData represents, either an ItemDefinition, base type in the specified expressionLanguage, or imported type.
+An instance of `InputData` defines an `InformationItem` that stores its value. This `InformationItem` may include a `typeRef` that specifies the type of data that is this `InputData` represents, either an `ItemDefinition`, base type in the specified `expressionLanguage`, or imported type.
 
-In a DRD, an instance of InputData is represented by an **input data** diagram element. An InputData element does not have a **requirement subgraph**, and it is always **well-formed.**
+In a DRD, an instance of `InputData` is represented by an **input data** diagram element. An `InputData` element does not have a **requirement subgraph**, and it is always **well-formed.**
 
-InputData inherits all the attributes and model associations from DRGElement. [InputData attributes and model associations](#table-inputdata-attributes-and-model-associations) presents the additional attributes and model associations of the InputData class.
+`InputData` inherits all the attributes and model associations from `DRGElement`. [`InputData` attributes and model associations](#table-inputdata-attributes-and-model-associations) presents the additional attributes and model associations of the `InputData` class.
 
 ###### Table: InputData attributes and model associations
 
@@ -895,15 +895,15 @@ InputData inherits all the attributes and model associations from DRGElement. [I
 
 ### Knowledge Source metamodel
 
-![KnowledgeSource class diagram](Images/knowledgesource-class-diagram.svg)
+![`KnowledgeSource` class diagram](Images/knowledgesource-class-diagram.svg)
 
-The class KnowledgeSource is used to model authoritative knowledge sources in a decision model. In a DRD, an instance of KnowledgeSource is represented by a **knowledge source** diagram element.
+The class `KnowledgeSource` is used to model authoritative knowledge sources in a decision model. In a DRD, an instance of `KnowledgeSource` is represented by a **knowledge source** diagram element.
 
-KnowledgeSource is a concrete specialization of DRGElement, and thus of NamedElement, from which it inherits the name and optional id, description, and label attributes. In addition, a KnowledgeSource has a locationURI, which is a URI. It has a type, which is a string, and an owner, which is an instance of OrganisationalUnit. The type is intended to identify the kind of the authoritative source, e.g., Policy Document, Regulation, Analytic Insight.
+`KnowledgeSource` is a concrete specialization of `DRGElement`, and thus of `NamedElement`, from which it inherits the `name` and optional `id`, `description`, and `label` attributes. In addition, a `KnowledgeSource` has a `locationURI`, which is a URI. It has a `type`, which is a string, and an `owner`, which is an instance of OrganisationalUnit. The `type` is intended to identify the kind of the authoritative source, e.g., Policy Document, Regulation, Analytic Insight.
 
-A KnowledgeSource element is also composed of zero or more authorityRequirement elements, which are instances of AuthorityRequirement.
+A `KnowledgeSource` element is also composed of zero or more `authorityRequirement` elements, which are instances of `AuthorityRequirement`.
 
-KnowledgeSource inherits all the attributes and model associations from DRGElement. [KnowledgeSource attributes and model associations](#table-knowledgesource-attributes-and-model-associations) presents the attributes and model associations of the KnowledgeSource class.
+`KnowledgeSource` inherits all the attributes and model associations from `DRGElement`. [`KnowledgeSource` attributes and model associations](#table-knowledgesource-attributes-and-model-associations) presents the attributes and model associations of the `KnowledgeSource` class.
 
 ###### Table: KnowledgeSource attributes and model associations
 
@@ -929,12 +929,12 @@ Description
 </td><td>The type of this Knowledge Source.</td></tr>
 <tr><td>
 
-**owner**: OrganisationalUnit \[0..1\]
+**owner**: `OrganisationalUnit` \[0..1\]
 
 </td><td>The owner of this KnowledgeSource.</td></tr>
 <tr><td>
 
-**authorityRequirement**: AuthorityRequirement \[\*\]
+**authorityRequirement**: `AuthorityRequirement` \[\*\]
 
 </td><td>
 
@@ -945,23 +945,23 @@ This attribute lists the instances of AuthorityRequirement that contribute to th
 
 ### Information Requirement metamodel
 
-The class InformationRequirement is used to model an **information requirement**, as represented by a plain arrow in a DRD. InformationRequirement is a specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
+The class `InformationRequirement` is used to model an **information requirement**, as represented by a plain arrow in a DRD. `InformationRequirement` is a specialization of `DMNElement`, from which it inherits the optional `id`, `description`, and `label` attributes.
 
-An InformationRequirement element is a component of a Decision element, and it associates that requiring Decision element with a requiredDecision element, which is an instance of Decision, or a requiredInput element, which is an instance of InputData.
+An `InformationRequirement` element is a component of a `Decision` element, and it associates that requiring `Decision` element with a `requiredDecision` element, which is an instance of `Decision`, or a `requiredInput` element, which is an instance of `InputData`.
 
-An InformationRequirement element references an instance of either a Decision or InputData, which defines a variable. That variable, which is an instance of InformationItem, represents the InformationRequirement element at the decision logic level.
+An `InformationRequirement` element references an instance of either a `Decision` or `InputData`, which defines a `variable`. That `variable`, which is an instance of `InformationItem`, represents the `InformationRequirement` element at the decision logic level.
 
-Notice that an InformationRequirement element must reference the instance of Decision or InputData that it associates with the requiring Decision element, not contain it: instances of Decision or InputData can only be contained in Definitions elements.
+Notice that an `InformationRequirement` element must reference the instance of `Decision` or `InputData` that it associates with the requiring `Decision` element, not contain it: instances of `Decision` or `InputData` can only be contained in `Definitions` elements.
 
-An instance of InformationRequirement is said to be **well-formed** if and only if all of the following are true:
+An instance of `InformationRequirement` is said to be **well-formed** if and only if all of the following are true:
 
-- It references a requiredDecision or a requiredInput element, but not both.
+- It references a `requiredDecision` or a `requiredInput` element, but not both.
 
-- The referenced requiredDecision or requiredInput element is well-formed.
+- The referenced `requiredDecision` or `requiredInput` element is well-formed.
 
-- The Decision element that contains the instance of InformationRequirement is not in the requirement subgraph of the referenced requiredknowledge element, if this InformationRequirement element references one.
+- The `Decision` element that contains the instance of `InformationRequirement` is not in the requirement subgraph of the referenced `requiredknowledge` `element`, if this `InformationRequirement` element references one.
 
-- The referenced requiredDecision or requiredInput element is defined in the same decision model or in an imported decision model.
+- The referenced `requiredDecision` or `requiredInput` element is defined in the same decision model or in an imported decision model.
 
 [InformationRequirement attributes and model associations](#table-informationrequirement-attributes-and-model-associations) presents the attributes and model associations of the InformationRequirement element.
 
@@ -979,7 +979,7 @@ Description
 </th></tr>
 <tr><td>
 
-**requiredDecision**: Decision \[0..1\]
+**requiredDecision**: `Decision` \[0..1\]
 
 </td><td>
 
@@ -988,7 +988,7 @@ The instance of Decision that this InformationRequirement associates with its co
 </td></tr>
 <tr><td>
 
-**requiredInput**: InputData \[0..1\]
+**requiredInput**: `InputData` \[0..1\]
 
 </td><td>
 
@@ -999,21 +999,21 @@ The instance of InputData that this InformationRequirement associates with its c
 
 ### Knowledge Requirement metamodel
 
-The class KnowledgeRequirement is used to model a **knowledge requirement**, as represented by a dashed arrow in a DRD. KnowledgeRequirement is a specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
+The class `KnowledgeRequirement` is used to model a **knowledge requirement**, as represented by a dashed arrow in a DRD. `KnowledgeRequirement` is a specialization of `DMNElement`, from which it inherits the optional `id`, `description`, and `label` attributes.
 
-A KnowledgeRequirement element is a component of a Decision element or of a BusinessKnowledgeModel element, and it associates that requiring Decision or BusinessKnowledgeModel element with a requiredKnowledge element, which is an instance of Invocable.
+A `KnowledgeRequirement` element is a component of a `Decision` element or of a BusinessKnowledgeModel element, and it associates that requiring `Decision` or BusinessKnowledgeModel element with a requiredKnowledge element, which is an instance of Invocable.
 
-Notice that a KnowledgeRequirement element must reference the instance of Invocable that it associates with the requiring Decision or BusinessKnowledgeModel element, not contain it: instances of BusinessKnowledgeModel can only be contained in Definitions elements.
+Notice that a `KnowledgeRequirement` element must reference the instance of `Invocable` that it associates with the requiring `Decision` or `BusinessKnowledgeModel` element, not contain it: instances of `BusinessKnowledgeModel` can only be contained in `Definitions` elements.
 
-An instance of KnowledgeRequirement is said to be **well-formed** if and only if all of the following are true:
+An instance of `KnowledgeRequirement` is said to be **well-formed** if and only if all of the following are true:
 
-- It references a requiredKnowledge element.
+- It references a `requiredKnowledge` element.
 
-- The referenced requiredKnowledge element is well-formed.
+- The referenced `requiredKnowledge` element is well-formed.
 
-- If the KnowledgeRequirement element is contained in an instance of BusinessKnowledgeModel, that BusinessKnowledgeModel element is not in the requirement subgraph of the referenced requiredKnowledge element.
+- If the `KnowledgeRequirement` element is contained in an instance of `BusinessKnowledgeModel`, that `BusinessKnowledgeModel` element is not in the requirement subgraph of the referenced `requiredKnowledge` element.
 
-- The referenced requiredKnowledge element is defined in the same decision model or in an imported decision model.
+- The referenced `requiredKnowledge` element is defined in the same decision model or in an imported decision model.
 
 [KnowledgeRequirement attributes and model associations](#table-knowledgerequirement-attributes-and-model-associations) presents the attributes and model associations of the KnowledgeRequirement element.
 
@@ -1031,7 +1031,7 @@ Description
 </th></tr>
 <tr><td>
 
-**requiredKnowledge**: Invocable
+**requiredKnowledge**: `Invocable`
 
 </td><td>
 
@@ -1042,11 +1042,11 @@ The instance of Invocable that this KnowledgeRequirement associates with its con
 
 ### Authority Requirement metamodel
 
-The class AuthorityRequirement is used to model an **authority requirement**, as represented by an arrow drawn with a dashed line and a filled circular head in a DRD. AuthorityRequirement is a specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
+The class `AuthorityRequirement` is used to model an **authority requirement**, as represented by an arrow drawn with a dashed line and a filled circular head in a DRD. `AuthorityRequirement` is a specialization of `DMNElement`, from which it inherits the optional `id`, `description`, and `label` attributes.
 
-An AuthorityRequirement element is a component of a Decision, BusinessKnowledgeModel or KnowledgeSource element, and it associates that requiring Decision, BusinessKnowledgeModel or KnowledgeSource element with a requiredAuthority element, which is an instance of KnowledgeSource, a requiredDecision element, which is an instance of Decision, or a requiredInput element, which is an instance of InputData.
+An `AuthorityRequirement` element is a component of a `Decision`, `BusinessKnowledgeModel` or KnowledgeSource element, and it associates that requiring `Decision`, `BusinessKnowledgeModel` or KnowledgeSource element with a requiredAuthority element, which is an instance of KnowledgeSource, a requiredDecision element, which is an instance of `Decision`, or a requiredInput element, which is an instance of InputData.
 
-Notice that an AuthorityRequirement element must reference the instance of KnowledgeSource, Decision or InputData that it associates with the requiring element, not contain it: instances of Knowledge Source, Decision or InputData can only be contained in Definitions elements.
+Notice that an `AuthorityRequirement` element must reference the instance of `KnowledgeSource`, `Decision` or `InputData` that it associates with the requiring element, not contain it: instances of `Knowledge Source`, `Decision` or `InputData` can only be contained in `Definitions` elements.
 
 [AuthorityRequirement attibutes and model associations](#table-authorityrequirement-attibutes-and-model-associations) presents the attributes and model associations of the AuthorityRequirement element.
 
@@ -1064,7 +1064,7 @@ Description
 </th></tr>
 <tr><td>
 
-**requiredAuthority**: KnowledgeSource \[0.. 1\]
+**requiredAuthority**: `KnowledgeSource` \[0.. 1\]
 
 </td><td>
 
@@ -1073,7 +1073,7 @@ The instance of KnowledgeSource that this AuthorityRequirement associates with i
 </td></tr>
 <tr><td>
 
-**requiredDecision**: Decision \[0..1\]
+**requiredDecision**: `Decision` \[0..1\]
 
 </td><td>
 
@@ -1082,7 +1082,7 @@ The instance of Decision that this AuthorityRequirement associates with its cont
 </td></tr>
 <tr><td>
 
-**requiredInput**: InputData \[0.. 1\]
+**requiredInput**: `InputData` \[0.. 1\]
 
 </td><td>
 
@@ -1103,11 +1103,11 @@ A **DMN** extension can be done using two different elements:
 
 2.  ExtensionAttribute
 
-ExtensionElements is a container for attaching arbitrary elements from other metamodels to any **DMN** element. ExtensionAttribute allows these attachments to also have name. This allows **DMN** adopters to integrate any metamodel into the **DMN** metamodel and reuse already existing model elements.
+`ExtensionElements` is a container for attaching arbitrary elements from other metamodels to any **DMN** element. `ExtensionAttribute` allows these attachments to also have name. This allows **DMN** adopters to integrate any metamodel into the **DMN** metamodel and reuse already existing model elements.
 
 #### ExtensionElements
 
-The ExtensionElements element is a container to aggregate elements from other metamodels inside any DMNElement. [ExtensionElements attributes and model associations](#table-extensionelements-attributes-and-model-associations) presents the attributes and model associations for the ExtensionElements element.
+The `ExtensionElements` element is a container to aggregate elements from other metamodels inside any `DMNElement`. [`ExtensionElements` attributes and model associations](#table-extensionelements-attributes-and-model-associations) presents the attributes and model associations for the `ExtensionElements` element.
 
 ###### Table: ExtensionElements attributes and model associations
 
@@ -1115,7 +1115,7 @@ The ExtensionElements element is a container to aggregate elements from other me
 |--------------------------|----------------------------------------------|
 | **extensionElement:** Element \[0..\*\] | The contained Element. This association is not applicable when the XML schema interchange is used, since the XSD mechanism for supporting "any" elements from other namespaces already satisfies this requirement. |
 
-The ExtensionAttribute element contains an Element or a reference to an Element from another metamodel. An ExtensionAttribute also has a name to define the role or purpose of the associated element. This type is not applicable when the XML schema interchange is used, since the XSD mechanism for supporting "anyAttribute" from other namespaces already satisfies this requirement. [ExtensionAttribute attributes and model associations](#table-extensionattribute-attributes-and-model-associations) presents the model associations for the ExtensionAttribute element.
+The `ExtensionAttribute` element contains an Element or a reference to an Element from another metamodel. An `ExtensionAttribute` also has a name to define the role or purpose of the associated element. This type is not applicable when the XML schema interchange is used, since the XSD mechanism for supporting "anyAttribute" from other namespaces already satisfies this requirement. [`ExtensionAttribute` attributes and model associations](#table-extensionattribute-attributes-and-model-associations) presents the model associations for the `ExtensionAttribute` element.
 
 ###### Table: ExtensionAttribute attributes and model associations
 

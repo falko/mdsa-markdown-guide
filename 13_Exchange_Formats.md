@@ -28,7 +28,7 @@ All machine-readable files, including XSD, XMI and XML files, can be found at <h
 
 A domain-specific set of model elements is interchanged in one or more **DMN** files. The root element of each file SHALL be `<DMN:Definitions>`. The set of files SHALL be self-contained, i.e., all definitions that are used in a file SHALL be imported directly or indirectly using the `<DMN:Import>` element.
 
-Each file SHALL declare a “name space” that MAY differ between multiple files of one model.
+Each file SHALL declare a “`name space`” that MAY differ between multiple files of one model.
 
 **DMN** files MAY import non-**DMN** files (such as XSDs and PMMLs) if the contained elements use external definitions.
 
@@ -48,7 +48,7 @@ The `<dmn:definitions>` root element of a DMN XML file MUST indicate the concret
 <dmn:definitions dmnVersion="1.7" ...
 ```
 
-In addition, the `<dmn:definitions>` root element SHOULD include an xsi:schemaLocation attribute that points to the XML schema files for all namespaces, i.e. the URLs of the XSDs that are publicly hosted by OMG without dated version stamps, e.g.
+In addition, the `<dmn:definitions>` root element SHOULD include an `xsi:schemaLocation` attribute that points to the XML schema files for all namespaces, i.e. the URLs of the XSDs that are publicly hosted by OMG without dated version stamps, e.g.
 
 ```xml
 <dmn:definitions dmnVersion="1.7" ...
@@ -67,7 +67,7 @@ https://www.omg.org/spec/SCE/DC.xsd
 
 ### References within the DMN XSD
 
-Many **DMN** elements that may need to be referenced contain IDs and within the **BPMN** XSD, references to elements are expressed via these IDs. The XSD IDREF type is the traditional mechanism for referencing by IDs, however it can only reference an element within the same file. **DMN** elements of type DMNElementReference support referencing by ID, across files, by utilizing an href attribute whose value must be a valid URI reference \[RFC 3986\] where the path components may be absolute, the reference has no query component, and the fragment consists of the value of the id of the referenced **DMN** element.
+Many **DMN** elements that may need to be referenced contain IDs and within the **BPMN** XSD, references to elements are expressed via these IDs. The XSD IDREF type is the traditional mechanism for referencing by IDs, however it can only reference an element within the same file. **DMN** elements of type `DMNElementReference` support referencing by ID, across files, by utilizing an `href` attribute whose value must be a valid URI reference \[RFC 3986\] where the path components may be absolute, the reference has no query component, and the fragment consists of the value of the `id` of the referenced **DMN** element.
 
 For example, consider the following Decision:
 
@@ -75,7 +75,7 @@ For example, consider the following Decision:
 <decision name="Pre-Bureau Risk Category" id="prebureauriskDec01">...</decision>
 ```
 
-When this Decision is referenced, e.g., by an InformationRequirement in a Decision that is defined in another file, the reference could take the following form:
+When this Decision is referenced, e.g., by an `InformationRequirement` in a Decision that is defined in another file, the reference could take the following form:
 
 ```xml
 <requiredDecision href="http://www.example.org/Definitions01#prebureauriskDec01"/>
@@ -83,8 +83,8 @@ When this Decision is referenced, e.g., by an InformationRequirement in a Decisi
 
 where `http://www.example.org/Definitions01` is a URI representing the namespace of the model specified in the DMN file. When the Decision is referenced in the same file, the reference could take both of the following forms: `<requiredDecision href="http://www.example.org/Definitions01.xml#prebureauriskDec01"/>` or `<requiredDecision href="#prebureauriskDec01"/>`
 
-Notice that the **BPMN** processes and tasks that use a decision are referenced using the href attribute as well:
+Notice that the **BPMN** processes and tasks that use a decision are referenced using the `href` attribute as well:
 
-indeed, it is compatible with the system to reference external Process and Task instances in **BPMN 2.0** Definitions, which is also based on IDs.
+indeed, it is compatible with the system to reference external `Process` and `Task` instances in **BPMN 2.0** Definitions, which is also based on IDs.
 
-Attribute typeRef references ItemDefinitions and built-in types by name not ID. In order to support imported types, typeRef uses the namespace-qualified name syntax \[qualifer\].\[local-name\], where qualifier is specified by the name attribute of the Import element for the imported type. If the referenced type is not imported, the prefix SHALL be omitted.
+Attribute typeRef references ItemDefinitions and built-in types by name not ID. In order to support imported types, typeRef uses the namespace-qualified name syntax \[qualifer\].\[local-name\], where qualifier is specified by the name attribute of the `Import` element for the imported type. If the referenced type is not imported, the prefix SHALL be omitted.

@@ -160,13 +160,13 @@ The invoked business knowledge model is represented by the name of the business 
 
 An important characteristic of decisions and business knowledge models is that they may contain an expression that describes the logic by which a modeled decision shall be made, or pieces of that logic.
 
-The class Expression is the abstract superclass for all expressions that are used to describe complete or parts of decision logic in **DMN** models and that return a single value when interpreted (clause [Expression metamodel](#expression-metamodel)). Here “single value” possibly includes structured data, such as a decision table with multiple output clauses.
+The class `Expression` is the abstract superclass for all expressions that are used to describe complete or parts of decision logic in **DMN** models and that return a single value when interpreted (clause [`Expression` metamodel](#expression-metamodel)). Here “single value” possibly includes structured data, such as a decision table with multiple output clauses.
 
-**DMN** defines three concrete kinds of Expression: LiteralExpression, DecisionTable (see [Decision Table](08_Decision_Table.md#decision-table)) and Invocation.
+**DMN** defines three concrete kinds of Expression: `LiteralExpression`, `DecisionTable` (see [Decision Table](08_Decision_Table.md#decision-table)) and `Invocation`.
 
-An expression may reference variables, such that the value of the expression, when interpreted, depends on the values assigned to the referenced variables. The class InformationItem is used to model variables in expressions.
+An expression may reference variables, such that the value of the expression, when interpreted, depends on the values assigned to the referenced variables. The class `InformationItem` is used to model variables in expressions.
 
-The value of an expression, like the value assigned to a variable, may have a structure and a range of allowable values. The class ItemDefinition is used to model data structures and ranges.
+The value of an expression, like the value assigned to a variable, may have a structure and a range of allowable values. The class `ItemDefinition` is used to model data structures and ranges.
 
 ![Expression class diagram](Images/expression-class-diagram.svg)
 
@@ -174,33 +174,33 @@ The value of an expression, like the value assigned to a variable, may have a st
 
 An important characteristic of decisions and business knowledge models is that they may contain an expression that describes the logic by which a modeled decision shall be made, or pieces of that logic.
 
-Expression is an abstract specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
+`Expression` is an abstract specialization of `DMNElement`, from which it inherits the optional `id`, `description`, and `label` attributes.
 
-An instance of Expression is a component of a Decision element, of a BusinessKnowledgeModel element, or of an ItemDefinition element, or it is a component of another instance of Expression, directly or indirectly.
+An instance of `Expression` is a component of a `Decision` element, of a `BusinessKnowledgeModel` element, or of an `ItemDefinition` element, or it is a component of another instance of `Expression`, directly or indirectly.
 
-An Expression references zero or more variables implicitly by using their names in its expression text. These variables, which are instances of InformationItem, are lexically scoped, depending on the Expression type. If the Expression is the logic of a Decision, the scope includes that Decision's requirements. If the Expression is the body of the encapsulatedLogic of a BusinessKnowledgeModel, the scope includes the FunctionDefinition's parameters and the BusinessKnowledgeModel's requirements. If the Expression is the value of a ContextEntry, the scope includes the previous entries in the Context. An instance of Expression references an optional typeRef, which points to either a base type in the default typeLanguage, a custom type specified by an ItemDefinition, or an imported type. The referenced type specifies the Expression's range of possible values. If an instance of Expression that defines the output of a Decision element includes a typeRef, the referenced type SHALL be the same as the type of the containing Decision element.
+An `Expression` references zero or more variables implicitly by using their names in its expression text. These variables, which are instances of `InformationItem`, are lexically scoped, depending on the `Expression` type. If the `Expression` is the logic of a `Decision`, the scope includes that `Decision`'s requirements. If the `Expression` is the body of the `encapsulatedLogic` of a `BusinessKnowledgeModel`, the scope includes the `FunctionDefinition`'s parameters and the `BusinessKnowledgeModel`'s requirements. If the `Expression` is the value of a `ContextEntry`, the scope includes the previous entries in the `Context`. An instance of `Expression` references an optional `typeRef`, which points to either a base type in the default typeLanguage, a custom type specified by an `ItemDefinition`, or an imported type. The referenced type specifies the `Expression`'s range of possible values. If an instance of `Expression` that defines the output of a `Decision` element includes a `typeRef`, the referenced type SHALL be the same as the type of the containing `Decision` element.
 
-An instance of Expression can be interpreted to derive a single value from the values assigned to its variables. How the value of an Expression element is derived from the values assigned to its variablesdepends on the concrete kind of the Expression. The ItemDefinition element specializes NamedElement and it inherits its attributes and model associations. [ItemDefinition attributes and model associations](#table-itemdefinition-attributes-and-model-associations) presents the additional attributes and model associations of the ItemDefinition element.
+An instance of `Expression` can be interpreted to derive a single value from the values assigned to its variables. How the value of an `Expression` element is derived from the values assigned to its variablesdepends on the concrete kind of the `Expression`. The `ItemDefinition` element specializes `NamedElement` and it inherits its attributes and model associations. [`ItemDefinition` attributes and model associations](#table-itemdefinition-attributes-and-model-associations) presents the additional attributes and model associations of the `ItemDefinition` element.
 
-Expression inherits from the attributes and model associations of DMNElement.
+`Expression` inherits from the attributes and model associations of `DMNElement`.
 
 ### UnaryTests Metamodel
 
-The class UnaryTests is used to model a boolean test where the argument to be tested is implicit or denoted with a `?`, and whose value is specified by text in some specified expression language.
+The class `UnaryTests` is used to model a boolean test where the argument to be tested is implicit or denoted with a `?`, and whose value is specified by text in some specified expression language.
 
-UnaryTests is a concrete subclass of Expression.
+`UnaryTests` is a concrete subclass of `Expression`.
 
-An instance of UnaryTests inherits an optional typeRef from Expression, which SHALL NOT be used. An instance of UnaryTests also has an optional text, which is a String, and an optional expressionLanguage, which is a String that identifies the expression language of the text. If no expressionLanguage is specified, the expression language of the text is the expressionLanguage that is associated with the containing instance of Definitions. The expressionLanguage SHALL be specified in a URI format. The default expression language is FEEL. When the expression language is FEEL, the text must conform to grammar [unary tests](10_Expression_Language_FEEL.md#rule-unary-tests) in section [Grammar rules](10_Expression_Language_FEEL.md#grammar-rules).
+An instance of `UnaryTests` inherits an optional `typeRef` from `Expression`, which SHALL NOT be used. An instance of `UnaryTests` also has an optional `text`, which is a String, and an optional `expressionLanguage`, which is a String that identifies the expression language of the text. If no `expressionLanguage` is specified, the expression language of the text is the `expressionLanguage` that is associated with the containing instance of `Definitions`. The expressionLanguage SHALL be specified in a URI format. The default expression language is FEEL. When the expression language is FEEL, the text must conform to grammar [unary tests](10_Expression_Language_FEEL.md#rule-unary-tests) in section [Grammar rules](10_Expression_Language_FEEL.md#grammar-rules).
 
-A UnaryTests is satisfied if and only if one of the following alternatives is true:
+A `UnaryTests` is satisfied if and only if one of the following alternatives is true:
 
-a\) One of the expressions in the UnaryTests evaluates to a value, and the implicit value is equal to that value.
+a\) One of the expressions in the `UnaryTests` evaluates to a value, and the implicit value is equal to that value.
 
-b\) One of the expressions in the UnaryTests evaluates to a list of values, and the implicit value is equal to at least one of the values in that list.
+b\) One of the expressions in the `UnaryTests` evaluates to a list of values, and the implicit value is equal to at least one of the values in that list.
 
-c\) One of the expressions in the UnaryTests evaluates to true when the implicit value is applied to it.
+c\) One of the expressions in the `UnaryTests` evaluates to true when the implicit value is applied to it.
 
-d\) One of the expressions in the UnaryTests is a boolean expression using the special `?` variable and that expression evaluates to true when the implicit value is assigned to `?`.
+d\) One of the expressions in the `UnaryTests` is a boolean expression using the special `?` variable and that expression evaluates to true when the implicit value is assigned to `?`.
 
 [UnaryTests attributes and model associations](#table-unarytests-attributes-and-model-associations) presents additional attributes and model associations of the UnaryTests element.
 
@@ -219,36 +219,36 @@ Description
 <tr><td>text: string[0..1]</td><td>The text of this UnaryTests. It SHALL be a valid expression in the expressionLanguage</td></tr>
 <tr><td>expressionLanguage: anyURI[0..1]</td><td>
 
-This attribute identifies the expression language used in this UnaryTests. This value overrides the expression language specified for the containing instance of DecisionRequirementDiagram. The language SHALL be specified in a URI format.
+This attribute identifies the expression language used in this `UnaryTests`. This value overrides the expression language specified for the containing instance of DecisionRequirementDiagram. The language SHALL be specified in a URI format.
 
 </td></tr>
 </table>
 
 ### ItemDefinition metamodel
 
-The inputs and output of decisions, business knowledge models, and decision services, and the output of input data (all DRGElements) are data items whose value, at the logic level, is assigned to variables or represented by Expressions.
+The inputs and output of decisions, business knowledge models, and decision services, and the output of input data (all `DRGElements`) are data items whose value, at the logic level, is assigned to variables or represented by Expressions.
 
 An important characteristic of data items in decision models is their structure. **DMN** does not require a particular format for this data structure, but it does designate a subset of FEEL as its default.
 
-The class ItemDefinition is used to model the structure and the range of values of the input and the outcome of decisions.
+The class `ItemDefinition` is used to model the structure and the range of values of the input and the outcome of decisions.
 
-As a concrete specialization of NamedElement, an instance of ItemDefinition has a name and an optional id and description. The name of an ItemDefinition element SHALL be distinct from the names of other ItemDefinitions and Imports within the same model.
+As a concrete specialization of `NamedElement`, an instance of `ItemDefinition` has a `name` and an optional `id` and `description`. The name of an `ItemDefinition` element SHALL be distinct from the names of other `ItemDefinitions` and Imports within the same model.
 
-The default type language for all elements can be specified in the Definitions element using the typeLanguage attribute. For example, a typeLanguage value of [http://www.w3.org/2001/XMLSchema”](http://www.w3.org/2001/XMLSchema) indicates that the data structures used by elements within that Definitions are in the form of XML Schema types. If unspecified, the default is FEEL.
+The default type language for all elements can be specified in the `Definitions` element using the `typeLanguage` attribute. For example, a `typeLanguage` value of [http://www.w3.org/2001/XMLSchema”](http://www.w3.org/2001/XMLSchema) indicates that the data structures used by elements within that `Definitions` are in the form of XML Schema types. If unspecified, the default is FEEL.
 
-Notice that the data types that are built-in in the typeLanguage that is associated with an instance of Definitions need not be redefined by ItemDefinition elements contained in that Definitions element: they are considered imported and can be referenced in **DMN** elements within the Definitions element.
+Notice that the data types that are built-in in the `typeLanguage` that is associated with an instance of `Definitions` need not be redefined by `ItemDefinition` elements contained in that `Definitions` element: they are considered imported and can be referenced in **DMN** elements within the `Definitions` element.
 
-The type language can be overridden locally using the typeLanguage attribute in the ItemDefinition element.
+The type language can be overridden locally using the `typeLanguage` attribute in the `ItemDefinition` element.
 
-Notice, also, that the data types and structures that are defined at the top level in a data model that is imported using an Import element that is associated with an instance of Definitions need not be redefined by ItemDefinition elements contained in that Definitions element: they are considered imported and can be referenced in **DMN** elements within the Definitions element.
+Notice, also, that the data types and structures that are defined at the top level in a data model that is imported using an `Import` element that is associated with an instance of `Definitions` need not be redefined by `ItemDefinition` elements contained in that `Definitions` element: they are considered imported and can be referenced in **DMN** elements within the `Definitions` element.
 
-An ItemDefinition element MAY have a typeRef, which is a string that references, as a qualified name, either an ItemDefinition in the current instance of Definitions or a built-in type in the specified typeLanguage or a type defined in an imported DMN, XSD, or other document. In the latter case, the external document SHALL be imported in the Definitions element that contains the instance of ItemDefinition, using an Import element specifying both the namespace value and its name when used a qualifier. For example, in the case of data structures contributed by an XML schema, an Import would be used to specify the file location of that schema, and the typeRef attribute would reference the type or element definition in the imported schema. If the type language is FEEL the built-in types are the FEEL built-in data types: `number`, `string`, `boolean`, `days and time duration`, `years and months duration`, `date`, `time`, `date and time` and `Any`. A typeRef referencing a built-in type SHALL omit the prefix.
+An `ItemDefinition` element MAY have a `typeRef`, which is a string that references, as a qualified name, either an `ItemDefinition` in the current instance of `Definitions` or a built-in type in the specified `typeLanguage` or a type defined in an imported DMN, XSD, or other document. In the latter case, the external document SHALL be imported in the `Definitions` element that contains the instance of `ItemDefinition`, using an `Import` element specifying both the namespace value and its name when used a qualifier. For example, in the case of data structures contributed by an XML schema, an `Import` would be used to specify the file location of that schema, and the `typeRef` attribute would reference the type or element definition in the imported schema. If the type language is FEEL the built-in types are the FEEL built-in data types: `number`, `string`, `boolean`, `days and time duration`, `years and months duration`, `date`, `time`, `date and time` and `Any`. A `typeRef` referencing a built-in type SHALL omit the prefix.
 
-An ItemDefinition element may restrict the values that are allowed from typeRef, using the allowedValues attribute. allowedValues is an instance of UnaryTests that constrains the domain of the typeRef. If an ItemDefinition element does not contain allowedValues, its range of allowed values is the full range of the referenced typeRef. When an ItemDefinition has sibling itemComponents, their values are available in the evaluation context of the UnaryTests of the allowedValues. In cases where the isCollection attribute of an ItemDefinition is true, each element of the collection must satisfy the UnaryTests of the allowedValues, i.e. the allowedValues are projected onto the collection elements. The default value of isCollection is false. The allowedValues attribute has been deprecated as of DMN 1.5 and replaced with the typeConstraint attribute. The typeConstraint attribute differs from allowedValues by not projecting onto collection elements but directly constraining the collection.
+An `ItemDefinition` element may restrict the values that are allowed from `typeRef`, using the `allowedValues` attribute. `allowedValues` is an instance of `UnaryTests` that constrains the domain of the `typeRef`. If an `ItemDefinition` element does not contain `allowedValues`, its range of allowed values is the full range of the referenced `typeRef`. When an `ItemDefinition` has sibling `itemComponents`, their values are available in the evaluation context of the `UnaryTests` of the `allowedValues`. In cases where the `isCollection` attribute of an `ItemDefinition` is true, each element of the collection must satisfy the `UnaryTests` of the `allowedValues`, i.e. the `allowedValues` are projected onto the collection elements. The default value of `isCollection` is false. The `allowedValues` attribute has been deprecated as of DMN 1.5 and replaced with the `typeConstraint` attribute. The `typeConstraint` attribute differs from `allowedValues` by not projecting onto collection elements but directly constraining the collection.
 
-An alternative way to define an instance of ItemDefinition is as a composition of ItemDefinition elements. An instance of ItemDefinition may contain zero or more itemComponent, which are themselves ItemDefinitions. Each itemComponent may be defined by either a typeRef, allowedValues, and typeConstraint or a nested itemComponent. In this way, complex types may be defined within DMN. The name of an itemComponent (nested ItemDefinition) must be unique within its containing ItemDefinition or itemComponent.
+An alternative way to define an instance of `ItemDefinition` is as a composition of `ItemDefinition` elements. An instance of `ItemDefinition` may contain zero or more `itemComponent`, which are themselves ItemDefinitions. Each `itemComponent` may be defined by either a typeRef, allowedValues, and typeConstraint or a nested `itemComponent`. In this way, complex types may be defined within DMN. The name of an `itemComponent` (nested `ItemDefinition`) must be unique within its containing `ItemDefinition` or `itemComponent`.
 
-An alternative way to define an instance of ItemDefinition is by specifying a FunctionItem element, which defines the signature of a function: the parameters and the output of the function. An instance of ItemDefinition may contain at most one FunctionItem. A FunctionItem may contain zero or more parameters defined as InformationItems and one output type defined as a typeRef. The names of the parameters of a FunctionItem are unique.
+An alternative way to define an instance of `ItemDefinition` is by specifying a `FunctionItem` element, which defines the signature of a function: the parameters and the output of the function. An instance of `ItemDefinition` may contain at most one `FunctionItem`. A `FunctionItem` may contain zero or more parameters defined as InformationItems and one output type defined as a `typeRef`. The names of the parameters of a `FunctionItem` are unique.
 
 An ItemDefinition element SHALL be defined using only one of the alternative ways:
 
@@ -258,7 +258,7 @@ An ItemDefinition element SHALL be defined using only one of the alternative way
 
 - function signature element.
 
-The ItemDefinition element specializes NamedElement and it inherits its attributes and model associations. [ItemDefinition attributes and model associations](#table-itemdefinition-attributes-and-model-associations) presents the additional attributes and model associations of the ItemDefinition element.
+The `ItemDefinition` element specializes `NamedElement` and it inherits its attributes and model associations. [`ItemDefinition` attributes and model associations](#table-itemdefinition-attributes-and-model-associations) presents the additional attributes and model associations of the `ItemDefinition` element.
 
 ###### Table: ItemDefinition attributes and model associations
 
@@ -284,31 +284,31 @@ The ItemDefinition element specializes NamedElement and it inherits its attribut
 
 ### InformationItem metamodel
 
-The class InformationItem is used to model variables at the decision logic level in decision models.
+The class `InformationItem` is used to model variables at the decision logic level in decision models.
 
-InformationItem is a concrete subclass of NamedElement, from which it inherits the id, and optional name, description, and label attributes, except that an InformationItem element SHALL have a name attribute, which is the name that is used to represent it in other Expression elements. The name of an InformationItem element SHALL be unique within its scope.
+`InformationItem` is a concrete subclass of `NamedElement`, from which it inherits the `id`, and optional `name`, `description`, and `label` attributes, except that an `InformationItem` element SHALL have a `name` attribute, which is the name that is used to represent it in other `Expression` elements. The `name` of an `InformationItem` element SHALL be unique within its scope.
 
 Variables represent values that result from a decision, are assigned to input data by an external data source or are passed to a module of decision logic that is defined as a function (and that is represented by a business knowledge model element). In the first or second case, a variable may be referenced by other dependent decisions by means of their information requirements. In the third case, a variable is one of the parameters of the function that is the realization, at the decision logic level, of a business knowledge model element.
 
-A variable representing an instance of Decision or InputData referenced by aInformationRequirement SHOULD be referenced by the value expression of the decision logic in the Decision element that contains the InformationRequirement element. A parameter in an instance of BusinessKnowledgeModel SHOULD be a variable in the value expression of that BusinessKnowledgeModel element.
+A variable representing an instance of `Decision` or `InputData` referenced by aInformationRequirement SHOULD be referenced by the value expression of the decision logic in the `Decision` element that contains the InformationRequirement element. A parameter in an instance of BusinessKnowledgeModel SHOULD be a variable in the value expression of that BusinessKnowledgeModel element.
 
-The ItemInformation elements are assigned values as follows:
+The `ItemInformation` elements are assigned values as follows:
 
-- An InformationItem element contained in a Decision is assigned the value of the Decision's value expression.
+- An `InformationItem` element contained in a Decision is assigned the value of the Decision's value expression.
 
-- An InformationItem element that is a parameter in a FunctionDefinition is assigned a value by a Binding element as part of an instance of Invocation.
+- An `InformationItem` element that is a parameter in a `FunctionDefinition` is assigned a value by a Binding element as part of an instance of `Invocation`.
 
-- An InformationItem element contained in an InputData is assigned a value by an external data source that is attached at runtime. If no value is provided, **null** is assigned to the InformationItem. When an InputData is imported several times via transitive imports, the contained InformationItem is assigned only once and holds the same value.
+- An `InformationItem` element contained in an `InputData` is assigned a value by an external data source that is attached at runtime. If no value is provided, **null** is assigned to the `InformationItem`. When an `InputData` is imported several times via transitive imports, the contained `InformationItem` is assigned only once and holds the same value.
 
-- An InformationItem element contained in a ContextEntry is assigned a value by the ContextEntry's value expression.
+- An `InformationItem` element contained in a `ContextEntry` is assigned a value by the `ContextEntry`'s value expression.
 
-- An InformationItem element contained in an Invocable can never be assigned.
+- An `InformationItem` element contained in an `Invocable` can never be assigned.
 
-- An InformationItem element contained in an Invocable cannot have a defaultValue.
+- An `InformationItem` element contained in an `Invocable` cannot have a defaultValue.
 
-- If the value to be assigned is not specified or is null, and the InformationItem has a defaultValue (see [InformationItem attributes and model associations](#table-informationitem-attributes-and-model-associations)), then the corresponding InformationItem is assigned the value of Expression specified in the defaultValue attribute.
+- If the value to be assigned is not specified or is null, and the `InformationItem` has a defaultValue (see [`InformationItem` attributes and model associations](#table-informationitem-attributes-and-model-associations)), then the corresponding `InformationItem` is assigned the value of Expression specified in the defaultValue attribute.
 
-In any case, the datatype indicated by the typeRef that is associated with an instance of InformationItem SHALL be compatible with the datatype that is associated with the **DMN** model element from which it takes its value. InformationItem inherits all of the attributes and model associations of NamedElement. [InformationItem attributes and model associations](#table-informationitem-attributes-and-model-associations) presents the additional attributes and model associations of the InformationItem element.
+In any case, the datatype indicated by the `typeRef` that is associated with an instance of `InformationItem` SHALL be compatible with the datatype that is associated with the **DMN** model element from which it takes its value. `InformationItem` inherits all of the attributes and model associations of `NamedElement`. [`InformationItem` attributes and model associations](#table-informationitem-attributes-and-model-associations) presents the additional attributes and model associations of the `InformationItem` element.
 
 ###### Table: InformationItem attributes and model associations
 
@@ -320,17 +320,17 @@ In any case, the datatype indicated by the typeRef that is associated with an in
 
 ### Literal expression metamodel
 
-The class LiteralExpression is used to model a value expression whose value is specified by text in some specified expression language.
+The class `LiteralExpression` is used to model a value expression whose value is specified by text in some specified expression language.
 
-LiteralExpression is a concrete subclass of Expression, from which it inherits the id and typeRef attributes.
+`LiteralExpression` is a concrete subclass of `Expression`, from which it inherits the `id` and `typeRef` attributes.
 
-An instance of LiteralExpression has an optional text, which is a String, and an optional expressionLanguage, which is a String that identifies the expression language of the text. If no expressionLanguage is specified, the expression language of the text is the expressionLanguage that is associated with the containing instance of Definitions. The expressionLanguage SHALL be specified in a URI format. The default expression language is FEEL.
+An instance of `LiteralExpression` has an optional `text`, which is a String, and an optional `expressionLanguage`, which is a String that identifies the expression language of the `text`. If no `expressionLanguage` is specified, the expression language of the `text` is the `expressionLanguage` that is associated with the containing instance of `Definitions`. The `expressionLanguage` SHALL be specified in a URI format. The default expression language is FEEL.
 
-As a subclass of Expression, each instance of LiteralExpression has a value. The text in an instance of LiteralExpression determines its value, according to the semantics of the LiteralExpression’s expressionLanguage. The semantics of **DMN** decision models as described in this specification applies only if the text of all the instances of LiteralExpression in the model are valid expressions in their associated expression language.
+As a subclass of `Expression`, each instance of `LiteralExpression` has a value. The `text` in an instance of `LiteralExpression` determines its value, according to the semantics of the `LiteralExpression`’s `expressionLanguage`. The semantics of **DMN** decision models as described in this specification applies only if the `text` of all the instances of `LiteralExpression` in the model are valid expressions in their associated expression language.
 
-An instance of LiteralExpression may include importedValues, which is an instance of a subclass Import that identifies where the text of the LiteralExpression is located. importedValues is an expression that selects text from an imported document. An instance of LiteralExpression SHALL NOT have both a text and importedValues. The importType of the importedValues identifies the type of document containing the imported text and SHALL be consistent with the expressionLanguage of the LiteralExpression element. The expressionLanguage of the importedValues element identifies how the imported text is selected from the imported document. For example, if the importType indicates an XML document, the expressionLanguage of importedValues could be XPATH 2.0.
+An instance of `LiteralExpression` may include `importedValues`, which is an instance of a subclass `Import` that identifies where the text of the `LiteralExpression` is located. `importedValues` is an expression that selects text from an imported document. An instance of `LiteralExpression` SHALL NOT have both a text and `importedValues`. The `importType` of the `importedValues` identifies the type of document containing the imported text and SHALL be consistent with the `expressionLanguage` of the `LiteralExpression` element. The `expressionLanguage` of the `importedValues` element identifies how the imported text is selected from the imported document. For example, if the `importType` indicates an XML document, the `expressionLanguage` of `importedValues` could be XPATH 2.0.
 
-LiteralExpression inherits of all the attributes and model associations of Expression. [LiteralExpression attributes and model associations](#table-literalexpression-attributes-and-model-associations) presents the additional attributes and model associations of the LiteralExpression element.
+`LiteralExpression` inherits of all the attributes and model associations of `Expression`. [`LiteralExpression` attributes and model associations](#table-literalexpression-attributes-and-model-associations) presents the additional attributes and model associations of the `LiteralExpression` element.
 
 ###### Table: LiteralExpression attributes and model associations
 
@@ -355,12 +355,12 @@ Description
 
 </td><td>
 
-This attribute identifies the expression language used in this LiteralExpression. This value overrides the expression language specified for the containing instance of DecisionRequirementDiagram. The language SHALL be specified in a URI format.
+This attribute identifies the expression language used in this `LiteralExpression`. This value overrides the expression language specified for the containing instance of DecisionRequirementDiagram. The language SHALL be specified in a URI format.
 
 </td></tr>
 <tr><td>
 
-**importedValues:** ImportedValues \[0..1\]
+**importedValues:** `ImportedValues` \[0..1\]
 
 </td><td>The instance of ImportedValues that specifies where the text of this LiteralExpression is located.</td></tr>
 </table>
@@ -369,21 +369,21 @@ This attribute identifies the expression language used in this LiteralExpression
 
 Invocation is a mechanism that permits the evaluation of one value expression – the invoked expression *–* inside another value expression – the invoking expression – by binding locally the input variables of the invoked expression to values inside the invoking expression. In an invocation, the input variables of the invoked expression are usually called: *parameters*. Invocation permits the same value expression to be re-used in multiple expressions, without having to duplicate it as a sub-expression in all the using expressions.
 
-The class Invocation is used to model invocations as a kind of Expression: Invocation is a concrete specialization of Expression.
+The class `Invocation` is used to model invocations as a kind of Expression: `Invocation` is a concrete specialization of `Expression`.
 
-An instance of Invocation is made of zero or more binding, which are instances of Binding, and model how the bindingFormulas are bound to the formalParameters of the invoked function. The formalParameters of a FunctionDefinition are InformationItems and the parameters of the Bindings are InformationItems. The binding is by matching the InformationItem names.
+An instance of `Invocation` is made of zero or more `binding`, which are instances of `Binding`, and model how the bindingFormulas are bound to the formalParameters of the invoked function. The formalParameters of a `FunctionDefinition` are InformationItems and the parameters of the Bindings are InformationItems. The binding is by matching the `InformationItem` names.
 
-An Invocation contains a calledFunction, an Expression, which must evaluate to a function. Most commonly, it is a LiteralExpression naming a BusinessKnowledgeModel.
+An `Invocation` contains a `calledFunction`, an `Expression`, which must evaluate to a function. Most commonly, it is a `LiteralExpression` naming a `BusinessKnowledgeModel`.
 
-The value of an instance of Invocation is the value of the associated calledFunction's body, with its formalParameters assigned values at runtime per the bindings in the Invocation.
+The value of an instance of `Invocation` is the value of the associated `calledFunction`'s body, with its `formalParameters` assigned values at runtime per the bindings in the `Invocation`.
 
-Invocation MAY be used to model invocations in decision models, when a Decision element has exactly one knowledgeRequirement element, and when the decisionLogic in the Decision element consists only in invoking the BusinessKnowledgeModel element that is referenced by that requiredKnowledge and a more complex value expression is not required.
+`Invocation` MAY be used to model invocations in decision models, when a `Decision` element has exactly one `knowledgeRequirement` element, and when the `decisionLogic` in the `Decision` element consists only in invoking the `BusinessKnowledgeModel` element that is referenced by that `requiredKnowledge` and a more complex value expression is not required.
 
-Using Invocation instances as the decisionLogic in Decision elements permits the re-use of the encapsulatedLogic of a BusinessKnowledgeModel as the logic for any instance of Decision that requires that BusinessKnowledgeModel, where each requiring Decision element specifies its own bindings for the encapsulatedLogic's parameters.
+Using `Invocation` instances as the `decisionLogic` in `Decision` elements permits the re-use of the `encapsulatedLogic` of a `BusinessKnowledgeModel` as the logic for any instance of `Decision` that requires that `BusinessKnowledgeModel`, where each requiring `Decision` element specifies its own bindings for the `encapsulatedLogic's` parameters.
 
-The calledFunction that is associated with the Invocation element SHALL BE the encapsultedLogic of the BusinessKnowledgeModel element that is required by the Decision element that contains the Invocation. The Invocation element SHALL have exactly one binding for each parameter in the BusinessKnowledgeModel's encapsulatedLogic.
+The `calledFunction` that is associated with the `Invocation` element SHALL BE the `encapsultedLogic` of the `BusinessKnowledgeModel` element that is required by the `Decision` element that contains the `Invocation`. The `Invocation` element SHALL have exactly one binding for each parameter in the `BusinessKnowledgeModel`'s `encapsulatedLogic`.
 
-Invocation inherits of all the attributes and model associations of Expression. [Invocation attributes and model associations](#table-invocation-attributes-and-model-associations) presents the additional attributes and model associations of the Invocation element.
+`Invocation` inherits of all the attributes and model associations of `Expression`. [`Invocation` attributes and model associations](#table-invocation-attributes-and-model-associations) presents the additional attributes and model associations of the `Invocation` element.
 
 ###### Table: Invocation attributes and model associations
 
@@ -394,13 +394,13 @@ Invocation inherits of all the attributes and model associations of Expression. 
 
 ### Binding metamodel
 
-The class Binding is used to model, in an Invocation element, the binding of the calledFunction's formalParameters to values.
+The class `Binding` is used to model, in an `Invocation` element, the binding of the `calledFunction`'s `formalParameters` to values.
 
-A Binding is made of one bindingFormula, which is an Expression, and of one parameter, which is an InformationItem.
+A `Binding` is made of one `bindingFormula`, which is an `Expression`, and of one `parameter`, which is an `InformationItem`.
 
-The parameter names in the Binding elements SHALL be a subset of the formalParameters of the calledFunction.
+The parameter names in the `Binding` elements SHALL be a subset of the `formalParameters` of the `calledFunction`.
 
-When the Invocation element is executed, each InformationItem element that is referenced as a parameter by a binding in the Invocation element is assigned, at runtime, the value of the bindingFormula.
+When the `Invocation` element is executed, each `InformationItem` element that is referenced as a `parameter` by a `binding` in the `Invocation` element is assigned, at runtime, the value of the `bindingFormula`.
 
 [Binding attributes and model associations](#table-binding-attributes-and-model-associations) presents the attributes and model associations of the Binding element.
 

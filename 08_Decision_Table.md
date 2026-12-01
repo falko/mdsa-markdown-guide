@@ -483,27 +483,27 @@ Tables may specify a default output. The default value is underlined in the list
 
 ### Decision Table metamodel
 
-The class DecisionTable is used to model a decision table.
+The class `DecisionTable` is used to model a decision table.
 
-DecisionTable is a concrete specialization of Expression.
+`DecisionTable` is a concrete specialization of `Expression`.
 
-An instance of DecisionTable contains a list of rules which are instances of DecisionRule, a list of inputs which are instances of InputClause, a list of outputs which are instances of OutputClause, and a list of annotations which are instances of RuleAnnotationClause.
+An instance of `DecisionTable` contains a list of rules which are instances of `DecisionRule`, a list of inputs which are instances of `InputClause`, a list of outputs which are instances of `OutputClause`, and a list of annotations which are instances of `RuleAnnotationClause`.
 
 It has a preferredOrientation, which SHALL be one of the enumerated DecisionTableOrientation: Rule-as-Row, Rule-as-Column or CrossTable. An instance of DecisionTable SHOULD BE represented as specified by its preferredOrientation, as defined in clause [Table orientation](#table-orientation).
 
-An instance of DecisionTable has an associated hitPolicy, which SHALL be one of the enumerated HitPolicy: UNIQUE, FIRST, PRIORITY, ANY, COLLECT, RULE ORDER, OUTPUT ORDER. The default value for the hitPolicy attribute is: UNIQUE. In the diagrammatic representation of an instance of DecisionTable, the hitPolicy is represented as specified in clause [Hit policy](#hit-policy).
+An instance of `DecisionTable` has an associated `hitPolicy`, which SHALL be one of the enumerated HitPolicy: `UNIQUE`, `FIRST`, `PRIORITY`, `ANY`, `COLLECT`, `RULE ORDER`, `OUTPUT ORDER`. The default value for the `hitPolicy` attribute is: `UNIQUE`. In the diagrammatic representation of an instance of `DecisionTable`, the `hitPolicy` is represented as specified in clause [Hit policy](#hit-policy).
 
-The semantics that is associated with an instance of DecisionTable depends on its associated hitPolicy, as specified below and in clause [Hit policy](#hit-policy). The hitPolicy attribute of an instance of DecisionTable is represented as specified in clause [Hit policy](#hit-policy).
+The semantics that is associated with an instance of `DecisionTable` depends on its associated `hitPolicy`, as specified below and in clause [Hit policy](#hit-policy). The `hitPolicy` attribute of an instance of `DecisionTable` is represented as specified in clause [Hit policy](#hit-policy).
 
-If the hitPolicy associated with an instance of DecisionTable is FIRST or RULE ORDER, the rules that are associated with the DecisionTable SHALL be ordered. The ordering is represented by the explicit numbering of the rules in the diagrammatic representation of the DecisionTable.
+If the `hitPolicy` associated with an instance of `DecisionTable` is `FIRST` or `RULE ORDER`, the `rules` that are associated with the `DecisionTable` SHALL be `ordered`. The ordering is represented by the explicit numbering of the rules in the diagrammatic representation of the `DecisionTable`.
 
-If the hitPolicy associated with an instance of DecisionTable is PRIORITY or OUTPUT ORDER, the outputValue s determine the result as specified in clause [Hit policy](#hit-policy).
+If the `hitPolicy` associated with an instance of `DecisionTable` is `PRIORITY` or `OUTPUT ORDER`, the `outputValue s` determine the result as specified in clause [Hit policy](#hit-policy).
 
-If the hitPolicy that is associated with an instance of DecisionTable is COLLECT, the DecisionTable MAY have an associated aggregation, which is one of the enumerated BuiltinAggregator (see clause [Hit policy](#hit-policy)).
+If the `hitPolicy` that is associated with an instance of `DecisionTable` is `COLLECT`, the `DecisionTable` MAY have an associated `aggregation`, which is one of the enumerated `BuiltinAggregator` (see clause [Hit policy](#hit-policy)).
 
-As a kind of Expression, an instance of DecisionTable has a value, which depends on the outputs of the associated rules, the associated hitPolicy and the associated aggregation, if any. The value of an instance of DecisionTable is determined according to the specification in clause [Decision Table](10_Expression_Language_FEEL.md#decision-table).
+As a kind of `Expression`, an instance of `DecisionTable` has a value, which depends on the outputs of the associated `rules`, the associated `hitPolicy` and the associated `aggregation`, if any. The value of an instance of `DecisionTable` is determined according to the specification in clause [Decision Table](10_Expression_Language_FEEL.md#decision-table).
 
-DecisionTable inherits all the attributes and model associations from Expression. [DecisionTable attributes and model associations](#table-decisiontable-attributes-and-model-associations) presents the additional attributes and model associations of the DecisionTable element.
+`DecisionTable` inherits all the attributes and model associations from `Expression`. [`DecisionTable` attributes and model associations](#table-decisiontable-attributes-and-model-associations) presents the additional attributes and model associations of the `DecisionTable` element.
 
 ###### Table: DecisionTable attributes and model associations
 
@@ -519,38 +519,38 @@ Description
 </th></tr>
 <tr><td>
 
-**input**: InputClause \[\*\]
+**input**: `InputClause` \[\*\]
 
 </td><td>This attributes lists the instances of InputClause that compose this DecisionTable.</td></tr>
 <tr><td>
 
-**output**: OutputClause \[\*\]
+**output**: `OutputClause` \[\*\]
 
 </td><td>This attributes lists the instances of OutputClause that compose this DecisionTable.</td></tr>
 <tr><td>
 
-**annotation**: RuleAnnotationClause \[\*\]
+**annotation**: `RuleAnnotationClause` \[\*\]
 
 </td><td>This attribute lists the instances of RuleAnnotationClause that compose this DecisionTable.</td></tr>
 <tr><td>
 
-**rule**: DecisionRule \[\*\]
+**rule**: `DecisionRule` \[\*\]
 
 </td><td>This attributes lists the instances of DecisionRule that compose this DecisionTable.</td></tr>
 <tr><td>
 
-**hitPolicy:** HitPolicy
+**hitPolicy:** `HitPolicy`
 
 </td><td>
 
-The hit policy that determines the semantics of this DecisionTable.
+The hit policy that determines the semantics of this `DecisionTable`.
 
 Default is: UNIQUE.
 
 </td></tr>
 <tr><td>
 
-**aggregation:** BuiltinAggregator
+**aggregation:** `BuiltinAggregator`
 
 </td><td>If present, this attribute specifies the aggregation function to be applied to the unordered set of values of the applicable rules to determine the value of this DecisionTable when the hitPolicy is COLLECT.</td></tr>
 <tr><td>
@@ -567,13 +567,13 @@ Default is: UNIQUE.
 
 ### Decision Table Input and Output metamodel
 
-In a DecisionTable, an input specifies an inputExpression (the subject) and a number of inputEntries. An output specifies the name and the domain of definition of an output value, a number of outputEntries.
+In a `DecisionTable`, an `input` specifies an `inputExpression` (the subject) and a number of `inputEntries`. An `output` specifies the name and the domain of definition of an output value, a number of `outputEntries`.
 
-The class InputClause is used to model a decision table input, and the class OutputClause is used to model a decision table output, and the class RuleAnnotationClause is used to model a decision table annotation.
+The class `InputClause` is used to model a decision table input, and the class `OutputClause` is used to model a decision table output, and the class `RuleAnnotationClause` is used to model a decision table annotation.
 
-An instance of InputClause is made of an optional inputExpression and an ordered list of inputEntry, which are instances of UnaryTests. An instance of OutputClause optionally references a typeRef, specifying its datatype, and it is made of an ordered list of outputEntry, which are instances of LiteralExpression, and an optional defaultOutputEntry, which is also an instance of LiteralExpression. An instance of RuleAnnotationClause contains a name of type String.
+An instance of `InputClause` is made of an optional `inputExpression` and an ordered list of `inputEntry`, which are instances of `UnaryTests`. An instance of `OutputClause` optionally references a `typeRef`, specifying its datatype, and it is made of an ordered list of `outputEntry`, which are instances of `LiteralExpression`, and an optional `defaultOutputEntry`, which is also an instance of `LiteralExpression`. An instance of `RuleAnnotationClause` contains a name of type String.
 
-When a DecisionTable contains more than one OutputClause, each OutputClause SHALL have a name. When a DecisionTable has a single OutputClause, the OutputClause SHALL NOT have a name. A RuleAnnotationClause SHALL have a name.
+When a `DecisionTable` contains more than one `OutputClause`, each `OutputClause` SHALL have a name. When a `DecisionTable` has a single `OutputClause`, the `OutputClause` SHALL NOT have a name. A `RuleAnnotationClause` SHALL have a name.
 
 [InputClause attributes and model associations](#table-inputclause-attributes-and-model-associations), [OutputClause attributes and model associations](#table-outputclause-attributes-and-model-associations) and [RuleAnnotationClause attributes and model associations](#table-ruleannotationclause-attributes-and-model-associations) present the attributes and model associations of InputClause, OutputClause and RuleAnnotationClause respectively.
 
@@ -618,23 +618,23 @@ RuleAnnotationClause SHALL specify a name that is used as the name of the rule a
 
 ### Decision Rule metamodel
 
-The class DecisionRule is used to model the rules in a decision table (see [Notation](#notation)).
+The class `DecisionRule` is used to model the rules in a decision table (see [Notation](#notation)).
 
-An instance of DecisionRule has an ordered list of inputEntry instances which are instances of UnaryTests, an ordered list of outputEntry instances, which are instances of LiteralExpression, and an ordered list of ruleAnnotations.
+An instance of `DecisionRule` has an ordered list of `inputEntry` instances which are instances of `UnaryTests`, an ordered list of `outputEntry` instances, which are instances of `LiteralExpression`, and an ordered list of `ruleAnnotations`.
 
-In a tabular representation of the containing instance of DecisionTable, the representation of an instance of DecisonRule depends on the orientation of the decision table. For instance, if the decision table is represented horizontally (rules as row, see [Table orientation](#table-orientation)), instances of DecisionRule are represented as rows, with all the inputEntrys represented on the left of all the outputEntrys, and all the ruleAnnotations represented to their right.
+In a tabular representation of the containing instance of `DecisionTable`, the representation of an instance of DecisonRule depends on the orientation of the decision table. For instance, if the decision table is represented horizontally (rules as row, see [Table orientation](#table-orientation)), instances of DecisionRule are represented as rows, with all the inputEntrys represented on the left of all the outputEntrys, and all the ruleAnnotations represented to their right.
 
-By definition, a DecisionRule element that has no inputEntrys is always applicable. Otherwise, an instance of DecisionRule is said to be *applicable* if and only if, all of the DecisionTable’s inputExpression values satisfy their corresponding inputEntry.
+By definition, a `DecisionRule` element that has no inputEntrys is always applicable. Otherwise, an instance of `DecisionRule` is said to be *applicable* if and only if, all of the `DecisionTable`’`s inputExpression` values satisfy their corresponding `inputEntry`.
 
-The inputEntrys are matched in arbitrary order.
+The `inputEntrys` are matched in arbitrary order.
 
-The inputEntry elements SHALL be in the same order as the containing DecisionTable's inputs.
+The `inputEntry` elements SHALL be in the same order as the containing `DecisionTable`'s inputs.
 
-The *ith* inputExpression must satisfy the *ith* inputEntry for all inputEntrys in order for the DecisionRule to *match*, as defined in section [Introduction](#introduction).
+The *ith* `inputExpression` must satisfy the *ith* `inputEntry` for all inputEntrys in order for the `DecisionRule` to *match*, as defined in section [Introduction](#introduction).
 
-The outputEntry elements SHALL be in the same order as the containing DecisionTable's outputs. The *ith* outputEntry SHALL be consistent with the typeRef of the *ith* OutputClause.
+The `outputEntry` elements SHALL be in the same order as the containing `DecisionTable`'s outputs. The *ith* `outputEntry` SHALL be consistent with the `typeRef` of the *ith* `OutputClause`.
 
-The ruleAnnotation elements SHALL be in the same order as the containing DecisionTable's annotations. The *ith* ruleAnnotation refers to the *ith* RuleAnnotationClause.
+The `ruleAnnotation` elements SHALL be in the same order as the containing `DecisionTable`'s annotations. The *ith* `ruleAnnotation` refers to the *ith* `RuleAnnotationClause`.
 
 [DecisionRule attributes and model associations](#table-decisionrule-attributes-and-model-associations) presents the attributes and model associations of the DecisionRule element; [RuleAnnotation attributes and model associations](#table-ruleannotation-attributes-and-model-associations) presents the attributes and model associations of the RuleAnnotation element.
 

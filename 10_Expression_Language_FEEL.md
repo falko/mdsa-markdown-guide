@@ -311,7 +311,7 @@ The 3 cells SHALL be arranged as shown in [Boxed function definition](#table-box
 </tbody>
 </table>
 
-For FEEL functions, denoted by **Kind** FEEL or by omission of **Kind**, the Body SHALL be a FEEL expression that references the parameters. For externally defined functions denoted by **Kind** Java, the Body SHALL be a context as described in [Externally-defined functions](#externally-defined-functions) and the form of the mapping information SHALL be the *java* form. For externally defined functions denoted by **Kind** PMML, the Body SHALL be a context as described in [Externally-defined functions](#externally-defined-functions) and the form of the mapping information SHALL be the *pmml* form. For externally defined functions denoted by **Kind** ONNX, the Body SHALL be a context as described in [Externally-defined functions](#externally-defined-functions) and the form of the mapping information SHALL be the *onnx* form.
+For FEEL functions, denoted by **Kind** `FEEL` or by omission of **Kind**, the Body SHALL be a FEEL expression that references the parameters. For externally defined functions denoted by **Kind** `Java`, the Body SHALL be a context as described in [Externally-defined functions](#externally-defined-functions) and the form of the mapping information SHALL be the *java* form. For externally defined functions denoted by **Kind** `PMML`, the Body SHALL be a context as described in [Externally-defined functions](#externally-defined-functions) and the form of the mapping information SHALL be the *pmml* form. For externally defined functions denoted by **Kind** `ONNX`, the Body SHALL be a context as described in [Externally-defined functions](#externally-defined-functions) and the form of the mapping information SHALL be the *onnx* form.
 
 Formally, the meaning of a boxed function is just the meaning of the function, *i.e.*, FEEL(`funcion(Parameter1, Parameter2, ...) Body`) if the **Kind** is FEEL, and FEEL(`funcion(Parameter1, Parameter2, ...) external Body`) otherwise. The scope includes the context derived from the containing DRG as described in [Execution Semantics of Decision Services](#execution-semantics-of-decision-services).
 
@@ -1585,7 +1585,7 @@ User-defined functions are invoked using the same syntax as other functions (gra
 
 The arguments **n**₁:**e**₁... ,**n**ₘ:**e**ₘ conform to the argument list \[*X₁, ... Xₙ*\] if the function type (**type(e₁)**, ..., **type(eₘ)**) → *U* conforms to (*X₁, ..., Xₙ*) → *U* where *U* is the return type of function *f* (see [Type Conformance](#type-conformance)). The result of applying **f** to the interpreted arguments **n**1:**e**1... *,***n**ₙ:**e**ₙ is determined as follows. If **f** is not a function, or if the arguments do not conform to the argument list, the result of the invocation is **null**. Otherwise, let **c** be a context with entries **n**1:**e**1... *,***n**ₙ:**e**ₙ. The result of the invocation is FEEL(*body, **s’***), where **s'** = insert before(**s**, 1, **c**) (see [List functions](#list-functions)).
 
-Invocable elements (Business Knowledge Models or Decision Services) are invoked using the same syntax as other functions (grammar [function invocation](#rule-function-invocation)). An Invocable is equivalent to a FEEL function whose parameters are the invocable’s inputs (see [Execution Semantics of Decision Services](#execution-semantics-of-decision-services))
+`Invocable` elements (`Business Knowledge Models` or `Decision Services`) are invoked using the same syntax as other functions (grammar [function invocation](#rule-function-invocation)). An `Invocable` is equivalent to a FEEL function whose parameters are the invocable’s inputs (see [Execution Semantics of `Decision Services`](#execution-semantics-of-decision-services))
 
 ##### Externally-defined functions
 
@@ -4115,7 +4115,7 @@ Returns the absolute value of *n*.
 
 *dividend* and *divisor* are numbers, where *divisor* must not be 0 (zero). Returns the remainder of the division of *dividend* by *divisor*. In case either *dividend* or *divisor* is negative, the result has the same sign of the *divisor*.
 
-The modulo function can be expressed as follows:
+The `modulo` function can be expressed as follows:
 
 `modulo (dividend, divisor) = dividend - divisor*floor(dividend/divisor)`.
 
@@ -4834,11 +4834,11 @@ FEEL gives execution semantics to decision services defined in decision models w
 
 Decision service implementations SHALL return a result as described above, and MAY return additional information such as intermediate results, log records, debugging information, error messages, rule annotations, etc. The format of any additional information is left unspecified.
 
-Every FEEL expression in a decision model has execution semantics. LiteralExpression (FEEL text) semantics is defined in [Full FEEL Syntax and Semantics](#full-feel-syntax-and-semantics). Boxed expressions described in [FEEL](#feel) can be mapped to FEEL text and thus also have execution semantics.
+Every FEEL expression in a decision model has execution semantics. `LiteralExpression` (FEEL text) semantics is defined in [Full FEEL Syntax and Semantics](#full-feel-syntax-and-semantics). Boxed expressions described in [FEEL](#feel) can be mapped to FEEL text and thus also have execution semantics.
 
-Recall that a DecisionService is defined by four lists: inputData, inputDecisions, outputDecisions, and encapsulatedDecisions. The lists are not independent and thus not all required to be specified, e.g., each required decision (direct and indirect) of the outputDecisions must be an encapsulatedDecision, an inputDecision, or required by an inputDecision. For simplicity in the following, we assume that all four lists are correctly and completely specified.
+Recall that a `DecisionService` is defined by four lists: `inputData`, `inputDecisions`, `outputDecisions`, and `encapsulatedDecisions`. The lists are not independent and thus not all required to be specified, e.g., each required decision (direct and indirect) of the `outputDecisions` must be an `encapsulatedDecision`, an `inputDecision`, or required by an `inputDecision`. For simplicity in the following, we assume that all four lists are correctly and completely specified.
 
-A DecisionService is given execution semantics by mapping it to a FEEL function *F*. Let S be a DecisionService with input data *id1*, *id2*, ..., input decisions *di1*, *di2*, ..., encapsulated decisions *de1*, *de2*, ..., and output decisions *do1*, *do2*, .... Each input data *idi* has a qualified name *nidᵢ*. Each decision *di* has a qualified name *ndᵢ*and a decision logic expression *ed*. The decisions may have knowledge requirements. In particular the decisions may require BusinessKnowledgeModels *bkm1*, *bkm2*, ... and DecisionServices *s1*, *s2*, .... BusinessKnowledgeModels have qualified names *nbkmᵢ*and encapsulatedLogic *f\_bkmi*. DecisionServices have qualified names *nsi* and equivalent logic *fsᵢ*, where the equivalent logic is defined recursively, binding *si* to S.
+A `DecisionService` is given execution semantics by mapping it to a FEEL function *F*. Let S be a `DecisionService` with input data *id1*, *id2*, ..., input decisions *di1*, *di2*, ..., encapsulated decisions *de1*, *de2*, ..., and output decisions *do1*, *do2*, .... Each input data *idi* has a qualified name *nidᵢ*. Each decision *di* has a qualified name *ndᵢ*and a decision logic expression *ed*. The decisions may have knowledge requirements. In particular the decisions may require BusinessKnowledgeModels *bkm1*, *bkm2*, ... and DecisionServices *s1*, *s2*, .... BusinessKnowledgeModels have qualified names *nbkmᵢ*and encapsulatedLogic *f\_bkmi*. DecisionServices have qualified names *nsi* and equivalent logic *fsᵢ*, where the equivalent logic is defined recursively, binding *si* to S.
 
 The syntax for FEEL function *F* is `funcion(nid₁, nid₂, ..., ndi₁, ndi₂, ... ) C.result`, where *C* is the context `{`
 
@@ -4866,17 +4866,17 @@ XML elements SHALL map to the FEEL semantic domain as specified in section [XML 
 
 ![Expression class diagram](Images/expression-class-diagram-2.svg)
 
-The class Expression is extended to support the four new kinds of boxed expressions introduced by FEEL, namely: Context, FunctionDefinition, Relation and List.
+The class `Expression` is extended to support the four new kinds of boxed expressions introduced by FEEL, namely: `Context`, `FunctionDefinition`, `Relation` and `List`.
 
-Boxed expressions are Expressions that have a standard diagrammatic representation (see clauses [Expressions](07_Relating_Decision_Logic_to_Decision_Requirements.md#expressions) and [Boxed Expressions](#boxed-expressions)). FEEL *contexts*, *function definitions*, *relations* and *lists* SHOULD be modeled as Context, FunctionDefinition, Relation and List elements, respectively, and represented as a boxed expression whenever possible; that is, when they are top-level expressions, since an instance of LiteralExpression cannot contain another Expression element.
+Boxed expressions are Expressions that have a standard diagrammatic representation (see clauses [Expressions](07_Relating_Decision_Logic_to_Decision_Requirements.md#expressions) and [Boxed Expressions](#boxed-expressions)). FEEL *contexts*, *function definitions*, *relations* and *lists* SHOULD be modeled as `Context`, `FunctionDefinition`, `Relation` and `List` elements, respectively, and represented as a boxed expression whenever possible; that is, when they are top-level expressions, since an instance of `LiteralExpression` cannot contain another `Expression` element.
 
 ### Context metamodel
 
-A Context is composed of any number of contextEntrys, which are instances of ContextEntry.
+A `Context` is composed of any number of contextEntrys, which are instances of `ContextEntry`.
 
-A Context element is represented diagrammatically as a **boxed context** (clause [Boxed Context](#boxed-context)). A FEEL *context* (grammar [context](#rule-context) and clause [Context](#context)) SHOULD be modeled as a Context element whenever possible.
+A `Context` element is represented diagrammatically as a **boxed context** (clause [Boxed `Context`](#boxed-context)). A FEEL *context* (grammar [context](#rule-context) and clause [`Context`](#context)) SHOULD be modeled as a `Context` element whenever possible.
 
-Context inherits all the attributes and model associations from Expression. [Context attributes and model association](#table-context-attributes-and-model-association) presents the additional attributes and model associations of the Context element.
+`Context` inherits all the attributes and model associations from `Expression`. [`Context` attributes and model association](#table-context-attributes-and-model-association) presents the additional attributes and model associations of the `Context` element.
 
 ###### Table: Context attributes and model association
 
@@ -4886,9 +4886,9 @@ Context inherits all the attributes and model associations from Expression. [Con
 
 ### ContextEntry metamodel
 
-The class ContextEntry is used to model FEEL *context entries* when a *context* is modeled as a Context element. ContextEntry is a specialization of DMNElement, from which it inherits the optional id, description, and label attributes.
+The class `ContextEntry` is used to model FEEL *context entries* when a *context* is modeled as a `Context` element. `ContextEntry` is a specialization of `DMNElement`, from which it inherits the optional `id`, `description`, and `label` attributes.
 
-An instance of ContextEntry is composed of an optional variable, which is an InformationItem element whose name is the *key* in the *context entry*, and of a value, which is the instance of Expression that models the *expression* in the *context entry*.
+An instance of `ContextEntry` is composed of an optional `variable`, which is an `InformationItem` element whose `name` is the *key* in the *context entry*, and of a `value`, which is the instance of `Expression` that models the *expression* in the *context entry*.
 
 [ContexEntry attributes and model associations](#table-contexentry-attributes-and-model-associations) presents the attributes and model associations of the ContextEntry element.
 
@@ -4906,29 +4906,29 @@ Description
 </th></tr>
 <tr><td>
 
-**variable**: InformationItem \[0..1\]
+**variable**: `InformationItem` \[0..1\]
 
 </td><td>
 
-The instance of InformationItem that is contained in this ContextEntry, and whose name is the *key* in the modeled *context* *entry*
+The instance of `InformationItem` that is contained in this `ContextEntry`, and whose name is the *key* in the modeled *context* *entry*
 
 </td></tr>
 <tr><td>
 
-**value**: Expression
+**value**: `Expression`
 
 </td><td>
 
-The instance of Expression that is the *expression* in this ContextEntry
+The instance of `Expression` that is the *expression* in this ContextEntry
 
 </td></tr>
 </table>
 
 ### FunctionDefinition metamodel
 
-A FunctionDefinition has formalParameters and a body. A FunctionDefinition element is represented diagrammatically as a **boxed function**, as described in clause. A FEEL *function definition* (grammar [function definition](#rule-function-definition) and clause [Semantic mappings](#semantic-mappings)) SHOULD be modeled as a FunctionDefinition element whenever possible.
+A `FunctionDefinition` has formalParameters and a `body`. A `FunctionDefinition` element is represented diagrammatically as a **boxed function**, as described in clause. A FEEL *function definition* (grammar [function definition](#rule-function-definition) and clause [Semantic mappings](#semantic-mappings)) SHOULD be modeled as a `FunctionDefinition` element whenever possible.
 
-FunctionDefinition inherits all the attributes and model associations from Expression. [FunctionDefinition attributes and model associations](#table-functiondefinition-attributes-and-model-associations) presents the additional attributes and model associations of the Function Definition element.
+`FunctionDefinition` inherits all the attributes and model associations from `Expression`. [`FunctionDefinition` attributes and model associations](#table-functiondefinition-attributes-and-model-associations) presents the additional attributes and model associations of the `Function Definition` element.
 
 ###### Table: FunctionDefinition attributes and model associations
 
@@ -4944,12 +4944,12 @@ Description
 </th></tr>
 <tr><td>
 
-**FormalParameter**: InformationItem \[\*\]
+**FormalParameter**: `InformationItem` \[\*\]
 
 </td><td>This attributes lists the instances of InformationItem that are the parameters of this Context.</td></tr>
 <tr><td>
 
-**body**: Expression \[0..1\]
+**body**: `Expression` \[0..1\]
 
 </td><td>
 
@@ -4964,7 +4964,7 @@ The instance of Expression that is the body in this FunctionDefinition
 
 </td><td>
 
-The kind attribute defines the type of the FunctionDefinition.
+The kind attribute defines the type of the `FunctionDefinition`.
 
 The default value is FEEL. Supported values also include Java, ONNX and PMML
 
@@ -4973,9 +4973,9 @@ The default value is FEEL. Supported values also include Java, ONNX and PMML
 
 ### List metamodel
 
-A List is simply a list of element, which are instances of Expressions. A List element is represented diagrammatically as a **boxed list**, as described in clause [Boxed List](#boxed-list). A FEEL *list* (grammar [list](#rule-list) and clause [Semantic mappings](#semantic-mappings)) SHOULD be modeled as a List element whenever possible.
+A `List` is simply a list of `element`, which are instances of Expressions. A `List` element is represented diagrammatically as a **boxed list**, as described in clause [Boxed `List`](#boxed-list). A FEEL *list* (grammar [list](#rule-list) and clause [Semantic mappings](#semantic-mappings)) SHOULD be modeled as a `List` element whenever possible.
 
-List inherits all the attributes and model associations from Expression. [List attributes and model associations](#table-list-attributes-and-model-associations) presents the additional attributes and model associations of the List element.
+`List` inherits all the attributes and model associations from `Expression`. [`List` attributes and model associations](#table-list-attributes-and-model-associations) presents the additional attributes and model associations of the `List` element.
 
 ###### Table: List attributes and model associations
 
@@ -4985,9 +4985,9 @@ List inherits all the attributes and model associations from Expression. [List a
 
 ### Relation metamodel
 
-A Relation is convenient shorthand for a list of similar contexts. A Relation has a column instead of repeated ContextEntrys, and a List is used for every row, with one of the List’s expression for each column value.
+A `Relation` is convenient shorthand for a list of similar contexts. A `Relation` has a `column` instead of repeated ContextEntrys, and a `List` is used for every `row`, with one of the `List`’s `expression` for each column value.
 
-Relation inherits all the attributes and model associations from Expression. [Relation attributes and model associations](#table-relation-attributes-and-model-associations) presents the additional attributes and model associations of the Relation element.
+`Relation` inherits all the attributes and model associations from `Expression`. [`Relation` attributes and model associations](#table-relation-attributes-and-model-associations) presents the additional attributes and model associations of the `Relation` element.
 
 ###### Table: Relation attributes and model associations
 
@@ -4998,9 +4998,9 @@ Relation inherits all the attributes and model associations from Expression. [Re
 
 ### Conditional metamodel
 
-A Conditional is a visual way to express an if statement.
+A `Conditional` is a visual way to express an if statement.
 
-Conditional inherits all the attributes and model associations from Expression. [Conditional attributes and model associations](#table-conditional-attributes-and-model-associations) presents the additional attributes and model associations of the Conditional element.
+Conditional inherits all the attributes and model associations from `Expression`. [Conditional attributes and model associations](#table-conditional-attributes-and-model-associations) presents the additional attributes and model associations of the Conditional element.
 
 ###### Table: Conditional attributes and model associations
 
@@ -5012,7 +5012,7 @@ Conditional inherits all the attributes and model associations from Expression. 
 
 ### ChildExpression metamodel
 
-A ChildExpression is used to hold an expression inside a node. [ChildExpression attributes and model associations](#table-childexpression-attributes-and-model-associations) presents the attributes of a ChildExpression.
+A `ChildExpression` is used to hold an expression inside a node. [`ChildExpression` attributes and model associations](#table-childexpression-attributes-and-model-associations) presents the attributes of a `ChildExpression`.
 
 ###### Table: ChildExpression attributes and model associations
 
@@ -5033,20 +5033,20 @@ Description
 </td><td>Optional identifier for this element. SHALL be unique within its containing Definitions element.</td></tr>
 <tr><td>
 
-**value**: Expression
+**value**: `Expression`
 
 </td><td>
 
-The instance of Expression that is the expression in this ChildExpression
+The instance of `Expression` that is the expression in this ChildExpression
 
 </td></tr>
 </table>
 
 ### Filter metamodel
 
-A Filter is a visual way to express list filtering.
+A `Filter` is a visual way to express list filtering.
 
-Filter inherits all the attributes and model associations from Expression. [Filter attributes and model associations](#table-filter-attributes-and-model-associations) presents the additional attributes and model associations of the Filter element.
+`Filter` inherits all the attributes and model associations from `Expression`. [`Filter` attributes and model associations](#table-filter-attributes-and-model-associations) presents the additional attributes and model associations of the `Filter` element.
 
 ###### Table: Filter attributes and model associations
 
@@ -5057,9 +5057,9 @@ Filter inherits all the attributes and model associations from Expression. [Filt
 
 ### Iterator metamodel
 
-An Iterator is the abstract class for all boxed iteration.
+An `Iterator` is the abstract class for all boxed iteration.
 
-Iterator inherits all the attributes and model associations from Expression. [Iterator attributes and model associations](#table-iterator-attributes-and-model-associations) presents the additional attributes and model associations of the Iterator element.
+`Iterator` inherits all the attributes and model associations from `Expression`. [`Iterator` attributes and model associations](#table-iterator-attributes-and-model-associations) presents the additional attributes and model associations of the `Iterator` element.
 
 ###### Table: Iterator attributes and model associations
 
@@ -5070,7 +5070,7 @@ Iterator inherits all the attributes and model associations from Expression. [It
 
 ### For metamodel
 
-A For is a representation of a loop.
+A `For` is a representation of a loop.
 
 For inherits all the attributes and model associations from Iterator. [For attributes and model associations](#table-for-attributes-and-model-associations) presents the additional attributes and model associations of the For element.
 
@@ -5082,9 +5082,9 @@ For inherits all the attributes and model associations from Iterator. [For attri
 
 ### Quantified metamodel
 
-A Quantified is an abstraction of an expression that is evaluated on each item of a collection.
+A `Quantified` is an abstraction of an expression that is evaluated on each item of a collection.
 
-Quantified inherits all the attributes and model associations from Iterator. [For attributes and model associations](#table-for-attributes-and-model-associations) presents the additional attributes and model associations of Quantified.
+`Quantified` inherits all the attributes and model associations from `Iterator`. [For attributes and model associations](#table-for-attributes-and-model-associations) presents the additional attributes and model associations of `Quantified`.
 
 ###### Table: Quantified attributes and model associations
 
@@ -5094,15 +5094,15 @@ Quantified inherits all the attributes and model associations from Iterator. [Fo
 
 ### Every metamodel
 
-Every is an expression where all “satisfies” needs to be true for it to return true.
+`Every` is an expression where all “satisfies” needs to be true for it to return true.
 
-Every inherits all the attributes and model associations of Quantified.
+`Every` inherits all the attributes and model associations of `Quantified`.
 
 ### Some metamodel
 
-Some is an expression where at least one of the “satisfies” needs to be true for it to return true.
+`Some` is an expression where at least one of the “satisfies” needs to be true for it to return true.
 
-Some inherits all the attributes and model associations of Quantified.
+`Some` inherits all the attributes and model associations of `Quantified`.
 
 ## Examples
 
@@ -5181,7 +5181,7 @@ This is a complex "one-liner" that will be useful to expand into constituent sub
 
 > • built-in: `sum`
 >
-> o path expression ending in `.weight`
+> `o` path expression ending in `.weight`
 >
 > ▪ filter: `[record date > date("2011-01-01 ")]`
 >

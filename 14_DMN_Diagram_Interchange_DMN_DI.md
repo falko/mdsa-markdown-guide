@@ -26,9 +26,9 @@ Clause [DMN Diagram Interchange Meta-Model](#dmn-diagram-interchange-meta-model)
 
 ### Overview
 
-The DMN DI is an instance of the OMG DI meta-model. The basic concept of DMN DI, as with DI in general, is that serializing a diagram \[DMNDiagram\] for interchange requires the specification of a collection of shapes \[DMNShape\] and edges \[DMNEdge\].
+The DMN DI is an instance of the OMG DI meta-model. The basic concept of DMN DI, as with DI in general, is that serializing a diagram \[`DMNDiagram`\] for interchange requires the specification of a collection of shapes \[`DMNShape`\] and edges \[`DMNEdge`\].
 
-The DMN DI classes only define the visual properties used for depiction. All other properties that are REQUIRED for the unambiguous depiction of the **DMN** element are derived from the referenced **DMN** element \[dmnElementRef\].
+The DMN DI classes only define the visual properties used for depiction. All other properties that are REQUIRED for the unambiguous depiction of the **DMN** element are derived from the referenced **DMN** element \[`dmnElementRef`\].
 
 **DMN** diagrams may be an incomplete or partial depiction of the content of the **DMN** model. Some **DMN** elements from a **DMN** model may not be present in any of the diagram instances being interchanged.
 
@@ -38,7 +38,7 @@ DMN DI does not directly provide for any containment concept. The DMNDiagram is 
 
 ![DMNDI](Images/dmndi.svg)
 
-The class DMNDI is a container for the shared DMNStyle and all the DMNDiagram defined in a Definitions.
+The class `DMNDI` is a container for the shared `DMNStyle` and all the `DMNDiagram` defined in a `Definitions`.
 
 ###### Table: DMNDI attributes
 
@@ -51,15 +51,15 @@ The class DMNDI is a container for the shared DMNStyle and all the DMNDiagram de
 
 ![DMNDiagram](Images/dmndiagram.svg)
 
-The class DMNDiagram specializes DI::Diagram. It is a kind of Diagram that represents a depiction of all or part of a **DMN** model.
+The class `DMNDiagram` specializes `DI::Diagram`. It is a kind of Diagram that represents a depiction of all or part of a **DMN** model.
 
-DMNDiagram is the container of DMNDiagramElement (DMNShape(s) and DMNEdge(s)). DMNDiagram cannot include other DMNDiagram.
+`DMNDiagram` is the container of `DMNDiagramElement` (DMNShape(s) and DMNEdge(s)). `DMNDiagram` cannot include other `DMNDiagram`.
 
-A DMNDiagram can define a DMNStyle locally and/or it can refer to a shared one defined in the DMNDI. Properties defined in the local style overrides the one in the referenced shared style. That combined style (shared and local) is the default style for all the DMNDiagramElement contained in this DMNDiagram.
+A `DMNDiagram` can define a `DMNStyle` locally and/or it can refer to a shared one defined in the DMNDI. Properties defined in the local style overrides the one in the referenced shared style. That combined style (shared and local) is the default style for all the `DMNDiagramElement` contained in this `DMNDiagram`.
 
-The DMNDiagram class represents a two-dimensional surface with an origin of (0, 0) at the top left corner. This means that the x and y axes have increasing coordinates to the right and bottom. Only positive coordinates are allowed for diagram elements that are nested in a DMNDiagram.
+The `DMNDiagram` class represents a two-dimensional surface with an origin of (0, 0) at the top left corner. This means that the x and y axes have increasing coordinates to the right and bottom. Only positive coordinates are allowed for diagram elements that are nested in a `DMNDiagram`.
 
-The DMNDiagram has the following attributes.
+The `DMNDiagram` has the following attributes.
 
 ###### Table: DMNDiagram attributes
 
@@ -104,12 +104,12 @@ The resolution of the diagram expressed in user units per inch. Default is 300
 </td><td>If the DMNShape depicts an Input Data element then it is represented either using the paper sheet symbol, harmonized with BPMN and CMMN notations (true) or using the backwards compatible oval symbol (false).</td></tr>
 <tr><td>
 
-**sharedStyle**: DMNStyle\[0.. 1\]
+**sharedStyle**: `DMNStyle`\[0.. 1\]
 
 </td><td>A reference to a DMNStyle defined in the DMNDI that serves as the default styling of the DMNDiagramElement in this DMNDiagram.</td></tr>
 <tr><td>
 
-**localStyle**: DMNStyle \[0..1\]
+**localStyle**: `DMNStyle` \[0..1\]
 
 </td><td>A DMNStyle that defines the default styling for this diagram. Properties defined in that style override the ones in the sharedStyle.</td></tr>
 <tr><td>
@@ -121,15 +121,15 @@ The resolution of the diagram expressed in user units per inch. Default is 300
 
 ### DMNDiagramElement \[Class\]
 
-![DMNDiagramElement](Images/dmndiagramelement.svg)
+![`DMNDiagramElement`](Images/dmndiagramelement.svg)
 
-The DMNDiagramElement class is contained by the DMNDiagram and is the base class for DMNShape and DMNEdge.
+The `DMNDiagramElement` class is contained by the `DMNDiagram` and is the base class for `DMNShape` and `DMNEdge`.
 
-DMNDiagramElement inherits its styling from its parent DMNDiagram. In addition, it can refer to one of the shared DMNStyle defined in the DMNDI and/or it can define a local style. See clause 13.4.9 for more details on styling.
+`DMNDiagramElement` inherits its styling from its parent `DMNDiagram`. In addition, it can refer to one of the shared `DMNStyle` defined in the DMNDI and/or it can define a local style. See clause 13.4.9 for more details on styling.
 
-DMNDiagramElement MAY also contain a DMNLabel when it has a visible text label. If no DMNLabel is defined, the DMNDiagramElement should be depicted without a label.
+`DMNDiagramElement` MAY also contain a `DMNLabel` when it has a visible text label. If no `DMNLabel` is defined, the `DMNDiagramElement` should be depicted without a label.
 
-DMNDiagramElement has the following attributes:
+`DMNDiagramElement` has the following attributes:
 
 ###### Table: DMNDiagramElement attributes
 
@@ -144,13 +144,13 @@ DMNDiagramElement has the following attributes:
 
 ![DMNShape](Images/dmnshape.svg)
 
-The DMNShape class specializes DI::Shape and DMNDiagramElement. It is a kind of Shape that depicts a DMNElement from the DMN model.
+The `DMNShape` class specializes DI::Shape and `DMNDiagramElement`. It is a kind of Shape that depicts a `DMNElement` from the DMN model.
 
-DMNShape represents a Decision, a Business Knowledge Model, an Input Data element, a Knowledge Source, a Decision Service or a Text Annotation that is depicted on the diagram.
+`DMNShape` represents a Decision, a Business Knowledge Model, an Input Data element, a Knowledge Source, a Decision Service or a Text Annotation that is depicted on the diagram.
 
 DMNShape has three additional properties (isListedInputData, isCollapsed and decisionServiceDividerLine) that are used to further specify the appearance of some shapes that cannot be deduced from the DMN model.
 
-DMNShape extends DI::Shape and DMNDiagramElement and has the following attributes:
+`DMNShape` extends `DI::Shape` and `DMNDiagramElement` and has the following attributes:
 
 ###### Table: DMNShape attributes
 
@@ -171,7 +171,7 @@ Description
 </td><td>The Bounds of the shape relative to the origin of its parent DMNDiagram. The Bounds MUST be specified.</td></tr>
 <tr><td>
 
-**dmnElementRef**: DMNElement \[1\]
+**dmnElementRef**: `DMNElement` \[1\]
 
 </td><td>A reference to a Decision, a Business Knowledge Model, an Input Data element, a Knowledge Source, a Decision Service, a Group or a Text Annotation MUST be specified.</td></tr>
 <tr><td>
@@ -195,11 +195,11 @@ Description
 
 ![DMNEdge](Images/dmnedge.svg)
 
-The DMNEdge class specializes DI::Edge and DMNDiagramElement. It is a kind of Edge that can depict a relationship between two **DMN** model elements.
+The `DMNEdge` class specializes `DI::Edge` and `DMNDiagramElement`. It is a kind of Edge that can depict a relationship between two **DMN** model elements.
 
-DMNEdge are used to depict Requirements or Associations in the **DMN** model. Since DMNDiagramElement might be depicted more than once, sourceElement and targetElement attributes allow to determine to which depiction a DMNEdge is connected. When DMNEdge has a source, its sourceModelElement MUST refer to the DMNDiagramElement it starts from. That DMNDiagramElement MUST resolved to the DMNElement that is the actual source of the Requirement or Association. For Requirement, this is the required DMNElement. When it has a target, its targetModelElement MUST refer to the DMNDiagramElement where it ends. That DMNDiagramElement MUST resolved to the DMNElement that is the actual target of the Requirement or Association. For Requirement, this is the DMNElement holding it.
+`DMNEdge` are used to depict Requirements or Associations in the **DMN** model. Since `DMNDiagramElement` might be depicted more than once, sourceElement and targetElement attributes allow to determine to which depiction a `DMNEdge` is connected. When `DMNEdge` has a source, its sourceModelElement MUST refer to the `DMNDiagramElement` it starts from. That `DMNDiagramElement` MUST resolved to the DMNElement that is the actual source of the Requirement or Association. For Requirement, this is the required DMNElement. When it has a target, its targetModelElement MUST refer to the `DMNDiagramElement` where it ends. That `DMNDiagramElement` MUST resolved to the DMNElement that is the actual target of the Requirement or Association. For Requirement, this is the DMNElement holding it.
 
-DMNEdge extends DI::Edge and has the following properties:
+`DMNEdge` extends `DI::Edge` and has the following properties:
 
 ###### Table: DMNEdge attributes
 
@@ -215,22 +215,22 @@ Description
 </th></tr>
 <tr><td>
 
-**wayPoints**: DC::Point \[2..\*\]
+**wayPoints**: `DC::Point` \[2..\*\]
 
 </td><td>A list of points relative to the origin of its parent DMNDiagram that specifies the connected line segments of the edge. At least two (2) waypoints MUST be specified.</td></tr>
 <tr><td>
 
-**dmnElementRef**: DMNElement \[1\]
+**dmnElementRef**: `DMNElement` \[1\]
 
 </td><td>A reference to an InformationRequirement, KnowledgeRequirement, AuthorityRequirement or Association.</td></tr>
 <tr><td>
 
-**sourceElement**: DMNDiagramElement\[0.. 1\]
+**sourceElement**: `DMNDiagramElement`\[0.. 1\]
 
 </td><td>The actual DMNDiagramElement this DMNEdge is connecting from. MUST be specified when the DMNEdge has a source.</td></tr>
 <tr><td>
 
-**targetElement**: DMNDiagramElement\[0.. 1\]
+**targetElement**: `DMNDiagramElement`\[0.. 1\]
 
 </td><td>The actual DMNDiagramElement this DMNEdge is connecting to. MUST be specified when the DMNEdge has a target.</td></tr>
 </table>
@@ -239,11 +239,11 @@ Description
 
 ![DMNLabel](Images/dmnlabel.svg)
 
-DMNLabel represents the depiction of some textual information about a DMN element.
+`DMNLabel` represents the depiction of some textual information about a DMN element.
 
-A DMN label is not a top-level element but is always nested inside either a DMNShape or a DMNEdge. It does not have its own reference to a **DMN** element but rather inherits that reference from its parent DMNShape or DMNEdge. The textual information depicted by the label is derived from the name attribute of the referenced DMNElement.
+A DMN label is not a top-level element but is always nested inside either a `DMNShape` or a `DMNEdge`. It does not have its own reference to a **DMN** element but rather inherits that reference from its parent `DMNShape` or `DMNEdge`. The textual information depicted by the label is derived from the name attribute of the referenced `DMNElement`.
 
-DMNLabel extends DI::Shape and has the following properties:
+`DMNLabel` extends `DI::Shape` and has the following properties:
 
 ###### Table: DMNLabel attributes
 
@@ -256,37 +256,37 @@ DMNLabel extends DI::Shape and has the following properties:
 
 ![DMNStyle](Images/dmnstyle.svg)
 
-DMNStyle specializes DC::Style. It is a kind of Style that provides appearance options for a DMNDiagramElement.
+`DMNStyle` specializes `DC::Style`. It is a kind of Style that provides appearance options for a DMNDiagramElement.
 
-DMNStyle is used to keep some non-normative visual attributes such as colors and font. DMN doesn’t give any semantic to color and font styling, but tools can decide to use them and interchange them.
+`DMNStyle` is used to keep some non-normative visual attributes such as colors and font. DMN doesn’t give any semantic to color and font styling, but tools can decide to use them and interchange them.
 
-DMNDiagramElement style is calculated by percolating up DMNStyle attributes defined at a different level of the hierarchy. Each attribute is considered independently (meaning that a DMNStyle attribute can be individually overloaded). The precedence rules are as follow:
+`DMNDiagramElement` style is calculated by percolating up `DMNStyle` attributes defined at a different level of the hierarchy. Each attribute is considered independently (meaning that a `DMNStyle` attribute can be individually overloaded). The precedence rules are as follow:
 
-- The DMNStyle defined by the localStyle attribute of the DMNDiagramElement
+- The `DMNStyle` defined by the localStyle attribute of the `DMNDiagramElement`
 
-- The DMNStyle referenced by the sharedStyle attribute of the DMNDiagramElement
+- The `DMNStyle` referenced by the sharedStyle attribute of the `DMNDiagramElement`
 
-- The DMNStyle defined by the localStyle attribute of the parent DMNDiagram
+- The `DMNStyle` defined by the localStyle attribute of the parent `DMNDiagram`
 
-- The DMNStyle referenced by the sharedStyle attribute of the parent DMNDiagram
+- The `DMNStyle` referenced by the sharedStyle attribute of the parent `DMNDiagram`
 
 The default attribute value defined in [DMNStyle attributes](#table-dmnstyle-attributes) (DMNStyle attributes).
 
 For example, let’s say we have the following:
 
-- DMNDiagramElement has a local DMNStyle that specifies the fillColor and strokeColor
+- `DMNDiagramElement` has a local `DMNStyle` that specifies the fillColor and strokeColor
 
-- Its parent DMNDiagram defines a local DMNStyle that specifies the fillColor and fontColor
+- Its parent `DMNDiagram` defines a local `DMNStyle` that specifies the fillColor and fontColor
 
-Then the resulting DMNDiagramElement should use:
+Then the resulting `DMNDiagramElement` should use:
 
-- The fillColor and strokeColor defined at the DMNDiagramElement level (as they are defined locally).
+- The fillColor and strokeColor defined at the `DMNDiagramElement` level (as they are defined locally).
 
-- The fontColor defined at the DMNDiagram level (as the fillColor was overloaded locally).
+- The fontColor defined at the `DMNDiagram` level (as the fillColor was overloaded locally).
 
-- All other DMNStyle attributes would have their default values.
+- All other `DMNStyle` attributes would have their default values.
 
-DMNStyle extends DC::Style and has the following properties:
+`DMNStyle` extends `DC::Style` and has the following properties:
 
 ###### Table: DMNStyle attributes
 
@@ -315,7 +315,7 @@ A unique id for this style so it can be referenced. Only styles defined in the D
 
 </td><td>
 
-The color use to fill the shape. Doesn’t apply to DMNEdge.
+The color use to fill the shape. Doesn’t apply to `DMNEdge`.
 
 Default is white.
 
@@ -362,20 +362,20 @@ Default is white.
 </td><td>If the text should be stroke through. Default is false.</td></tr>
 <tr><td>
 
-**labelHorizontalAlignment**: AlignmentKind \[0..1\]
+**labelHorizontalAlignment**: `AlignmentKind` \[0..1\]
 
 </td><td>
 
-How text should be positioned horizontally within the Label bounds. Default depends of the DMNDiagramElement the label is attached to (see [Notation Depiction Library and Abstract Element Resolutions](#notation-depiction-library-and-abstract-element-resolutions)).
+How text should be positioned horizontally within the Label bounds. Default depends of the `DMNDiagramElement` the label is attached to (see [Notation Depiction Library and Abstract Element Resolutions](#notation-depiction-library-and-abstract-element-resolutions)).
 
 </td></tr>
 <tr><td>
 
-**label VerticalAlignment**: AlignmentKind \[0..1\]
+**label VerticalAlignment**: `AlignmentKind` \[0..1\]
 
 </td><td>
 
-How the text should be positioned vertically inside the Label bounds. Default depends of the DMNDiagramElement the label is attached to (see [Notation Depiction Library and Abstract Element Resolutions](#notation-depiction-library-and-abstract-element-resolutions)). Start means “top” and end means “bottom”.
+How the text should be positioned vertically inside the Label bounds. Default depends of the `DMNDiagramElement` the label is attached to (see [Notation Depiction Library and Abstract Element Resolutions](#notation-depiction-library-and-abstract-element-resolutions)). Start means “top” and end means “bottom”.
 
 </td></tr>
 </table>
@@ -384,23 +384,23 @@ How the text should be positioned vertically inside the Label bounds. Default de
 
 As a notation, **DMN** specifies the depiction for each of the **DMN** elements.
 
-Serializing a **DMN** diagram for interchange requires the specification of a collection of DMNShape(s) (see [DMNEdge \[Class\]](#dmnedge-class)) and DMNEdge(s) (see [DMNLabel \[Class\]](#dmnlabel-class)) in the DMNDiagram (see [DMNDiagramElement \[Class\]](#dmndiagramelement-class)). The DMNShape(s) and DMNEdge(s) attributes must be populated in such a way as to allow the unambiguous rendering of the DMN diagram by the receiving party. More specifically, the DMNShape(s) and DMNEdge(s) MUST reference **DMN** model elements. If no DMNElement is referenced or if the reference is invalid, it is expected that this shape or edge should not be depicted.
+Serializing a **DMN** diagram for interchange requires the specification of a collection of `DMNShape`(s) (see [`DMNEdge` \[Class\]](#dmnedge-class)) and `DMNEdge`(s) (see [DMNLabel \[Class\]](#dmnlabel-class)) in the `DMNDiagram` (see [DMNDiagramElement \[Class\]](#dmndiagramelement-class)). The `DMNShape`(s) and `DMNEdge`(s) attributes must be populated in such a way as to allow the unambiguous rendering of the DMN diagram by the receiving party. More specifically, the `DMNShape`(s) and `DMNEdge`(s) MUST reference **DMN** model elements. If no `DMNElement` is referenced or if the reference is invalid, it is expected that this shape or edge should not be depicted.
 
-When rendering a **DMN** diagram, the correct depiction of a DMNShape or DMNEdge depends mainly on the referenced **DMN** model element and its particular attributes and/or references. The purpose of this clause is to: provide a library of the **DMN** element depictions, and to provide an unambiguous resolution between the referenced **DMN** model element \[DMNElement\] and their depiction. Depiction resolution tables are provided below for both DMNShape (see [DMNShape Resolution](#dmnshape-resolution)) and DMNEdge (see [DMNEdge Resolution](#dmnedge-resolution)).
+When rendering a **DMN** diagram, the correct depiction of a `DMNShape` or `DMNEdge` depends mainly on the referenced **DMN** model element and its particular attributes and/or references. The purpose of this clause is to: provide a library of the **DMN** element depictions, and to provide an unambiguous resolution between the referenced **DMN** model element \[`DMNElement`\] and their depiction. Depiction resolution tables are provided below for both `DMNShape` (see [`DMNShape` Resolution](#dmnshape-resolution)) and `DMNEdge` (see [`DMNEdge` Resolution](#dmnedge-resolution)).
 
 ### Labels
 
-Both DMNShape and DMNEdge may have labels (its name attribute) placed on the shape/edge, or above or below the shape/edge, in any direction or location, depending on the preference of the modeler or modeling tool vendor.
+Both `DMNShape` and `DMNEdge` may have labels (its name attribute) placed on the shape/edge, or above or below the shape/edge, in any direction or location, depending on the preference of the modeler or modeling tool vendor.
 
-Labels are optional for DMNShape and DMNEdge. When there is a label, the position of the label is specified by the bounds of the DMNLabel of the DMNShape or DMNEdge. Simply put, label visibility is defined by the presence of the DMNLabel element.
+Labels are optional for `DMNShape` and `DMNEdge`. When there is a label, the position of the label is specified by the bounds of the `DMNLabel` of the `DMNShape` or `DMNEdge`. Simply put, label visibility is defined by the presence of the `DMNLabel` element.
 
-The bounds of the DMNLabel are optional and always relative to the containing DMNDiagram's origin point. The depiction resolution tables provided below exemplify default label positions if no bounds are provided for the DMNLabel (for DMNShape kinds (see [DMNShape Resolution](#dmnshape-resolution)) and DMNEdge kinds (see [DMNEdge Resolution](#dmnedge-resolution))).
+The bounds of the `DMNLabel` are optional and always relative to the containing `DMNDiagram`'s origin point. The depiction resolution tables provided below exemplify default label positions if no bounds are provided for the `DMNLabel` (for `DMNShape` kinds (see [`DMNShape` Resolution](#dmnshape-resolution)) and `DMNEdge` kinds (see [`DMNEdge` Resolution](#dmnedge-resolution))).
 
-When the DMNLabel is contained in a DMNShape, the text to display is the name of the DMNElement.
+When the `DMNLabel` is contained in a `DMNShape`, the text to display is the name of the `DMNElement`.
 
 ### DMNShape Resolution
 
-DMNShape can be used to represent a Decision, a Business Knowledge Model, an Input Data element, a Knowledge Source, a Text Annotation, a Group, and a Decision Service.
+`DMNShape` can be used to represent a Decision, a Business Knowledge Model, an Input Data element, a Knowledge Source, a Text Annotation, a Group, and a Decision Service.
 
 #### Decision
 
@@ -520,7 +520,7 @@ If the set of output decisions is smaller than the set of encapsulated decisions
 
 #### Association
 
-When the DMNEdge depicts an Association, its DMNElement MUST be specified.
+When the `DMNEdge` depicts an Association, its `DMNElement` MUST be specified.
 
 ###### Table: Depiction Resolution of Association
 
