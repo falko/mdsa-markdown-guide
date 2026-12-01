@@ -27,6 +27,7 @@ as tables or text boxes.
 | `unnumbered.py` | Lists headings whose numbering Word switched off |
 | `subscripts.py` | Marks runs that Word shows as subscripts only by a smaller font (e₁) |
 | `docx2md.lua` | Pandoc filter that writes the clause files: captions, figures, tables, references as links, grammars, code, file splitting |
+| `restore-code.py` | After the conversion: names that Word sets in Courier in running text (metamodel classes and attributes) as inline code |
 | `images.py` | Writes the images: SVGs, PNG/JPEG wrapped in SVG, Word groups combined, figures cut from the PDF |
 
 ## DMN-specific parts
@@ -79,6 +80,7 @@ hand or by agents in DMN. Effort estimates are for an agent.
 | Notation tables | Word tables captioned as figures are cut from the PDF as images | A profile hook that writes them as notation tables (needs cell shading and borders from the docx XML) | medium–large |
 | Code | Language only by file (`feel`); XML in prose stays escaped text | ```` ```xml ```` for XML (also runs of quoted XML lines), `<elem>` in prose as inline code, ASCII in all code, a profile hook for FEEL | medium |
 | Grammars | Alternatives `-a`, `-b`; unreferenced anchors removed; typed start numbers ("45."); Grammar Rule columns not linked | Anchors on every rule, `-i`, `-ii`; always `1.`; Grammar Rule cells as number links; accept "49c" | small–medium |
+| Code in running text | Courier runs (metamodel names) become plain text | `restore-code.py` restores them afterwards; part of the converter instead | small |
 | Characters | No list of characters without a glyph | Report them per text and code; draft `\newunicodechar` lines and one `literate` list | small |
 | Word line breaks | Two trailing spaces; split paragraphs and list items stay split | Join and log | medium |
 | Links glued to the next word | Not handled | Insert a space and log | small |
