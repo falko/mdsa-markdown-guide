@@ -23,6 +23,10 @@ noted ("fixed in the Markdown").
 - **"Output label" vs "output label"**: capitalised in Figures 8-5, 8-7, 8-9, 8-15 and 8-16, lower case in 8-12 to 8-14.
 - **"OrderSize" vs "Ordersize"**: Figure 8-6 writes "OrderSize", Figures 8-8, 8-10 and 8-11 "Ordersize".
 
+## Clause 6
+
+- **Decision metamodel (business context)**: "any number of `impactedPerformance Indicators`, which are instances of `Performance Indicator`": the attribute is `impactedPerformanceIndicator` (as in the table of `Decision` attributes), and the BMM class `PerformanceIndicator`. Kept as published.
+
 ## Figures in Clause 7
 
 - **Figure 7-5** ("Boxed invocation"): the "..." row comes between parameter 1 and parameter 2 instead of between parameter 2 and parameter n, unlike Figure 10-4.
