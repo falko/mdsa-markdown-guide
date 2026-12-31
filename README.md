@@ -90,6 +90,11 @@ Everything the guide describes, and in addition:
   code as FEEL, unless it starts with `<` (XML). In HTML table cells, write
   `<code>...</code>`. FEEL in decision tables and boxed expressions is plain
   text. Code blocks are ```` ```feel ```` or ```` ```xml ````.
+- **Names of the metamodel** (`ItemDefinition`, `typeRef`) are inline code in
+  running text. `make check` warns where they are not, and about names that are
+  nearly one of the metamodel, with the list `metamodel-names.txt`. After a
+  change of the XMI or XSD files, regenerate it with `check-names.py --extract
+  FILES` of mdsa-omg-core; `check-names.py --fix` adds missing backticks.
 - **Grammars**: every rule and alternative has an anchor, `rule-<name>` and
   `rule-<name>-i`, `-ii`, ... (S-FEEL: `rule-s-feel-<name>`); references are
   links to them; the "Grammar Rule" columns are links whose text is the rule
@@ -139,5 +144,6 @@ Markdown keeps the content as it was, except where that file says otherwise.
 | `Dockerfile`, `Makefile`, `Makefile.mdsa`, `user-pkgs.txt` | Containerized build |
 | `.github/workflows/build.yml` | CI build |
 | `tools/preview-tables.sh` | Preview of the notation tables of one file |
+| `metamodel-names.txt` | Class and attribute names of the metamodel, for `make check` |
 | `docs/` | Errata of DMN 1.7 Beta 1 and the editorial changes of the migration |
 | `AGENTS.md` (`CLAUDE.md`, `GEMINI.md` point to it) | Instructions for coding agents |
